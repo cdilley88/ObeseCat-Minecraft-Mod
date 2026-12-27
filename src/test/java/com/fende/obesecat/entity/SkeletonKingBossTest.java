@@ -12,7 +12,6 @@ class SkeletonKingBossTest {
         String skeletonKingFile = Files.readString(Path.of("src/main/java/com/fende/obesecat/entity/SkeletonKing.java"));
         String crownFile = Files.readString(Path.of("src/main/java/com/fende/obesecat/item/SkeletonCrownItem.java"));
         String modItemsFile = Files.readString(Path.of("src/main/java/com/fende/obesecat/registry/ModItems.java"));
-        String lootTableFile = Files.readString(Path.of("src/main/java/com/fende/obesecat/registry/ModLootTables.java"));
         String langFile = Files.readString(Path.of("src/main/resources/assets/obesecat/lang/en_us.json"));
 
         // Altar ritual checks
@@ -35,7 +34,6 @@ class SkeletonKingBossTest {
         assertTrue(modItemsFile.contains("SALTY_RAGE"));
         assertTrue(modItemsFile.contains("CHANTAGE"));
         assertTrue(modItemsFile.contains("SETIEMSON"));
-        assertTrue(lootTableFile.contains("END_CITY_SKELETON_CROWN_POOL"));
 
         // FFT Perfume and Crown lang
         assertTrue(langFile.contains("\"entity.obesecat.skeleton_king\": \"The Skeleton King\""));

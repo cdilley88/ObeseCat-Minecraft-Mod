@@ -3,7 +3,6 @@ package com.fende.obesecat.world;
 import com.fende.obesecat.network.IonStormPayload;
 import com.fende.obesecat.registry.ModSounds;
 import net.minecraft.world.phys.Vec3;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -21,7 +20,7 @@ public final class IonStormManager {
     public static final int WARNING_DELAY_TICKS = 20 * 3;
     public static final double RADIUS = 150.0D;
     private static final double RADIUS_SQUARED = RADIUS * RADIUS;
-    private static final List<Storm> STORMS = new ArrayList<>();
+    private static final List<Storm> STORMS = LevelEffects.SERVER.createList(effect -> effect.level);
     private IonStormManager() {}
 
     public static void start(ServerLevel level, BlockPos center) {

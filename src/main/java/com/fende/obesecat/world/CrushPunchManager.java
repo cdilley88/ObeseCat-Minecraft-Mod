@@ -5,7 +5,6 @@ import com.fende.obesecat.registry.ModSounds;
 import com.fende.obesecat.world.LocalSoundHelper;
 import com.mojang.math.Transformation;
 import com.mojang.serialization.JsonOps;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -34,10 +33,10 @@ public final class CrushPunchManager {
     public static final int COOLDOWN_TICKS = 60;
     public static final int STORM_DURATION_TICKS = 40;
 
-    private static final List<PendingCast> PENDING_CASTS = new ArrayList<>();
-    private static final List<PendingBlade> PENDING_BLADES = new ArrayList<>();
-    private static final List<PendingStorm> PENDING_STORMS = new ArrayList<>();
-    private static final List<PendingRemoval> PENDING_REMOVALS = new ArrayList<>();
+    private static final List<PendingCast> PENDING_CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingBlade> PENDING_BLADES = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingStorm> PENDING_STORMS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingRemoval> PENDING_REMOVALS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private CrushPunchManager() {
     }

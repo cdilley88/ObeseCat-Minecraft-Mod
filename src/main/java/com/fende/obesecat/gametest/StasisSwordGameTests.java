@@ -1,6 +1,7 @@
 package com.fende.obesecat.gametest;
 
 import com.fende.obesecat.ObeseCatMod;
+import com.fende.obesecat.energy.CastItemEnergy;
 import com.fende.obesecat.item.SkillSwordItem;
 import com.fende.obesecat.registry.ModItems;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -57,15 +58,7 @@ public final class StasisSwordGameTests {
                 "Stasis Sword should not use a held-use animation on right click"
         );
 
-        BlockPos origin = new BlockPos(5, 5, 5);
-        for (int dx = -4; dx <= 4; dx++) {
-            for (int dy = -4; dy <= 4; dy++) {
-                for (int dz = -4; dz <= 4; dz++) {
-                    helper.setBlock(origin.offset(dx, dy, dz), Blocks.AIR);
-                }
-            }
-        }
-
+        BlockPos origin = clearTestArea(helper);
         StasisSwordManager.FrozenFormation formation = StasisSwordManager.place(helper.getLevel(), origin)
                 .orElseThrow(() -> new AssertionError("Stasis Sword must place the stasis ice structure"));
         helper.assertTrue(
@@ -78,9 +71,59 @@ public final class StasisSwordGameTests {
                 "The stasis ice structure should place ice blocks"
         );
 
-        var player = helper.makeMockServerPlayerInLevel();
+        helper.runAfterDelay(StasisSwordManager.SHATTER_DELAY_TICKS + 1L, () -> {
+            helper.assertTrue(
+                    helper.getLevel().getBlockState(firstBlock).isAir(),
+                    "The stasis ice structure should shatter after 40 ticks"
+            );
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void stasisSwordNeverReplacesExistingTerrain(GameTestHelper helper) {
+        BlockPos origin = clearTestArea(helper);
+        helper.getLevel().setBlockAndUpdate(origin, Blocks.STONE.defaultBlockState());
+
+        StasisSwordManager.place(helper.getLevel(), origin)
+                .orElseThrow(() -> new AssertionError("Stasis Sword must place the stasis ice structure"));
+
+        helper.assertTrue(
+                helper.getLevel().getBlockState(origin).is(Blocks.STONE),
+                "The Stasis Sword must not overwrite existing blocks"
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void stasisSwordSnapsNearbyLivingEntitiesIntoTheCenter(GameTestHelper helper) {
+        BlockPos origin = clearTestArea(helper);
+        Mob target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, 6, 5, 5);
+
+        StasisSwordManager.place(helper.getLevel(), origin)
+                .orElseThrow(() -> new AssertionError("Stasis Sword must place the stasis ice structure"));
+
+        Vec3 expectedCenter = Vec3.atCenterOf(origin.offset(0, 2, 0));
+        helper.assertTrue(
+                target.position().distanceTo(expectedCenter) < 0.01D,
+                "The Stasis Sword should snap nearby living entities into the air pocket before the ice closes"
+        );
+        helper.assertTrue(
+                target.getHealth() == target.getMaxHealth() - 8.0F,
+                "The Stasis Sword should deal 8 damage after the snap"
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void chargedStasisSwordCastsOnTarget(GameTestHelper helper) {
+        BlockPos origin = clearTestArea(helper);
+        helper.getLevel().setBlockAndUpdate(origin, Blocks.STONE.defaultBlockState());
+        ItemStack sword = new ItemStack(ModItems.STASIS_SWORD.get());
+        CastItemEnergy.createStorage(sword, 25_000).receiveEnergy(2_500, false);
+        var player = GameTestPlayers.creative(helper);
         player.setItemInHand(InteractionHand.MAIN_HAND, sword);
-        player.teleportTo(origin.getX() + 0.5D, origin.getY() + 1.0D, origin.getZ() - 3.5D);
+        player.moveTo(origin.getX() + 0.5D, origin.getY() + 1.0D, origin.getZ() - 3.5D, 0.0F, 0.0F);
         player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(origin));
 
         InteractionResultHolder<ItemStack> result = sword.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
@@ -97,48 +140,21 @@ public final class StasisSwordGameTests {
                 "A successful stasis cast should still apply cooldown"
         );
 
-        helper.runAfterDelay(StasisSwordManager.SHATTER_DELAY_TICKS + 1L, () -> {
-            helper.assertTrue(
-                    helper.getLevel().getBlockState(firstBlock).isAir(),
-                    "The stasis ice structure should shatter after 40 ticks"
-            );
-            helper.succeed();
-        });
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void stasisSwordNeverReplacesExistingTerrain(GameTestHelper helper) {
-        BlockPos origin = new BlockPos(5, 5, 5);
-        helper.setBlock(origin, Blocks.STONE);
-
-        StasisSwordManager.place(helper.getLevel(), origin)
-                .orElseThrow(() -> new AssertionError("Stasis Sword must place the stasis ice structure"));
-
-        helper.assertTrue(
-                helper.getLevel().getBlockState(origin).is(Blocks.STONE),
-                "The Stasis Sword must not overwrite existing blocks"
-        );
+        helper.assertValueEqual(CastItemEnergy.getEnergy(sword, 25_000), 0, "A cast consumes one charge");
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE)
-    public static void stasisSwordSnapsNearbyLivingEntitiesIntoTheCenter(GameTestHelper helper) {
-        BlockPos origin = new BlockPos(5, 5, 5);
-        Mob target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, 6, 5, 5);
+    private static BlockPos clearTestArea(GameTestHelper helper) {
+        BlockPos relative = new BlockPos(5, 5, 5);
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dy = -4; dy <= 4; dy++) {
+                for (int dz = -4; dz <= 4; dz++) {
+                    helper.setBlock(relative.offset(dx, dy, dz), Blocks.AIR);
+                }
+            }
+        }
 
-        StasisSwordManager.place(helper.getLevel(), origin)
-                .orElseThrow(() -> new AssertionError("Stasis Sword must place the stasis ice structure"));
-
-        Vec3 expectedCenter = Vec3.atCenterOf(origin.offset(0, 2, 0));
-        helper.assertTrue(
-                target.position().distanceTo(expectedCenter) < 0.01D,
-                "The Stasis Sword should snap nearby living entities into the air pocket before the ice closes"
-        );
-        helper.assertTrue(
-                target.getHealth() == target.getMaxHealth() - 8.0F,
-                "The Stasis Sword should deal 8 damage after the snap"
-        );
-        helper.succeed();
+        return helper.absolutePos(relative);
     }
 
     private StasisSwordGameTests() {

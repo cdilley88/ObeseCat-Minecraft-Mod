@@ -1,8 +1,10 @@
 package com.fende.obesecat.entity;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonParser;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
@@ -101,19 +103,18 @@ class FatManAndTabbyriumTest {
     }
 
     @Test
-    void verifiesCutoutModelsAndRenderType() throws Exception {
-        String clientFile = Files.readString(Path.of("src/main/java/com/fende/obesecat/ObeseCatModClient.java"));
-        String saplingModel = Files.readString(Path.of("src/main/resources/assets/obesecat/models/block/tabbyrium_blossom_sapling.json"));
-        String clusterModel0 = Files.readString(Path.of("src/main/resources/assets/obesecat/models/block/tabbyrium_cluster_stage0.json"));
-        String clusterModel3 = Files.readString(Path.of("src/main/resources/assets/obesecat/models/block/tabbyrium_cluster_stage3.json"));
+    void blockModelsDeclareTheirRenderLayers() throws Exception {
+        assertLayer("atomic_fire", "minecraft:cutout");
+        assertLayer("trinitite", "minecraft:translucent");
+        assertLayer("tabbyrium_blossom_sapling", "minecraft:cutout");
+        for (int age = 0; age < 4; age++) {
+            assertLayer("tabbyrium_cluster_stage" + age, "minecraft:cutout");
+        }
+    }
 
-        // Cutout registered in client setup
-        assertTrue(clientFile.contains("TABBYRIUM_BLOSSOM_SAPLING.get(), RenderType.cutout()"));
-        assertTrue(clientFile.contains("TABBYRIUM_CLUSTER.get(), RenderType.cutout()"));
-
-        // Cutout declared in model JSONs
-        assertTrue(saplingModel.contains("\"render_type\": \"minecraft:cutout\""));
-        assertTrue(clusterModel0.contains("\"render_type\": \"minecraft:cutout\""));
-        assertTrue(clusterModel3.contains("\"render_type\": \"minecraft:cutout\""));
+    private static void assertLayer(String model, String layer) throws Exception {
+        Path file = Path.of("src/main/resources/assets/obesecat/models/block", model + ".json");
+        var json = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+        assertEquals(layer, json.get("render_type").getAsString(), model);
     }
 }

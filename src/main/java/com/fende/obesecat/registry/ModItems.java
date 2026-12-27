@@ -81,6 +81,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tiers;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -91,17 +92,17 @@ public final class ModItems {
 
     public static final DeferredItem<SpawnEggItem> OBESE_CAT_SPAWN_EGG = ITEMS.registerItem(
             "obese_cat_spawn_egg",
-            properties -> new SpawnEggItem(ModEntities.OBESE_CAT.get(), 0xD66B24, 0xFFF1D6, properties)
+            properties -> new DeferredSpawnEggItem(ModEntities.OBESE_CAT, 0xD66B24, 0xFFF1D6, properties)
     );
 
     public static final DeferredItem<SpawnEggItem> COW_KING_SPAWN_EGG = ITEMS.registerItem(
             "cow_king_spawn_egg",
-            properties -> new SpawnEggItem(ModEntities.COW_KING.get(), 0x8B6914, 0xFFD700, properties)
+            properties -> new DeferredSpawnEggItem(ModEntities.COW_KING, 0x8B6914, 0xFFD700, properties)
     );
 
     public static final DeferredItem<SpawnEggItem> SKELETON_KING_SPAWN_EGG = ITEMS.registerItem(
             "skeleton_king_spawn_egg",
-            properties -> new SpawnEggItem(ModEntities.SKELETON_KING.get(), 0xC1C1C1, 0x48D1CC, properties)
+            properties -> new DeferredSpawnEggItem(ModEntities.SKELETON_KING, 0xC1C1C1, 0x48D1CC, properties)
     );
 
     public static final DeferredItem<ManhattanPhysicistSpawnEggItem> MANHATTAN_PHYSICIST_SPAWN_EGG = ITEMS.registerItem(

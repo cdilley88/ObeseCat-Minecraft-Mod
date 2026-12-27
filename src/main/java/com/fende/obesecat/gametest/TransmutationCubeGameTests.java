@@ -92,7 +92,7 @@ public final class TransmutationCubeGameTests {
         SimpleContainer contents = new SimpleContainer(TransmutationCubeInventory.SLOT_COUNT);
         contents.setItem(4, new ItemStack(ModItems.PACO.get()));
         contents.setItem(9, new ItemStack(Items.BLAZE_POWDER));
-        contents.setItem(14, new ItemStack(Items.DRAGON_BREATH));
+        contents.setItem(TransmutationCubeInventory.SLOT_COUNT - 1, new ItemStack(Items.DRAGON_BREATH));
         helper.assertTrue(
                 recipe.matches(TransmutationInput.copyOf(contents), helper.getLevel()),
                 "Paco plus blaze powder plus dragon's breath must match the Hellhound recipe in any cube slots"
@@ -250,12 +250,12 @@ public final class TransmutationCubeGameTests {
 
         SimpleContainer contents = new SimpleContainer(TransmutationCubeInventory.SLOT_COUNT);
         contents.setItem(0, new ItemStack(ModItems.DORITO.get()));
-        contents.setItem(3, new ItemStack(Items.GILDED_BLACKSTONE));
+        contents.setItem(3, new ItemStack(ModItems.QUANTUM_SEMICONDUCTOR.get()));
         contents.setItem(7, new ItemStack(Items.TINTED_GLASS));
         contents.setItem(11, new ItemStack(Items.AMETHYST_SHARD));
         helper.assertTrue(
                 recipe.matches(TransmutationInput.copyOf(contents), helper.getLevel()),
-                "Dorito plus gilded blackstone plus tinted glass plus amethyst shard must match the Night Vision Dorito recipe in any cube slots"
+                "Dorito plus a quantum semiconductor plus tinted glass plus amethyst shard must match the Night Vision Dorito recipe in any cube slots"
         );
         helper.assertTrue(
                 recipe.assemble(TransmutationInput.copyOf(contents), helper.getLevel().registryAccess())
@@ -361,7 +361,7 @@ public final class TransmutationCubeGameTests {
 
     @GameTest(template = TEMPLATE)
     public static void menuExecutesTransmutationAndPersistsResult(GameTestHelper helper) {
-        var serverPlayer = helper.makeMockServerPlayerInLevel();
+        var serverPlayer = GameTestPlayers.creative(helper);
         ItemStack openedCube = new ItemStack(ModItems.TRANSMUTATION_CUBE.get());
         serverPlayer.setItemInHand(InteractionHand.MAIN_HAND, openedCube);
 
@@ -532,11 +532,11 @@ public final class TransmutationCubeGameTests {
     public static void sniperPacoLeavesSpyglassInCraftingGrid(GameTestHelper helper) {
         ItemStack sniperPaco = new ItemStack(ModItems.SNIPER_PACO.get());
         helper.assertTrue(
-                sniperPaco.getItem().hasCraftingRemainingItem(),
+                sniperPaco.hasCraftingRemainingItem(),
                 "Sniper Paco should leave a crafting remainder"
         );
         helper.assertTrue(
-                sniperPaco.getItem().getCraftingRemainingItem(sniperPaco).is(Items.SPYGLASS),
+                sniperPaco.getCraftingRemainingItem().is(Items.SPYGLASS),
                 "Sniper Paco should return a spyglass when used in crafting"
         );
         helper.succeed();

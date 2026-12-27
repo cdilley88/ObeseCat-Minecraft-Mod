@@ -6,14 +6,34 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PatchouliBookTest {
     private static final Path DATA_ROOT = Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book");
     private static final Path ASSETS_ROOT = Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book");
+
+    private static Set<Path> jsonPaths(Path root) throws IOException {
+        try (var files = Files.walk(root)) {
+            return files.filter(path -> path.toString().endsWith(".json"))
+                    .map(root::relativize).collect(Collectors.toSet());
+        }
+    }
+
+    @Test
+    void guideCopiesStayInSync() throws IOException {
+        Set<Path> paths = jsonPaths(ASSETS_ROOT);
+        assertEquals(paths, jsonPaths(DATA_ROOT), "Guide files differ between assets and data");
+        for (Path path : paths) {
+            assertEquals(JsonParser.parseString(Files.readString(ASSETS_ROOT.resolve(path))),
+                    JsonParser.parseString(Files.readString(DATA_ROOT.resolve(path))), path.toString());
+        }
+    }
 
     @Test
     public void testBookJsonIsValid() throws IOException {
@@ -23,8 +43,6 @@ public class PatchouliBookTest {
         assertTrue(obj.has("name"));
         assertTrue(obj.has("landing_text"));
 
-        Path assetBookJson = ASSETS_ROOT.resolve("book.json");
-        assertTrue(Files.exists(assetBookJson), "book.json must exist in assets");
     }
 
     @Test
@@ -54,17 +72,19 @@ public class PatchouliBookTest {
         Path entriesDir = ASSETS_ROOT.resolve("en_us/entries");
         assertTrue(Files.isDirectory(entriesDir), "entries directory must exist in assets");
 
-        try (var stream = Files.walk(entriesDir)) {
-            List<Path> jsonFiles = stream.filter(p -> p.toString().endsWith(".json")).toList();
-            assertFalse(jsonFiles.isEmpty(), "Entries must not be empty");
-
-            for (Path entryFile : jsonFiles) {
-                JsonObject obj = JsonParser.parseString(Files.readString(entryFile)).getAsJsonObject();
-                assertTrue(obj.has("name"), entryFile + " missing 'name'");
-                assertTrue(obj.has("category"), entryFile + " missing 'category'");
-                assertTrue(obj.has("pages"), entryFile + " missing 'pages'");
-                assertTrue(obj.getAsJsonArray("pages").size() > 0, entryFile + " has empty pages");
-            }
+        Set<String> categories = jsonPaths(ASSETS_ROOT.resolve("en_us/categories")).stream()
+                .map(path -> "obesecat:" + path.toString().replace('\\', '/').replaceFirst("\\.json$", ""))
+                .collect(Collectors.toSet());
+        Set<Path> entries = jsonPaths(entriesDir);
+        assertFalse(entries.isEmpty(), "Entries must not be empty");
+        for (Path entry : entries) {
+            JsonObject obj = JsonParser.parseString(Files.readString(entriesDir.resolve(entry))).getAsJsonObject();
+            assertTrue(obj.has("name"), entry + " missing 'name'");
+            assertTrue(obj.has("category"), entry + " missing 'category'");
+            String category = obj.get("category").getAsString();
+            assertTrue(categories.contains(category), entry + " references unknown category " + category);
+            assertTrue(obj.has("pages"), entry + " missing 'pages'");
+            assertTrue(obj.getAsJsonArray("pages").size() > 0, entry + " has empty pages");
         }
     }
 }

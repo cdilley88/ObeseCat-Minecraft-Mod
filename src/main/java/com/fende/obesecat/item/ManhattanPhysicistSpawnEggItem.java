@@ -13,17 +13,18 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.event.EventHooks;
 
-public class ManhattanPhysicistSpawnEggItem extends SpawnEggItem {
+public class ManhattanPhysicistSpawnEggItem extends DeferredSpawnEggItem {
     public ManhattanPhysicistSpawnEggItem(Properties properties) {
-        super(EntityType.VILLAGER, 0x7C7B6A, 0xD9D1B8, properties);
+        super(() -> EntityType.VILLAGER, 0x7C7B6A, 0xD9D1B8, properties);
     }
 
     @Override
@@ -85,7 +86,7 @@ public class ManhattanPhysicistSpawnEggItem extends SpawnEggItem {
         }
 
         villager.moveTo(spawnPos.getX() + 0.5D, spawnPos.getY(), spawnPos.getZ() + 0.5D, 0.0F, 0.0F);
-        villager.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.SPAWN_EGG, null);
+        EventHooks.finalizeMobSpawn(villager, level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.SPAWN_EGG, null);
         ManhattanPhysicistSpawner.initializeEggVillager(villager);
         return villager;
     }

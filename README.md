@@ -1,48 +1,27 @@
+# ObeseCat
 
-Project-specific notes
-=======
+A Minecraft 1.21.1 mod for NeoForge 21.1.228. Evolve companions, combine ingredients in the Transmutation Cube, explore the Cow Level and power equipment with Tabbyrium.
 
-This repo has active feature work and reference docs beyond the default NeoForge template.
+## Build on Windows
 
-- General developer notes: [docs/developer-notes.md](docs/developer-notes.md)
-- Gradle command cheat sheet: [docs/gradle-command-cheat-sheet.md](docs/gradle-command-cheat-sheet.md)
-- Transmutation Cube reference: [.worktrees/transmutation-cube/docs/transmutation-system-reference.md](.worktrees/transmutation-cube/docs/transmutation-system-reference.md)
+Use a Java 21 JDK and the included Gradle wrapper. Run these commands from the repository root.
 
-If you are continuing work on the Transmutation Cube or adding new transmutation recipes, read the transmutation reference first. It documents the current 12-slot persistent cube inventory, exact unordered recipe matching, data-only recipe format, live recipe examples, and the key code/test touchpoints.
+| Goal | Command |
+| --- | --- |
+| Check Java changes | `.\gradlew.bat compileJava` |
+| Package a playtest JAR | `.\build-jar.cmd -SkipTests` |
+| Build with unit tests | `.\build-jar.cmd` or `.\build-jar.ps1` |
+| Launch the development client | `.\gradlew.bat runClient` |
 
-Quick Gradle Commands
-=======
+Find packaged mods in `build/libs`. Use the filename reported by the helper. See the [Gradle commands](docs/gradle-command-cheat-sheet.md) for clean builds, version overrides and gameplay tests.
 
-From `G:\ObeseCat Minecraft Mod`:
+## Development references
 
-- Build jar: `./gradlew.bat build`
-- Run client: `./gradlew.bat runClient`
-- Run server: `./gradlew.bat runServer`
-- Run game tests: `./gradlew.bat runGameTestServer`
+Read the [Transmutation Cube reference](docs/transmutation-system-reference.md) before changing its 12-slot inventory or exact, unordered recipes. See also [Tabbyrium energy](docs/tabbyrium-energy-system.md) and [developer notes](docs/developer-notes.md).
 
-For full details, see [docs/gradle-command-cheat-sheet.md](docs/gradle-command-cheat-sheet.md).
+The June [item report](docs/item-obtainment-report.md) and plans in `docs/superpowers` are historical snapshots.
 
-Installation information
-=======
+## Resources
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
-
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
-
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
-
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
-
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+- [NeoForge documentation](https://docs.neoforged.net/)
+- [Mojang mappings license](https://github.com/NeoForged/NeoForm/blob/main/Mojang.md)

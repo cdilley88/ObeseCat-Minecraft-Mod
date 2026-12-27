@@ -92,14 +92,6 @@ class FinalPolishPassTest {
     }
 
     @Test
-    void verifiesDungeonChocolatePuddingLootInjection() throws Exception {
-        String lootFile = Files.readString(Path.of("src/main/java/com/fende/obesecat/registry/ModLootTables.java"));
-        assertTrue(lootFile.contains("DUNGEON_CHOCOLATE_PUDDING_POOL"));
-        assertTrue(lootFile.contains("ModItems.CHOCOLATE_PUDDING.get()"));
-        assertTrue(lootFile.contains("BuiltInLootTables.SIMPLE_DUNGEON"));
-    }
-
-    @Test
     void verifiesSurfaceBunkersAndCorrectRecipesInGuide() throws Exception {
         String dataBunkers = Files.readString(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/manhattan_project/bunkers.json"));
         assertTrue(dataBunkers.contains("Overworld surface"));

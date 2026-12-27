@@ -3,7 +3,6 @@ package com.fende.obesecat.world;
 import com.fende.obesecat.registry.ModItems;
 import com.fende.obesecat.registry.ModSounds;
 import com.mojang.math.Transformation;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -42,7 +41,7 @@ public final class NightSwordManager {
             new DustParticleOptions(new Vector3f(0.18F, 0.02F, 0.28F), 1.35F);
     private static final DustParticleOptions BLOOD =
             new DustParticleOptions(new Vector3f(0.65F, 0.01F, 0.08F), 1.1F);
-    private static final List<ActiveCast> ACTIVE_CASTS = new ArrayList<>();
+    private static final List<ActiveCast> ACTIVE_CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private NightSwordManager() {}
 

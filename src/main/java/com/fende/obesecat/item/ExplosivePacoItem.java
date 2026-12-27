@@ -1,6 +1,6 @@
 package com.fende.obesecat.item;
 
-import java.util.ArrayList;
+import com.fende.obesecat.world.LevelEffects;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -18,7 +18,7 @@ public class ExplosivePacoItem extends PacoItem {
     private static final int BARK_TO_EXPLOSION_DELAY_TICKS = 15; // Short delay after the bark (0.75s)
     private static final int COOLDOWN_TICKS = 30; // 1.5 seconds
 
-    private static final List<PendingExplosion> PENDING_EXPLOSIONS = new ArrayList<>();
+    private static final List<PendingExplosion> PENDING_EXPLOSIONS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     public ExplosivePacoItem(Properties properties) {
         super(properties);

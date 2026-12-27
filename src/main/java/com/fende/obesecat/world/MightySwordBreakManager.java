@@ -3,7 +3,6 @@ package com.fende.obesecat.world;
 import com.fende.obesecat.registry.ModItems;
 import com.fende.obesecat.registry.ModSounds;
 import com.mojang.math.Transformation;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -46,11 +45,11 @@ public final class MightySwordBreakManager {
     private static final int ICEWOLF_HOLD_TICKS = 15;
     private static final int ICEWOLF_FADE_TICKS = 8;
     private static final float ICEWOLF_SCALE = 8.0F;
-    private static final List<PendingCast> PENDING_CASTS = new ArrayList<>();
-    private static final List<PendingMeteor> PENDING_METEORS = new ArrayList<>();
-    private static final List<PendingStuckBlade> PENDING_STUCK_BLADES = new ArrayList<>();
-    private static final List<PendingHellcryOverlay> PENDING_HELLCRY_OVERLAYS = new ArrayList<>();
-    private static final List<PendingIcewolf> PENDING_ICEWOLVES = new ArrayList<>();
+    private static final List<PendingCast> PENDING_CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingMeteor> PENDING_METEORS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingStuckBlade> PENDING_STUCK_BLADES = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingHellcryOverlay> PENDING_HELLCRY_OVERLAYS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingIcewolf> PENDING_ICEWOLVES = LevelEffects.SERVER.createList(effect -> effect.level);
 
     public enum Skill {
         BLASTAR_PUNCH(EquipmentSlot.HEAD, new Vector3f(1.0F, 0.7F, 0.1F)),

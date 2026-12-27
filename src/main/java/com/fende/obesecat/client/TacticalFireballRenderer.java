@@ -27,7 +27,7 @@ import org.joml.Vector3f;
 public final class TacticalFireballRenderer {
     private static final int SPHERE_RINGS = 16;
     private static final int SPHERE_SECTORS = 32;
-    private static final Vector3f[][] UNIT_SPHERE = new Vector3f[SPHERE_RINGS + 1][SPHERE_SECTORS + 1];
+    private static final Vector3f[][] UNIT_SPHERE = FireballMesh.unitSphere(SPHERE_RINGS, SPHERE_SECTORS);
 
     private static final int STEM_RINGS = 20;
     private static final int STEM_SECTORS = 20;
@@ -42,28 +42,6 @@ public final class TacticalFireballRenderer {
     private static final int CEILING_SECTORS = 20;
 
     private static final List<ActiveTacticalBlast> ACTIVE_BLASTS = new ArrayList<>();
-
-    static {
-        for (int r = 0; r <= SPHERE_RINGS; r++) {
-            double v = (double) r / (double) SPHERE_RINGS;
-            double phi = v * Math.PI;
-            double sinPhi = Math.sin(phi);
-            double cosPhi = Math.cos(phi);
-
-            for (int s = 0; s <= SPHERE_SECTORS; s++) {
-                double u = (double) s / (double) SPHERE_SECTORS;
-                double theta = u * (Math.PI * 2.0D);
-                double sinTheta = Math.sin(theta);
-                double cosTheta = Math.cos(theta);
-
-                UNIT_SPHERE[r][s] = new Vector3f(
-                        (float) (sinPhi * cosTheta),
-                        (float) cosPhi,
-                        (float) (sinPhi * sinTheta)
-                );
-            }
-        }
-    }
 
     private TacticalFireballRenderer() {
     }

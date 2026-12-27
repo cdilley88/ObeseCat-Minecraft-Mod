@@ -1,6 +1,6 @@
 # ObeseCat Item Obtainment Report
 
-Generated: 2026-06-19
+> Historical snapshot generated June 19, 2026. Check current recipes and loot tables before relying on acquisition details.
 
 This report covers how current ObeseCat items, blocks, and registered content variants become obtainable in survival-like play. It inspected:
 

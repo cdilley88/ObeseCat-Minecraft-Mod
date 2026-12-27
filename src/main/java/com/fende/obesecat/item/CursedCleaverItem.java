@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.EventHooks;
 
 public class CursedCleaverItem extends SwordItem {
     public CursedCleaverItem(Properties properties) {
@@ -114,7 +115,7 @@ public class CursedCleaverItem extends SwordItem {
             TheCarver carver = ModEntities.THE_CARVER.get().create(serverLevel);
             if (carver != null) {
                 carver.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, player.getYRot() + 180.0F, 0.0F);
-                carver.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
+                EventHooks.finalizeMobSpawn(carver, serverLevel, serverLevel.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
                 serverLevel.addFreshEntity(carver);
             }
         }

@@ -69,7 +69,7 @@ public class StarterHomeItem extends Item {
         int topY = originY + size.getY() - 1;
         BlockPos origin = new BlockPos(chunk.getMinBlockX(), originY, chunk.getMinBlockZ());
         if (originY < level.getMinBuildHeight() || topY >= level.getMaxBuildHeight()) return fail(player, "message.obesecat.starter_home.bad_height");
-        if (!level.hasChunksAt(origin, new BlockPos(chunk.getMaxBlockX(), topY, chunk.getMaxBlockZ()))) return fail(player, "message.obesecat.starter_home.not_loaded");
+        if (!level.getChunkSource().hasChunk(chunk.x, chunk.z)) return fail(player, "message.obesecat.starter_home.not_loaded");
 
         DeploymentTarget target = new DeploymentTarget(level.dimension(), templateId, chunk.toLong(), originY, topY);
         DeploymentPreview preview = PREVIEWS.get(player.getUUID());
@@ -146,6 +146,11 @@ public class StarterHomeItem extends Item {
         display.setPos(x, y, z);
         level.addFreshEntity(display);
         return display;
+    }
+
+    public static void forgetPreviews(ServerLevel level) {
+        PREVIEWS.values().removeIf(preview ->
+                preview.indicators.stream().anyMatch(indicator -> indicator.level() == level));
     }
 
     private static void discardPreview(DeploymentPreview preview) {

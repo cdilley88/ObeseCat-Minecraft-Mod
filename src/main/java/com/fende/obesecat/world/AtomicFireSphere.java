@@ -16,8 +16,8 @@ public final class AtomicFireSphere {
     public static final int SHELL_THICKNESS = 2;
     public static final int LIFETIME_TICKS = 300;
 
-    private static final List<ActiveSphere> ACTIVE_SPHERES = new ArrayList<>();
-    private static final List<PendingSphere> PENDING_SPHERES = new ArrayList<>();
+    private static final List<ActiveSphere> ACTIVE_SPHERES = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingSphere> PENDING_SPHERES = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private AtomicFireSphere() {
     }

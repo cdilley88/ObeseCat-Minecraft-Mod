@@ -3,7 +3,6 @@ package com.fende.obesecat.world;
 import com.fende.obesecat.registry.ModItems;
 import com.fende.obesecat.registry.ModSounds;
 import com.mojang.math.Transformation;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -45,7 +44,7 @@ public final class DarkSwordManager {
             new DustParticleOptions(new Vector3f(0.0F, 0.9F, 1.0F), 1.15F);
     private static final DustParticleOptions TARGET_PURPLE =
             new DustParticleOptions(new Vector3f(0.62F, 0.08F, 0.92F), 1.15F);
-    private static final List<ActiveCast> ACTIVE_CASTS = new ArrayList<>();
+    private static final List<ActiveCast> ACTIVE_CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private DarkSwordManager() {}
 

@@ -1,5 +1,9 @@
 package com.fende.obesecat.registry;
 
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -16,131 +20,68 @@ public final class ModLootTables {
             Registries.LOOT_TABLE,
             ResourceLocation.withDefaultNamespace("entities/warden")
     );
-    private static final String DUNGEON_TOILET_POOL = "obesecat:dungeon_toilet";
-    private static final String DUNGEON_CHOCOLATE_PUDDING_POOL = "obesecat:dungeon_chocolate_pudding";
-    private static final String END_CITY_LITHIUM_POOL = "obesecat:end_city_lithium_deuteride";
-    private static final String END_CITY_SKELETON_CROWN_POOL = "obesecat:end_city_skeleton_crown";
-    private static final String ANCIENT_CITY_HOLY_SWORD_POOL = "obesecat:ancient_city_holy_sword";
-    private static final String ANCIENT_CITY_MIGHTY_SWORD_POOL = "obesecat:ancient_city_mighty_sword";
-    private static final String ANCIENT_CITY_DARK_SWORD_POOL = "obesecat:ancient_city_dark_sword";
-    private static final String BASTION_CURSED_CLEAVER_POOL = "obesecat:bastion_cursed_cleaver";
-    private static final String WARDEN_VIRTS_LEG_POOL = "obesecat:warden_virts_leg";
-    private static final String PIGLIN_BARTER_TP_TOME_POOL = "obesecat:piglin_barter_tp_tome";
-    private static final String SHIPWRECK_DOMINO_POOL = "obesecat:shipwreck_domino";
+
+    // Resolve items only when injecting a missing pool, after registration.
+    enum Reward {
+        TOILET("dungeon_toilet", () -> ModItems.TOILET.get()),
+        CHOCOLATE_PUDDING("dungeon_chocolate_pudding", () -> ModItems.CHOCOLATE_PUDDING.get()),
+        LITHIUM_DEUTERIDE_CAT_FOOD("end_city_lithium_deuteride", () -> ModItems.LITHIUM_DEUTERIDE_CAT_FOOD.get()),
+        SKELETON_CROWN("end_city_skeleton_crown", () -> ModItems.SKELETON_CROWN.get()),
+        HOLY_SWORD("ancient_city_holy_sword", () -> ModItems.HOLY_SWORD.get()),
+        MIGHTY_SWORD("ancient_city_mighty_sword", () -> ModItems.MIGHTY_SWORD.get()),
+        DARK_SWORD_BASE("ancient_city_dark_sword", () -> ModItems.DARK_SWORD_BASE.get()),
+        CURSED_CLEAVER("bastion_cursed_cleaver", () -> ModItems.CURSED_CLEAVER.get()),
+        VIRTS_LEG("warden_virts_leg", () -> ModItems.VIRTS_LEG.get()),
+        TP_TOME("piglin_barter_tp_tome", () -> ModItems.TP_TOME.get()),
+        DOMINO("shipwreck_domino", () -> ModItems.DOMINO.get());
+
+        final String pool;
+        final Supplier<Item> item;
+
+        Reward(String pool, Supplier<Item> item) {
+            this.pool = "obesecat:" + pool;
+            this.item = item;
+        }
+    }
+
+    record Drop(Reward reward, float chance) {}
+
+    private static final List<Drop> BASTION = List.of(new Drop(Reward.CURSED_CLEAVER, 0.16F));
+    private static final List<Drop> SHIPWRECK = List.of(new Drop(Reward.DOMINO, 0.18F));
+    private static final Map<ResourceKey<LootTable>, List<Drop>> DROPS = Map.ofEntries(
+            Map.entry(BuiltInLootTables.SIMPLE_DUNGEON, List.of(
+                    new Drop(Reward.TOILET, 0.22F), new Drop(Reward.CHOCOLATE_PUDDING, 0.25F))),
+            Map.entry(BuiltInLootTables.END_CITY_TREASURE, List.of(
+                    new Drop(Reward.LITHIUM_DEUTERIDE_CAT_FOOD, 0.28F), new Drop(Reward.SKELETON_CROWN, 0.24F))),
+            Map.entry(BuiltInLootTables.ANCIENT_CITY, List.of(
+                    new Drop(Reward.HOLY_SWORD, 0.12F), new Drop(Reward.MIGHTY_SWORD, 0.12F),
+                    new Drop(Reward.DARK_SWORD_BASE, 0.12F))),
+            Map.entry(BuiltInLootTables.BASTION_TREASURE, List.of(new Drop(Reward.CURSED_CLEAVER, 0.35F))),
+            Map.entry(BuiltInLootTables.BASTION_OTHER, BASTION),
+            Map.entry(BuiltInLootTables.BASTION_BRIDGE, BASTION),
+            Map.entry(BuiltInLootTables.BASTION_HOGLIN_STABLE, BASTION),
+            Map.entry(WARDEN_LOOT_TABLE, List.of(new Drop(Reward.VIRTS_LEG, 1.0F))),
+            Map.entry(BuiltInLootTables.PIGLIN_BARTERING, List.of(new Drop(Reward.TP_TOME, 0.05F))),
+            Map.entry(BuiltInLootTables.SHIPWRECK_SUPPLY, SHIPWRECK),
+            Map.entry(BuiltInLootTables.SHIPWRECK_TREASURE, SHIPWRECK)
+    );
+
+    static List<Drop> dropsFor(ResourceKey<LootTable> key) {
+        return DROPS.getOrDefault(key, List.of());
+    }
 
     public static void addLoot(LootTableLoadEvent event) {
-        if (event.getKey().equals(BuiltInLootTables.SIMPLE_DUNGEON) && event.getTable().getPool(DUNGEON_TOILET_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(DUNGEON_TOILET_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.22F))
-                    .add(LootItem.lootTableItem(ModItems.TOILET.get()))
-                    .build());
-        }
+        for (Drop drop : dropsFor(event.getKey())) {
+            Reward reward = drop.reward();
+            if (event.getTable().getPool(reward.pool) != null) continue;
 
-        if (event.getKey().equals(BuiltInLootTables.SIMPLE_DUNGEON) && event.getTable().getPool(DUNGEON_CHOCOLATE_PUDDING_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(DUNGEON_CHOCOLATE_PUDDING_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.25F))
-                    .add(LootItem.lootTableItem(ModItems.CHOCOLATE_PUDDING.get()))
-                    .build());
-        }
-
-        if (event.getKey().equals(BuiltInLootTables.END_CITY_TREASURE) && event.getTable().getPool(END_CITY_LITHIUM_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(END_CITY_LITHIUM_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.28F))
-                    .add(LootItem.lootTableItem(ModItems.LITHIUM_DEUTERIDE_CAT_FOOD.get()))
-                    .build());
-        }
-
-        if (event.getKey().equals(BuiltInLootTables.END_CITY_TREASURE) && event.getTable().getPool(END_CITY_SKELETON_CROWN_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(END_CITY_SKELETON_CROWN_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.24F))
-                    .add(LootItem.lootTableItem(ModItems.SKELETON_CROWN.get()))
-                    .build());
-        }
-
-        if (event.getKey().equals(BuiltInLootTables.ANCIENT_CITY) && event.getTable().getPool(ANCIENT_CITY_HOLY_SWORD_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(ANCIENT_CITY_HOLY_SWORD_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.12F))
-                    .add(LootItem.lootTableItem(ModItems.HOLY_SWORD.get()))
-                    .build());
-        }
-
-        if (event.getKey().equals(BuiltInLootTables.ANCIENT_CITY) && event.getTable().getPool(ANCIENT_CITY_MIGHTY_SWORD_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(ANCIENT_CITY_MIGHTY_SWORD_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.12F))
-                    .add(LootItem.lootTableItem(ModItems.MIGHTY_SWORD.get()))
-                    .build());
-        }
-
-        if (event.getKey().equals(BuiltInLootTables.ANCIENT_CITY) && event.getTable().getPool(ANCIENT_CITY_DARK_SWORD_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(ANCIENT_CITY_DARK_SWORD_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.12F))
-                    .add(LootItem.lootTableItem(ModItems.DARK_SWORD_BASE.get()))
-                    .build());
-        }
-
-        if (isBastionLoot(event) && event.getTable().getPool(BASTION_CURSED_CLEAVER_POOL) == null) {
-            float chance = event.getKey().equals(BuiltInLootTables.BASTION_TREASURE) ? 0.35F : 0.16F;
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(BASTION_CURSED_CLEAVER_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(chance))
-                    .add(LootItem.lootTableItem(ModItems.CURSED_CLEAVER.get()))
-                    .build());
-        }
-
-        if (event.getKey().equals(WARDEN_LOOT_TABLE) && event.getTable().getPool(WARDEN_VIRTS_LEG_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(WARDEN_VIRTS_LEG_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .add(LootItem.lootTableItem(ModItems.VIRTS_LEG.get()))
-                    .build());
-        }
-
-        if (event.getKey().equals(BuiltInLootTables.PIGLIN_BARTERING) && event.getTable().getPool(PIGLIN_BARTER_TP_TOME_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(PIGLIN_BARTER_TP_TOME_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.05F))
-                    .add(LootItem.lootTableItem(ModItems.TP_TOME.get()))
-                    .build());
-        }
-
-        if (isShipwreckLoot(event) && event.getTable().getPool(SHIPWRECK_DOMINO_POOL) == null) {
-            event.getTable().addPool(LootPool.lootPool()
-                    .name(SHIPWRECK_DOMINO_POOL)
-                    .setRolls(ConstantValue.exactly(1.0F))
-                    .when(LootItemRandomChanceCondition.randomChance(0.18F))
-                    .add(LootItem.lootTableItem(ModItems.DOMINO.get()))
-                    .build());
+            var pool = LootPool.lootPool().name(reward.pool).setRolls(ConstantValue.exactly(1.0F));
+            if (drop.chance() < 1.0F) {
+                pool.when(LootItemRandomChanceCondition.randomChance(drop.chance()));
+            }
+            event.getTable().addPool(pool.add(LootItem.lootTableItem(reward.item.get())).build());
         }
     }
 
-    private static boolean isBastionLoot(LootTableLoadEvent event) {
-        return event.getKey().equals(BuiltInLootTables.BASTION_TREASURE)
-                || event.getKey().equals(BuiltInLootTables.BASTION_OTHER)
-                || event.getKey().equals(BuiltInLootTables.BASTION_BRIDGE)
-                || event.getKey().equals(BuiltInLootTables.BASTION_HOGLIN_STABLE);
-    }
-
-    private static boolean isShipwreckLoot(LootTableLoadEvent event) {
-        return event.getKey().equals(BuiltInLootTables.SHIPWRECK_SUPPLY)
-                || event.getKey().equals(BuiltInLootTables.SHIPWRECK_TREASURE);
-    }
-
-    private ModLootTables() {
-    }
+    private ModLootTables() {}
 }

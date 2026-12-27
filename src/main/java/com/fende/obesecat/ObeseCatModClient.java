@@ -33,11 +33,8 @@ import com.fende.obesecat.client.CowKingCrownLayer;
 import com.fende.obesecat.client.SkeletonKingCrownLayer;
 import com.fende.obesecat.client.model.FatManModel;
 import com.fende.obesecat.entity.ObeseCat;
-import com.fende.obesecat.registry.ModBlocks;
 import com.fende.obesecat.registry.ModEntities;
 import com.fende.obesecat.registry.ModMenus;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -70,10 +67,6 @@ public class ObeseCatModClient {
 
     private void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.ATOMIC_FIRE.get(), RenderType.cutout());
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.TRINITITE.get(), RenderType.translucent());
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.TABBYRIUM_BLOSSOM_SAPLING.get(), RenderType.cutout());
-            ItemBlockRenderTypes.setRenderLayer(ModBlocks.TABBYRIUM_CLUSTER.get(), RenderType.cutout());
             ItemProperties.register(
                     ModItems.TABBYRIUM_SILO.get(),
                     ResourceLocation.fromNamespaceAndPath(ObeseCatMod.MOD_ID, "fill"),

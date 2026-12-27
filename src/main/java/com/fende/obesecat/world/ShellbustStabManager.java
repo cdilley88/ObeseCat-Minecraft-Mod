@@ -4,7 +4,6 @@ import com.fende.obesecat.registry.ModItems;
 import com.fende.obesecat.registry.ModSounds;
 import com.mojang.math.Transformation;
 import com.mojang.serialization.JsonOps;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -40,8 +39,8 @@ public final class ShellbustStabManager {
     private static final float OVERLAY_SCALE = 8.0F;
     private static final DustParticleOptions CRIMSON_DUST = new DustParticleOptions(new Vector3f(0.9F, 0.05F, 0.08F), 1.35F);
     private static final DustParticleOptions GOLD_DUST = new DustParticleOptions(new Vector3f(1.0F, 0.65F, 0.08F), 0.9F);
-    private static final List<PendingCast> PENDING_CASTS = new ArrayList<>();
-    private static final List<PendingOverlay> PENDING_OVERLAYS = new ArrayList<>();
+    private static final List<PendingCast> PENDING_CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingOverlay> PENDING_OVERLAYS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private ShellbustStabManager() {
     }

@@ -11,7 +11,10 @@
             {
               "function": "minecraft:set_components",
               "components": {
-                "minecraft:painting_variant": "obesecat:ember"
+                "minecraft:entity_data": {
+                  "id": "minecraft:painting",
+                  "variant": "obesecat:ember"
+                }
               }
             }
           ]

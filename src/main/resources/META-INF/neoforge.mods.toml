@@ -46,7 +46,7 @@ displayName="${mod_name}" #mandatory
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Adds a simple spawn egg for ObeseCat, a larger orange-and-white cat using vanilla cat behavior.
+Evolve animal companions, combine items in the Transmutation Cube, power equipment with Tabbyrium, and challenge the Cow King with skill swords.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

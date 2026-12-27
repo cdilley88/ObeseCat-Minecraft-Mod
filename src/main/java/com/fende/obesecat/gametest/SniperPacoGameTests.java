@@ -4,6 +4,7 @@ import com.fende.obesecat.ObeseCatMod;
 import com.fende.obesecat.registry.ModItems;
 import com.fende.obesecat.world.SniperPacoManager;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
@@ -11,6 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -20,16 +22,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class SniperPacoGameTests {
     private static final String TEMPLATE = "village/plains/houses/manhattan_bunker";
-    private static final float SNIPER_DAMAGE = 8.0F;
+    private static final float SNIPER_DAMAGE = 10.0F;
 
     @GameTest(template = TEMPLATE)
     public static void sniperPacoZoomsAndFiresImmediately(GameTestHelper helper) {
         var level = helper.getLevel();
-        var player = helper.makeMockServerPlayerInLevel();
-        player.moveTo(1.5D, 2.0D, 1.5D, 0.0F, 0.0F);
+        var player = GameTestPlayers.creative(helper);
+        for (int x = 1; x <= 7; x++) {
+            helper.setBlock(new BlockPos(x, 2, 1), Blocks.AIR);
+            helper.setBlock(new BlockPos(x, 3, 1), Blocks.AIR);
+        }
+        BlockPos start = helper.absolutePos(new BlockPos(1, 2, 1));
+        player.moveTo(start.getX() + 0.5D, start.getY(), start.getZ() + 0.5D, 0.0F, 0.0F);
 
-        Mob target = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, 7, 2, 1);
-        player.lookAt(EntityAnchorArgument.Anchor.EYES, target.position());
+        Mob target = helper.spawnWithNoFreeWill(EntityType.COW, 7, 2, 1);
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, target.getBoundingBox().getCenter());
 
         ItemStack sniperStack = new ItemStack(ModItems.SNIPER_PACO.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, sniperStack);

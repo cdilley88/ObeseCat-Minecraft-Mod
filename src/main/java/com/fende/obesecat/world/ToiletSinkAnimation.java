@@ -1,6 +1,5 @@
 package com.fende.obesecat.world;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -13,7 +12,7 @@ public final class ToiletSinkAnimation {
     private static final int SINK_TICKS = 60;
     private static final double SINK_DISTANCE = 1.35D;
     private static final double SINK_SPEED = -SINK_DISTANCE / SINK_TICKS;
-    private static final List<ActiveSink> ACTIVE_SINKS = new ArrayList<>();
+    private static final List<ActiveSink> ACTIVE_SINKS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private ToiletSinkAnimation() {
     }

@@ -86,6 +86,8 @@ public class TheCarver extends Monster {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    // NeoForge marks this hook override-only. Subclasses still delegate to the superclass.
+    @SuppressWarnings("deprecation")
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
         this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.CURSED_CLEAVER.get()));

@@ -11,7 +11,10 @@
             {
               "function": "minecraft:set_components",
               "components": {
-                "minecraft:painting_variant": "obesecat:domino"
+                "minecraft:entity_data": {
+                  "id": "minecraft:painting",
+                  "variant": "obesecat:domino"
+                }
               }
             }
           ]

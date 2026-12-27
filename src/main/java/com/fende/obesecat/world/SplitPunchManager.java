@@ -5,7 +5,6 @@ import com.fende.obesecat.registry.ModSounds;
 import com.fende.obesecat.world.LocalSoundHelper;
 import com.mojang.math.Transformation;
 import com.mojang.serialization.JsonOps;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -33,9 +32,9 @@ public final class SplitPunchManager {
     public static final int PARTICLE_DURATION_TICKS = 10;
     public static final int COOLDOWN_TICKS = 40;
 
-    private static final List<PendingCast> PENDING_CASTS = new ArrayList<>();
-    private static final List<PendingRemoval> PENDING_REMOVALS = new ArrayList<>();
-    private static final List<PendingParticles> PENDING_PARTICLES = new ArrayList<>();
+    private static final List<PendingCast> PENDING_CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingRemoval> PENDING_REMOVALS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingParticles> PENDING_PARTICLES = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private SplitPunchManager() {
     }

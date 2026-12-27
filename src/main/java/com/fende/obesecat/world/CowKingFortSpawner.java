@@ -84,12 +84,15 @@ public final class CowKingFortSpawner {
     }
 
     public static void tick(ServerLevel level) {
+        tick(level, level.getGameTime());
+    }
+
+    public static void tick(ServerLevel level, long gameTime) {
         FortRegistry registry = FORTS_BY_LEVEL.get(level);
         if (registry == null) {
             return;
         }
 
-        long gameTime = level.getGameTime();
         for (FortState fort : registry.forts.values()) {
             if (isCowKingActive(level, fort)) {
                 continue;

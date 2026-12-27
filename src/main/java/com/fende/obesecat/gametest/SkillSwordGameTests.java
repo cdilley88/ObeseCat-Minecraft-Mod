@@ -33,7 +33,7 @@ public final class SkillSwordGameTests {
                 "Holy Sword should use the shared sword shell and stay out of the held-use animation state"
         );
         helper.assertTrue(
-                holySword.getItem().getEnchantmentValue() == 10,
+                holySword.getEnchantmentValue() == 10,
                 "Holy Sword should keep the shared sword shell enchantment value"
         );
         helper.assertTrue(
@@ -67,7 +67,7 @@ public final class SkillSwordGameTests {
 
     @GameTest(template = TEMPLATE)
     public static void holySwordUsePassesWhileOnCooldown(GameTestHelper helper) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = GameTestPlayers.creative(helper);
         ItemStack holySword = new ItemStack(ModItems.HOLY_SWORD.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, holySword);
         player.getCooldowns().addCooldown(holySword.getItem(), 20);

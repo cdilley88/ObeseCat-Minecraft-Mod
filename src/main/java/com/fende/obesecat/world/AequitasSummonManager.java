@@ -38,8 +38,8 @@ public final class AequitasSummonManager {
     private static final DustParticleOptions ELECTRIC_BLUE = dust(0x39BFFF, 1.15F);
     private static final DustParticleOptions STORM_PURPLE = dust(0x8B4DFF, 1.1F);
     private static final DustParticleOptions SOUL_CYAN = dust(0x35FFF2, 1.05F);
-    private static final List<Cast> CASTS = new ArrayList<>();
-    private static final List<Attack> ATTACKS = new ArrayList<>();
+    private static final List<Cast> CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<Attack> ATTACKS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private AequitasSummonManager() {}
 

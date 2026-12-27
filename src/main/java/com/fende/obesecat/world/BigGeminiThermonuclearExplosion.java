@@ -2,10 +2,10 @@ package com.fende.obesecat.world;
 
 import com.fende.obesecat.network.BigGeminiNuclearPayload;
 import com.fende.obesecat.registry.ModBlocks;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -31,7 +31,7 @@ public final class BigGeminiThermonuclearExplosion {
     public static final int RIM_SCORCH_DURATION = 14;
 
     private static final double PACKET_DIST_RADIUS = 640.0D;
-    private static final List<DetonationSimulation> ACTIVE_DETONATIONS = new ArrayList<>();
+    private static final List<DetonationSimulation> ACTIVE_DETONATIONS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private BigGeminiThermonuclearExplosion() {
     }
@@ -194,7 +194,7 @@ public final class BigGeminiThermonuclearExplosion {
                 int x = centerX + dx;
                 int z = centerZ + dz;
 
-                if (!level.hasChunkAt(new BlockPos(x, origin.getY(), z))) {
+                if (!level.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
                     continue;
                 }
 
@@ -341,7 +341,7 @@ public final class BigGeminiThermonuclearExplosion {
                 int x = centerX + dx;
                 int z = centerZ + dz;
 
-                if (!level.hasChunkAt(new BlockPos(x, origin.getY(), z))) {
+                if (!level.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
                     continue;
                 }
 

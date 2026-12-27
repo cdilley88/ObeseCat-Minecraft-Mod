@@ -20,6 +20,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.EventHooks;
 
 public class SkeletonCrownItem extends Item {
     public SkeletonCrownItem(Properties properties) {
@@ -97,7 +98,7 @@ public class SkeletonCrownItem extends Item {
             SkeletonKing king = ModEntities.SKELETON_KING.get().create(serverLevel);
             if (king != null) {
                 king.moveTo(center.getX() + 0.5D, center.getY() + 0.5D, center.getZ() + 0.5D, player.getYRot() + 180.0F, 0.0F);
-                king.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(center), MobSpawnType.EVENT, null);
+                EventHooks.finalizeMobSpawn(king, serverLevel, serverLevel.getCurrentDifficultyAt(center), MobSpawnType.EVENT, null);
                 serverLevel.addFreshEntity(king);
             }
 

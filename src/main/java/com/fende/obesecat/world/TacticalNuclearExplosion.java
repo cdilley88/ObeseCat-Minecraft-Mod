@@ -1,10 +1,10 @@
 package com.fende.obesecat.world;
 
 import com.fende.obesecat.network.TacticalNuclearPayload;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -35,8 +35,8 @@ public final class TacticalNuclearExplosion {
     public static final int TOTAL_SIMULATION_TICKS = 200;
 
     private static final double PACKET_DIST_RADIUS = 256.0D;
-    private static final List<DetonationSimulation> ACTIVE_DETONATIONS = new ArrayList<>();
-    private static final List<PendingDelayedDetonation> PENDING_DETONATIONS = new ArrayList<>();
+    private static final List<DetonationSimulation> ACTIVE_DETONATIONS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingDelayedDetonation> PENDING_DETONATIONS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private TacticalNuclearExplosion() {
     }
@@ -176,29 +176,29 @@ public final class TacticalNuclearExplosion {
                 int x = centerX + dx;
                 int z = centerZ + dz;
 
-                if (!level.hasChunkAt(mutPos.set(x, origin.getY(), z))) {
+                if (!level.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
                     continue;
                 }
 
                 double distance = Math.sqrt((double) dx * dx + (double) dz * dz);
-                double rimNoise = (noise(x, z, 19L) * 2.0D) - 1.0D;
-                double pocketNoise = noise(x, z, 47L);
+                double rimNoise = (BlastNoise.sample(x, z, 19L) * 2.0D) - 1.0D;
+                double pocketNoise = BlastNoise.sample(x, z, 47L);
                 double effectiveRadius = craterRadius + (rimNoise * craterRadius * 0.14D) + (pocketNoise * craterRadius * 0.08D);
                 if (distance > effectiveRadius) {
                     continue;
                 }
 
                 double normalized = distance / effectiveRadius;
-                if (normalized > 0.94D && noise(x, z, 79L) > 0.60D) {
+                if (normalized > 0.94D && BlastNoise.sample(x, z, 79L) > 0.60D) {
                     continue;
                 }
 
                 int surfaceY = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mutPos.set(x, origin.getY(), z)).getY();
                 int canopyY = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, mutPos.set(x, origin.getY(), z)).getY();
                 int maxDepth = (int) (craterMaxDepth * (1.0D - Math.pow(normalized, 1.8D)));
-                maxDepth += (int) ((noise(x, z, 113L) - 0.5D) * Math.max(1.0D, craterMaxDepth * 0.28D));
+                maxDepth += (int) ((BlastNoise.sample(x, z, 113L) - 0.5D) * Math.max(1.0D, craterMaxDepth * 0.28D));
                 if (normalized > 0.75D) {
-                    maxDepth = (int) (maxDepth * (0.5D + noise(x, z, 151L) * 0.50D));
+                    maxDepth = (int) (maxDepth * (0.5D + BlastNoise.sample(x, z, 151L) * 0.50D));
                 }
                 if (maxDepth <= 0) {
                     continue;
@@ -250,11 +250,11 @@ public final class TacticalNuclearExplosion {
                 int x = centerX + dx;
                 int z = centerZ + dz;
 
-                if (!level.hasChunkAt(mutPos.set(x, origin.getY(), z))) {
+                if (!level.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
                     continue;
                 }
 
-                double edgeNoise = noise(x, z, 521L);
+                double edgeNoise = BlastNoise.sample(x, z, 521L);
                 double effectiveOuter = outerRadius - (edgeNoise * 2.5D);
                 if (distance > effectiveOuter) {
                     continue;
@@ -281,7 +281,7 @@ public final class TacticalNuclearExplosion {
                         level.setBlock(mutPos, Blocks.AIR.defaultBlockState(), 2);
                     } else if (state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.MOSS_BLOCK) || state.is(Blocks.DIRT)
                             || state.is(Blocks.PODZOL) || state.is(Blocks.ROOTED_DIRT)) {
-                        double scorchRoll = noise(x, z, 888L);
+                        double scorchRoll = BlastNoise.sample(x, z, 888L);
                         BlockState scorched = scorchRoll < 0.50D ? Blocks.COARSE_DIRT.defaultBlockState()
                                 : scorchRoll < 0.78D ? Blocks.SMOOTH_BASALT.defaultBlockState()
                                 : Blocks.GRAVEL.defaultBlockState();
@@ -387,7 +387,7 @@ public final class TacticalNuclearExplosion {
     }
 
     private static void maybePlaceBlastFire(ServerLevel level, BlockPos.MutableBlockPos mutPos, int x, int y, int z, double normalized) {
-        if (normalized < 0.20D || normalized > 0.95D || noise(x, z, 211L) < 0.88D) {
+        if (normalized < 0.20D || normalized > 0.95D || BlastNoise.sample(x, z, 211L) < 0.88D) {
             return;
         }
 
@@ -396,14 +396,6 @@ public final class TacticalNuclearExplosion {
         if (level.getBlockState(mutPos).isAir() && fire.canSurvive(level, mutPos)) {
             level.setBlock(mutPos, fire, 2);
         }
-    }
-
-    private static double noise(int x, int z, long salt) {
-        long value = (x * 341873128712L) ^ (z * 132897987541L) ^ salt;
-        value = (value ^ (value >>> 33)) * 0xff51afd7ed558ccdL;
-        value = (value ^ (value >>> 33)) * 0xc4ceb9fe1a85ec53L;
-        value = value ^ (value >>> 33);
-        return (double) (value & 0xFFFFFFL) / (double) 0x1000000L;
     }
 
     private static final class DetonationSimulation {

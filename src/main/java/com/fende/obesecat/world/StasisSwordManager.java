@@ -36,8 +36,8 @@ public final class StasisSwordManager {
             ObeseCatMod.MOD_ID,
             "stasisice"
     );
-    private static final List<PendingCast> PENDING_CASTS = new ArrayList<>();
-    private static final List<PendingFormation> PENDING_FORMATIONS = new ArrayList<>();
+    private static final List<PendingCast> PENDING_CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingFormation> PENDING_FORMATIONS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private StasisSwordManager() {
     }

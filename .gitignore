@@ -49,3 +49,7 @@ repo/
 
 ### Local Git Worktrees ###
 /.worktrees/
+
+/logs/
+/worktrees/
+/.venv/

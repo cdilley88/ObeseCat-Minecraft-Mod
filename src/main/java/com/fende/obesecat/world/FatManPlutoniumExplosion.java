@@ -1,10 +1,10 @@
 package com.fende.obesecat.world;
 
 import com.fende.obesecat.registry.ModBlocks;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -29,8 +29,8 @@ public final class FatManPlutoniumExplosion {
     public static final int PERIMETER_SCORCH_RADIUS = 145;
     public static final int SHOCKWAVE_DELAY_TICKS = 4;
 
-    private static final List<DetonationSimulation> ACTIVE_DETONATIONS = new ArrayList<>();
-    private static final List<PendingDelayedDetonation> PENDING_DETONATIONS = new ArrayList<>();
+    private static final List<DetonationSimulation> ACTIVE_DETONATIONS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingDelayedDetonation> PENDING_DETONATIONS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private FatManPlutoniumExplosion() {
     }
@@ -124,29 +124,29 @@ public final class FatManPlutoniumExplosion {
                 int x = centerX + dx;
                 int z = centerZ + dz;
 
-                if (!level.hasChunkAt(mutPos.set(x, origin.getY(), z))) {
+                if (!level.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
                     continue;
                 }
 
                 double distance = Math.sqrt((double) dx * dx + (double) dz * dz);
-                double rimNoise = (noise(x, z, 17L) * 2.0D) - 1.0D;
-                double pocketNoise = noise(x, z, 41L);
+                double rimNoise = (BlastNoise.sample(x, z, 17L) * 2.0D) - 1.0D;
+                double pocketNoise = BlastNoise.sample(x, z, 41L);
                 double effectiveRadius = craterRadius + (rimNoise * craterRadius * 0.13D) + (pocketNoise * craterRadius * 0.06D);
                 if (distance > effectiveRadius) {
                     continue;
                 }
 
                 double normalized = distance / effectiveRadius;
-                if (normalized > 0.92D && noise(x, z, 73L) > 0.55D) {
+                if (normalized > 0.92D && BlastNoise.sample(x, z, 73L) > 0.55D) {
                     continue;
                 }
 
                 int surfaceY = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mutPos.set(x, origin.getY(), z)).getY();
                 int canopyY = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, mutPos.set(x, origin.getY(), z)).getY();
                 int maxDepth = (int) (craterMaxDepth * (1.0D - Math.pow(normalized, 1.8D)));
-                maxDepth += (int) ((noise(x, z, 113L) - 0.5D) * Math.max(2.0D, craterMaxDepth * 0.24D));
+                maxDepth += (int) ((BlastNoise.sample(x, z, 113L) - 0.5D) * Math.max(2.0D, craterMaxDepth * 0.24D));
                 if (normalized > 0.72D) {
-                    maxDepth = (int) (maxDepth * (0.5D + noise(x, z, 151L) * 0.45D));
+                    maxDepth = (int) (maxDepth * (0.5D + BlastNoise.sample(x, z, 151L) * 0.45D));
                 }
                 if (maxDepth <= 0) {
                     continue;
@@ -199,12 +199,12 @@ public final class FatManPlutoniumExplosion {
                 int x = centerX + dx;
                 int z = centerZ + dz;
 
-                if (!level.hasChunkAt(mutPos.set(x, origin.getY(), z))) {
+                if (!level.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
                     continue;
                 }
 
                 // Check noise so perimeter edge is jagged and organic
-                double edgeNoise = noise(x, z, 521L);
+                double edgeNoise = BlastNoise.sample(x, z, 521L);
                 double effectiveOuter = outerRadius - (edgeNoise * 8.0D);
                 if (distance > effectiveOuter) {
                     continue;
@@ -233,7 +233,7 @@ public final class FatManPlutoniumExplosion {
                     } else if (state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.MOSS_BLOCK) || state.is(Blocks.DIRT)
                             || state.is(Blocks.PODZOL) || state.is(Blocks.ROOTED_DIRT)) {
                         // Reached natural soil under the tree or on the surface
-                        double scorchRoll = noise(x, z, 888L);
+                        double scorchRoll = BlastNoise.sample(x, z, 888L);
                         BlockState scorched = scorchRoll < 0.45D ? Blocks.COARSE_DIRT.defaultBlockState()
                                 : scorchRoll < 0.72D ? Blocks.SMOOTH_BASALT.defaultBlockState()
                                 : Blocks.GRAVEL.defaultBlockState();
@@ -286,7 +286,7 @@ public final class FatManPlutoniumExplosion {
             double dx = entity.getX() - origin.getX();
             double dz = entity.getZ() - origin.getZ();
             double distance = Math.sqrt(dx * dx + dz * dz);
-            double effectiveRadius = craterRadius + ((noise(entity.blockPosition().getX(), entity.blockPosition().getZ(), 307L) * 2.0D) - 1.0D) * craterRadius * 0.16D;
+            double effectiveRadius = craterRadius + ((BlastNoise.sample(entity.blockPosition().getX(), entity.blockPosition().getZ(), 307L) * 2.0D) - 1.0D) * craterRadius * 0.16D;
             if (distance <= effectiveRadius) {
                 entity.discard();
             }
@@ -315,7 +315,7 @@ public final class FatManPlutoniumExplosion {
     }
 
     private static void maybePlaceBlastFire(ServerLevel level, BlockPos.MutableBlockPos mutPos, int x, int y, int z, double normalized) {
-        if (normalized < 0.22D || normalized > 0.95D || noise(x, z, 211L) < 0.93D) {
+        if (normalized < 0.22D || normalized > 0.95D || BlastNoise.sample(x, z, 211L) < 0.93D) {
             return;
         }
 
@@ -324,14 +324,6 @@ public final class FatManPlutoniumExplosion {
         if (level.getBlockState(mutPos).isAir() && fire.canSurvive(level, mutPos)) {
             level.setBlock(mutPos, fire, 2);
         }
-    }
-
-    private static double noise(int x, int z, long salt) {
-        long value = (x * 341873128712L) ^ (z * 132897987541L) ^ salt;
-        value = (value ^ (value >>> 33)) * 0xff51afd7ed558ccdL;
-        value = (value ^ (value >>> 33)) * 0xc4ceb9fe1a85ec53L;
-        value = value ^ (value >>> 33);
-        return (double) (value & 0xFFFFFFL) / (double) 0x1000000L;
     }
 
     private static final class DetonationSimulation {

@@ -3,7 +3,6 @@ package com.fende.obesecat.world;
 import com.fende.obesecat.registry.ModItems;
 import com.fende.obesecat.registry.ModSounds;
 import com.mojang.math.Transformation;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -37,8 +36,8 @@ public final class VeritasSummonManager {
     private static final int[] CAST_COLORS = {0xFF2BD6, 0x00F5FF, 0x8A2BFF, 0xFFF200, 0x39FF88};
     private static final DustParticleOptions GOLD = dust(0xFFD34E, 1.35F);
     private static final DustParticleOptions WHITE_GOLD = dust(0xFFF4C2, 1.05F);
-    private static final List<Cast> CASTS = new ArrayList<>();
-    private static final List<Attack> ATTACKS = new ArrayList<>();
+    private static final List<Cast> CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<Attack> ATTACKS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private VeritasSummonManager() {}
 

@@ -1,7 +1,6 @@
 package com.fende.obesecat.world;
 
 import com.fende.obesecat.registry.ModSounds;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
@@ -10,7 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public final class PacoBarkBurst {
-    private static final List<PendingBark> PENDING_BARKS = new ArrayList<>();
+    private static final List<PendingBark> PENDING_BARKS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private PacoBarkBurst() {
     }

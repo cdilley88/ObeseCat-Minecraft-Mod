@@ -43,8 +43,8 @@ public final class PraxisSummonManager {
     private static final DustParticleOptions DEEP_BLUE = dust(0x4A9DFF, 1.0F);
     private static final BlockParticleOption ICE_SHARD =
             new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState());
-    private static final List<Cast> CASTS = new ArrayList<>();
-    private static final List<Attack> ATTACKS = new ArrayList<>();
+    private static final List<Cast> CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<Attack> ATTACKS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private PraxisSummonManager() {}
 

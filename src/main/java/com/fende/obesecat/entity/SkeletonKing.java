@@ -47,6 +47,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
 
 public class SkeletonKing extends Monster implements RangedAttackMob {
     private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(
@@ -87,6 +88,8 @@ public class SkeletonKing extends Monster implements RangedAttackMob {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    // NeoForge marks this hook override-only. Subclasses still delegate to the superclass.
+    @SuppressWarnings("deprecation")
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
         this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.MIGHTY_SWORD.get()));
@@ -321,7 +324,7 @@ public class SkeletonKing extends Monster implements RangedAttackMob {
                     Skeleton minion = EntityType.SKELETON.create(serverLevel);
                     if (minion != null) {
                         minion.moveTo(spawnPos.getX() + 0.5D, spawnPos.getY(), spawnPos.getZ() + 0.5D, 0.0F, 0.0F);
-                        minion.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(spawnPos), MobSpawnType.MOB_SUMMONED, null);
+                        EventHooks.finalizeMobSpawn(minion, serverLevel, serverLevel.getCurrentDifficultyAt(spawnPos), MobSpawnType.MOB_SUMMONED, null);
                         minion.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
                         minion.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
                         minion.setDropChance(EquipmentSlot.HEAD, 0.0F);

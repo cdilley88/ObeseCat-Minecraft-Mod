@@ -33,8 +33,8 @@ public final class ParadoxSummonManager {
     public static final double ATTACK_RADIUS = 12.0D;
     public static final float DAMAGE_PER_PULSE = 40.0F;
 
-    private static final List<Cast> CASTS = new ArrayList<>();
-    private static final List<Attack> ATTACKS = new ArrayList<>();
+    private static final List<Cast> CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<Attack> ATTACKS = LevelEffects.SERVER.createList(effect -> effect.level);
     private static final int[] COLORS = {0xFF2BD6, 0x00F5FF, 0x8A2BFF, 0xFFF200, 0x39FF88};
     private static final int[] CHROMATIC_COLORS = {0x00FFFF, 0xFF2020, 0x35FF58};
 

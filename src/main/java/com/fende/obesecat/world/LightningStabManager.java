@@ -1,7 +1,6 @@
 package com.fende.obesecat.world;
 
 import com.fende.obesecat.registry.ModSounds;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,8 +22,8 @@ public final class LightningStabManager {
     public static final int PILLAR_DURATION_TICKS = 18;
     public static final int COOLDOWN_TICKS = 80;
 
-    private static final List<PendingCast> PENDING_CASTS = new ArrayList<>();
-    private static final List<PendingPillar> PENDING_PILLARS = new ArrayList<>();
+    private static final List<PendingCast> PENDING_CASTS = LevelEffects.SERVER.createList(effect -> effect.level);
+    private static final List<PendingPillar> PENDING_PILLARS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private LightningStabManager() {
     }

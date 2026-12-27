@@ -83,6 +83,6 @@ The high-capacity power grid reservoir:
 
 ## 5. Consumer Tech
 
-- **Cat Charger (`obesecat:cat_charger`):** Buffers 500,000 FE and charges items at 200 FE/tick.
+- **Tabbyrium Silo:** Place an FE item in the integrated charging slot to charge it at up to 10,000 FE/tick. The silo replaces the standalone Cat Charger.
 - **Portable Cat Charger (`obesecat:portable_cat_charger`):** 500,000 FE inventory battery that charges held weapons and items at up to 1,000 FE/tick.
 - **Skill & Summon Items:** Holy Sword, Mighty Sword, Dark Sword skills, and Magicite summons consume Forge Energy directly from player FE items.

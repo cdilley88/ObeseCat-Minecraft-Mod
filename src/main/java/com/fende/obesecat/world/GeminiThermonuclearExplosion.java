@@ -3,11 +3,11 @@ package com.fende.obesecat.world;
 import com.fende.obesecat.network.GeminiNuclearPayload;
 import com.fende.obesecat.registry.ModBlocks;
 import com.fende.obesecat.registry.ModSounds;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -33,7 +33,7 @@ public final class GeminiThermonuclearExplosion {
     public static final int APEX_HEIGHT = 100;
     private static final double PACKET_DIST_RADIUS = 512.0D;
 
-    private static final List<DetonationSimulation> ACTIVE_DETONATIONS = new ArrayList<>();
+    private static final List<DetonationSimulation> ACTIVE_DETONATIONS = LevelEffects.SERVER.createList(effect -> effect.level);
 
     private GeminiThermonuclearExplosion() {
     }
@@ -162,11 +162,11 @@ public final class GeminiThermonuclearExplosion {
                 int z = centerZ + dz;
 
                 // Ensure chunk is loaded to prevent lag
-                if (!level.hasChunkAt(new BlockPos(x, origin.getY(), z))) {
+                if (!level.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
                     continue;
                 }
 
-                double rimNoise = (noise(x, z, 137L) * 2.0D) - 1.0D;
+                double rimNoise = (BlastNoise.sample(x, z, 137L) * 2.0D) - 1.0D;
                 double effectiveCraterR = CRATER_RADIUS + (rimNoise * CRATER_RADIUS * 0.12D);
 
                 if (dist <= effectiveCraterR) {
@@ -175,9 +175,9 @@ public final class GeminiThermonuclearExplosion {
                     int surfaceY = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mutPos.set(x, origin.getY(), z)).getY();
 
                     int baseDepth = (int) (CRATER_MAX_DEPTH * (1.0D - Math.pow(norm, 1.82D)));
-                    int depth = baseDepth + (int) ((noise(x, z, 911L) - 0.5D) * 4.5D);
+                    int depth = baseDepth + (int) ((BlastNoise.sample(x, z, 911L) - 0.5D) * 4.5D);
                     if (norm > 0.75D) {
-                        depth = (int) (depth * (0.6D + noise(x, z, 313L) * 0.4D));
+                        depth = (int) (depth * (0.6D + BlastNoise.sample(x, z, 313L) * 0.4D));
                     }
 
                     if (depth > 0) {
@@ -200,8 +200,8 @@ public final class GeminiThermonuclearExplosion {
                     // === UPHEAVED EJECTA RIM ===
                     double ejectaNorm = (dist - effectiveCraterR) / (effectiveCraterR * 0.14D);
                     double ridgeStrength = Math.sin(ejectaNorm * Math.PI);
-                    if (ridgeStrength > 0.15D && noise(x, z, 719L) > 0.35D) {
-                        int ejectaHeight = (int) Math.round(ridgeStrength * 3.2D + (noise(x, z, 521L) - 0.5D) * 1.8D);
+                    if (ridgeStrength > 0.15D && BlastNoise.sample(x, z, 719L) > 0.35D) {
+                        int ejectaHeight = (int) Math.round(ridgeStrength * 3.2D + (BlastNoise.sample(x, z, 521L) - 0.5D) * 1.8D);
                         if (ejectaHeight > 0) {
                             placeUpheavedEjecta(level, mutPos, x, z, ejectaHeight);
                         }
@@ -216,7 +216,7 @@ public final class GeminiThermonuclearExplosion {
 
     private static void vitrifyCraterFloor(ServerLevel level, BlockPos.MutableBlockPos mutPos, int x, int bottomY, int z, double norm, int centerX, int centerZ) {
         mutPos.set(x, bottomY, z);
-        double matNoise = noise(x, z, 401L);
+        double matNoise = BlastNoise.sample(x, z, 401L);
 
         BlockState glazedBlock;
         // Exactly 4 blocks of Trinitite produced at the center epicenter of the crater
@@ -268,7 +268,7 @@ public final class GeminiThermonuclearExplosion {
         }
 
         // Random blast fire scattered across the crater floor to light it up naturally
-        if (!isCenterTrinitite && noise(x, z, 827L) > 0.86D) {
+        if (!isCenterTrinitite && BlastNoise.sample(x, z, 827L) > 0.86D) {
             mutPos.set(x, bottomY + 1, z);
             if (level.getBlockState(mutPos).isAir() && Blocks.FIRE.defaultBlockState().canSurvive(level, mutPos)) {
                 level.setBlock(mutPos, Blocks.FIRE.defaultBlockState(), 2);
@@ -281,7 +281,7 @@ public final class GeminiThermonuclearExplosion {
 
         for (int h = 1; h <= height; h++) {
             mutPos.set(x, surfaceY + h, z);
-            double mat = noise(x + h, z, 941L);
+            double mat = BlastNoise.sample(x + h, z, 941L);
             BlockState ejecta = mat < 0.35D ? Blocks.COBBLESTONE.defaultBlockState()
                     : mat < 0.65D ? Blocks.BASALT.defaultBlockState()
                     : mat < 0.85D ? Blocks.COARSE_DIRT.defaultBlockState()
@@ -321,7 +321,7 @@ public final class GeminiThermonuclearExplosion {
         mutPos.set(x, groundY, z);
         BlockState ground = level.getBlockState(mutPos);
         if (ground.is(Blocks.GRASS_BLOCK) || ground.is(Blocks.MOSS_BLOCK) || ground.is(Blocks.DIRT)) {
-            double scorchRoll = noise(x, z, 617L);
+            double scorchRoll = BlastNoise.sample(x, z, 617L);
             BlockState scorched = scorchRoll < 0.50D ? Blocks.COARSE_DIRT.defaultBlockState()
                     : scorchRoll < 0.75D ? Blocks.GRAVEL.defaultBlockState()
                     : scorchRoll < 0.90D ? Blocks.GRAVEL.defaultBlockState()
@@ -469,14 +469,6 @@ public final class GeminiThermonuclearExplosion {
         level.sendParticles(ParticleTypes.ASH, ox, oy, oz, 55, 38.0D, 14.0D, 38.0D, 0.015D);
         level.sendParticles(ParticleTypes.WHITE_ASH, ox, oy, oz, 35, 34.0D, 12.0D, 34.0D, 0.012D);
         level.sendParticles(ParticleTypes.FALLING_OBSIDIAN_TEAR, ox, oy + 8.0D, oz, 12, 28.0D, 6.0D, 28.0D, 0.0D);
-    }
-
-    private static double noise(int x, int z, long salt) {
-        long value = (x * 341873128712L) ^ (z * 132897987541L) ^ salt;
-        value = (value ^ (value >>> 33)) * 0xff51afd7ed558ccdL;
-        value = (value ^ (value >>> 33)) * 0xc4ceb9fe1a85ec53L;
-        value = value ^ (value >>> 33);
-        return (double) (value & 0xFFFFFFL) / (double) 0x1000000L;
     }
 
     private static final class DetonationSimulation {
