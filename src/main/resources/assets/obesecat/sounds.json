@@ -138,17 +138,17 @@
   },
   "item.domino.meow1": {
     "sounds": [
-      "obesecat:item/domino/domino1"
+      { "name": "obesecat:item/domino/domino1", "volume": 1.35 }
     ]
   },
   "item.domino.meow2": {
     "sounds": [
-      "obesecat:item/domino/domino2"
+      { "name": "obesecat:item/domino/domino2", "volume": 1.35 }
     ]
   },
   "item.domino.meow3": {
     "sounds": [
-      "obesecat:item/domino/domino3"
+      { "name": "obesecat:item/domino/domino3", "volume": 1.35 }
     ]
   },
   "block.chocolate_pudding.pudding1": {

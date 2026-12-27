@@ -46,9 +46,7 @@ public final class SniperPacoManager {
         player.getCooldowns().addCooldown(ModItems.SNIPER_PACO.get(), cooldownTicks);
         player.serverLevel().playSound(
                 null,
-                player.getX(),
-                player.getY(),
-                player.getZ(),
+                player,
                 switch (player.serverLevel().random.nextInt(3)) {
                     case 0 -> ModSounds.PACO_BARK_1.get();
                     case 1 -> ModSounds.PACO_BARK_2.get();

@@ -1,9 +1,11 @@
 package com.fende.obesecat.client;
 
 import com.fende.obesecat.ObeseCatMod;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.LightLayer;
@@ -38,14 +40,19 @@ public final class NightVisionOverlay {
         int height = guiGraphics.guiHeight();
 
         // 1. High-resolution panoramic visor mask (wide viewing port, hotbar open at bottom)
-        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
         guiGraphics.blit(VISOR_OVERLAY, 0, 0, 0.0F, 0.0F, width, height, width, height);
+        RenderSystem.disableBlend();
+        RenderSystem.depthMask(true);
+        RenderSystem.enableDepthTest();
 
-        // 2. Subtle CRT / Phosphor screen tint & fine horizontal scanlines
-        guiGraphics.fill(0, 0, width, height, 0x0A00FF40);
+        // 2. Subtle CRT / Phosphor screen tint & fine horizontal scanlines (no depth writes)
+        guiGraphics.fill(RenderType.guiOverlay(), 0, 0, width, height, 0x0A00FF40);
         for (int y = 0; y < height; y += 4) {
-            guiGraphics.fill(0, y, width, y + 1, 0x0500FF33);
+            guiGraphics.fill(RenderType.guiOverlay(), 0, y, width, y + 1, 0x0500FF33);
         }
 
         // 3. Center Aiming Reticle (Subtle corner brackets around crosshair)

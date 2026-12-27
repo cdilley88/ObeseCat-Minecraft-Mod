@@ -47,10 +47,9 @@ public class PacoItem extends Item {
             return InteractionResultHolder.fail(stack);
         }
 
-        SoundEvent bark = getBarkSound(level);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), bark, SoundSource.PLAYERS, 1.0F, 0.95F + (level.random.nextFloat() * 0.1F));
-
         if (!level.isClientSide()) {
+            SoundEvent bark = getBarkSound(level);
+            level.playSound(null, player, bark, SoundSource.PLAYERS, 1.0F, 0.95F + (level.random.nextFloat() * 0.1F));
             applyBarkEffect(player);
 
             if (usesStinkMeter()) {

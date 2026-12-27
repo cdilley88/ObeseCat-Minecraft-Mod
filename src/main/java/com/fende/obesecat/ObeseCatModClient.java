@@ -24,6 +24,7 @@ import com.fende.obesecat.client.NightVisionOverlay;
 import com.fende.obesecat.client.ScannerOverlay;
 import com.fende.obesecat.client.ScannerMobTagRenderer;
 import com.fende.obesecat.client.TelemetryOverlay;
+import com.fende.obesecat.client.ObeseCatMoonRenderer;
 import com.fende.obesecat.client.ObeseCatRenderer;
 import com.fende.obesecat.client.ObeseCatTimerOverlay;
 import com.fende.obesecat.client.SniperPacoInputHandler;
@@ -45,6 +46,7 @@ import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 @Mod(value = ObeseCatMod.MOD_ID, dist = Dist.CLIENT)
 public class ObeseCatModClient {
@@ -62,6 +64,7 @@ public class ObeseCatModClient {
         NeoForge.EVENT_BUS.addListener(GeminiFireballRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.addListener(BigGeminiFireballRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.addListener(TacticalFireballRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(ObeseCatMoonRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.register(ScannerMobTagRenderer.class);
     }
 
@@ -98,9 +101,9 @@ public class ObeseCatModClient {
 
     private void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(ObeseCatTimerOverlay.ID, ObeseCatTimerOverlay::render);
-        event.registerAboveAll(NightVisionOverlay.ID, NightVisionOverlay::render);
-        event.registerAboveAll(TelemetryOverlay.ID, TelemetryOverlay::render);
-        event.registerAboveAll(ScannerOverlay.ID, ScannerOverlay::render);
+        event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, NightVisionOverlay.ID, NightVisionOverlay::render);
+        event.registerAbove(NightVisionOverlay.ID, TelemetryOverlay.ID, TelemetryOverlay::render);
+        event.registerAbove(TelemetryOverlay.ID, ScannerOverlay.ID, ScannerOverlay::render);
         event.registerAboveAll(FissionFirestormOverlay.ID, FissionFirestormOverlay::render);
         event.registerAboveAll(IonStormOverlay.ID, IonStormOverlay::render);
         event.registerAboveAll(NuclearFlashOverlay.ID, NuclearFlashOverlay::render);

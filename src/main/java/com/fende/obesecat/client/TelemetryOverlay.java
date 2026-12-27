@@ -56,7 +56,7 @@ public final class TelemetryOverlay {
         renderCenterReticleBrackets(guiGraphics, width / 2, height / 2);
 
         // 3. Top Center Compass Ribbon
-        renderCompassRibbon(guiGraphics, mc, width);
+        renderCompassRibbon(guiGraphics, mc, width, height);
 
         // 4. Top-Left Position & Chunk Telemetry (Cleanly offset below NVG if active)
         renderPositionTelemetry(guiGraphics, mc);
@@ -103,9 +103,10 @@ public final class TelemetryOverlay {
         guiGraphics.fill(cx + 17, cy + 4, cx + 18, cy + 8, c);
     }
 
-    private static void renderCompassRibbon(GuiGraphics guiGraphics, Minecraft mc, int width) {
+    private static void renderCompassRibbon(GuiGraphics guiGraphics, Minecraft mc, int width, int height) {
         int cx = width / 2;
-        int y = 10;
+        // Offset below top-center tooltip mods (Jade/WAILA/WTHIT), clamped safely above the center reticle.
+        int y = Math.min(48, Math.max(10, (height / 2) - 42));
         float yaw = Mth.wrapDegrees(mc.player.getYRot());
         if (yaw < 0) {
             yaw += 360.0F;

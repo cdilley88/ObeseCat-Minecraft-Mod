@@ -13,8 +13,8 @@ public class AssaultPacoItem extends AttackPacoItem {
     protected void applyBarkEffect(Player player) {
         super.applyBarkEffect(player);
         if (player.level() instanceof ServerLevel level) {
-            PacoBarkBurst.schedule(level, player.getX(), player.getY(), player.getZ(), 3);
-            PacoBarkBurst.schedule(level, player.getX(), player.getY(), player.getZ(), 6);
+            PacoBarkBurst.schedule(level, player, 3);
+            PacoBarkBurst.schedule(level, player, 6);
         }
     }
 
