@@ -1,0 +1,34 @@
+{
+  "name": "The Cow King",
+  "category": "obesecat:bosses_and_trials",
+  "icon": "obesecat:cow_level_portal",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "obesecat:virts_leg",
+      "title": "Wirt's Leg (Warden)",
+      "link_recipe": false,
+      "text": "The Cow Level key begins in the $(3)Deep Dark$(0).$(br2)Slay the $(1)Warden$(0) to claim $(6)Wirt's Leg$(0) (100% drop)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "obesecat:tp_tome",
+      "title": "Tome of Town Portal",
+      "link_recipe": false,
+      "text": "Barter gold ingots with Nether $(6)Piglins$(0) for the rare $(5)Tome of Town Portal$(0) (5% barter chance).$(br2)Also used with Ember to craft the $(d)Wormhole Ember$(0)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "obesecat:cow_level_portal",
+      "title": "Opening the Portal",
+      "link_recipe": false,
+      "text": "Transmute in the $(5)Transmutation Cube$(0):$(br)$(bullet) $(6)Wirt's Leg$(0)$(br)$(bullet) $(5)Tome of Town Portal$(0)$(br2)Right-click solid ground with the $(c)Cow Level Portal$(0) to travel to the Cow Level and assault the Cow King's Fort."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Battle & Spoils",
+      "text": "The $(6)Cow King$(0) wields an executioner's halberd, calls lightning storms, and performs 360-degree whirlwind cleaves.$(br2)Drops (1 guaranteed + bonus roll, equal weight):$(br)$(bullet) $(b)Holy Knight Token$(0) (Stasis Sword)$(br)$(bullet) $(f)White Knight Symbol$(0) (Split Punch)$(br)$(bullet) $(8)Dark Knight Bracer$(0) (Crush Punch)$(br)$(bullet) $(e)Ark Knight Jewel$(0) (Lightning Stab)$(br)$(bullet) $(6)Sword Saint Insignia$(0) (Holy Explosion)$(br)$(bullet) $(5)Dimensional Semiconductor (ITH)$(0)"
+    }
+  ]
+}

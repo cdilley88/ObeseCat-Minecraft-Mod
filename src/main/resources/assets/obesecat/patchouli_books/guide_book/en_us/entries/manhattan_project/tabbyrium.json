@@ -1,34 +1,37 @@
 {
   "name": "Tabbyrium Harvesting",
   "category": "obesecat:manhattan_project",
-  "icon": "obesecat:tabbyrium_crystal",
-  "sortnum": 4,
+  "icon": "obesecat:tabbyrium_blossom_sapling",
+  "sortnum": 5,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "obesecat:tabbyrium_blossom_sapling",
+      "type": "patchouli:crafting",
+      "recipe": "obesecat:tabbyrium_blossom_sapling",
       "title": "Tabbyrium Blossom",
-      "link_recipe": true,
-      "text": "Crafted on a Crafting Table using $(2)4 Trinitite$(0), $(6)2 Overdrive Powder$(0), $(c)Redstone Dust$(0), and any $(a)Sapling$(0).$(br2)When grown, it sprouts a 3–5 block tall stalk that extends root tendrils across the terrain (capped at ~18 crust blocks). Its crown $(a)Spore Pod$(0) actively nurtures pulsing crystal clusters along these veins."
+      "text": "Craft with $(2)4 Trinitite$(0), $(6)2 Blaze Powder$(0), $(c)Redstone Dust$(0), and any $(a)Sapling$(0).$(br2)When grown, its stalk leaches nearby ground into $(8)Tabbyrium Crust$(0), which sprouts and matures crystal $(a)Tabbyrium Clusters$(0)."
     },
     {
       "type": "patchouli:text",
-      "title": "Radiation & Wither",
-      "text": "$(c)BIOLOGICAL HAZARD:$(0)$(br)Tabbyrium fields leach organic matter. Stepping onto $(8)Tabbyrium Crust$(0) or brush against $(a)Tabbyrium Clusters$(0) will violently afflict you with $(4)Wither$(0) and lacerations.$(br2)Harvest clusters at stage 3 using a pickaxe for maximum shard yield."
+      "title": "Hazards & Crystals",
+      "text": "$(c)BIOLOGICAL HAZARD:$(0) Stepping on $(8)Tabbyrium Crust$(0) or $(a)Tabbyrium Clusters$(0) inflicts $(4)Wither$(0).$(br2)Mine mature (stage 3) clusters with a pickaxe for 2-4 $(a)Tabbyrium Shards$(0). Craft $(6)4 Shards (2x2)$(0) into a dense $(a)Tabbyrium Crystal$(0)."
     },
     {
-      "type": "patchouli:spotlight",
-      "item": "obesecat:tabbyrium_refinery",
+      "type": "patchouli:crafting",
+      "recipe": "obesecat:tabbyrium_refinery",
       "title": "Tabbyrium Refinery",
-      "link_recipe": true,
-      "text": "Process $(a)Tabbyrium Shards$(0) (10,000 FE) or dense $(a)Crystals$(0) (45,000 FE) inside the $(2)Tabbyrium Refinery$(0).$(br2)Features automated I/O configuration sides and an internal power buffer to pump energy directly into neighboring conduits or Silos."
+      "text": "Processes $(a)Tabbyrium Shards$(0) (10,000 FE) and $(a)Tabbyrium Crystals$(0) (45,000 FE) into standard Forge Energy (FE).$(br2)Includes configurable 6-face item input and power output automation."
     },
     {
-      "type": "patchouli:spotlight",
-      "item": "obesecat:tabbyrium_silo",
-      "title": "Tabbyrium Silos",
-      "link_recipe": true,
-      "text": "Crafted from Iron Blocks, Copper Blocks, and a core block of $(2)Trinitite$(0).$(br2)Stores $(6)1,000,000 FE$(0) with live exterior fluid gauges. Right-click opens the Command Console with an integrated $(a)Induction Charging Slot$(0) to charge held gear and Portable Cat Chargers at 10,000 FE/t! If capacity maxes out, tactical $(c)EVA 'SILOS NEEDED'$(0) alarms sound."
+      "type": "patchouli:crafting",
+      "recipe": "obesecat:tabbyrium_silo",
+      "title": "Silo & Power Usage",
+      "text": "The $(2)Tabbyrium Silo$(0) stores $(6)1,000,000 FE$(0) with a built-in item charging slot (up to 10,000 FE/t) and exterior fill gauge.$(br2)Tabbyrium powers $(5)Magicite Summons$(0) (10,000 FE per cast) and works with other FE mods like Pipez, Mekanism, and RFTools."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "obesecat:portable_cat_charger",
+      "title": "Portable Cat Charger",
+      "text": "Craft with $(2)4 Trinitite$(0), $(f)2 Iron Ingots$(0), and $(c)Redstone Dust$(0).$(br2)A $(6)500,000 FE$(0) inventory battery that charges FE items such as Magicite Summons on the move at up to 1,000 FE/t."
     }
   ]
 }

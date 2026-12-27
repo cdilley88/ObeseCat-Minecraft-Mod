@@ -1,0 +1,25 @@
+{
+  "name": "The Skeleton King",
+  "category": "obesecat:bosses_and_trials",
+  "icon": "obesecat:skeleton_crown",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "obesecat:skeleton_crown",
+      "title": "Finding the Crown",
+      "link_recipe": false,
+      "text": "Retrieve the $(6)Skeleton Crown$(0) from $(5)End City Treasure$(0) chests (24% chance).$(br2)Build a vertical $(8)T-altar using 4 Bone Blocks$(0) — identical to a Wither body (1 base, 1 center, 2 horizontal arms)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Summoning Ritual",
+      "text": "Right-click any Bone Block of the 4-block T-altar with the $(6)Skeleton Crown$(0).$(br2)The altar detonates in soul fire, consuming the crown and awakening $(4)The Skeleton King$(0) (500 HP)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Battle & Spoils",
+      "text": "The Skeleton King wields a Mighty Sword and summons armored skeleton minions.$(br2)Drops upon defeat:$(br)$(bullet) $(6)1 guaranteed$(0) (+ 40% chance for a 2nd distinct) $(d)Royal Perfume$(0): Cherche, Salty Rage, Chantage, or Setiemson$(br)$(bullet) $(b)35% Quantum Semiconductor (JAH)$(0)$(br)$(bullet) $(8)25% Skeleton Crown$(0) (rematch)"
+    }
+  ]
+}

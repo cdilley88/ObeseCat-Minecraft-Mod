@@ -32,8 +32,7 @@ public final class ModLootTables {
         DARK_SWORD_BASE("ancient_city_dark_sword", () -> ModItems.DARK_SWORD_BASE.get()),
         CURSED_CLEAVER("bastion_cursed_cleaver", () -> ModItems.CURSED_CLEAVER.get()),
         VIRTS_LEG("warden_virts_leg", () -> ModItems.VIRTS_LEG.get()),
-        TP_TOME("piglin_barter_tp_tome", () -> ModItems.TP_TOME.get()),
-        DOMINO("shipwreck_domino", () -> ModItems.DOMINO.get());
+        TP_TOME("piglin_barter_tp_tome", () -> ModItems.TP_TOME.get());
 
         final String pool;
         final Supplier<Item> item;
@@ -47,7 +46,6 @@ public final class ModLootTables {
     record Drop(Reward reward, float chance) {}
 
     private static final List<Drop> BASTION = List.of(new Drop(Reward.CURSED_CLEAVER, 0.16F));
-    private static final List<Drop> SHIPWRECK = List.of(new Drop(Reward.DOMINO, 0.18F));
     private static final Map<ResourceKey<LootTable>, List<Drop>> DROPS = Map.ofEntries(
             Map.entry(BuiltInLootTables.SIMPLE_DUNGEON, List.of(
                     new Drop(Reward.TOILET, 0.22F), new Drop(Reward.CHOCOLATE_PUDDING, 0.25F))),
@@ -61,9 +59,7 @@ public final class ModLootTables {
             Map.entry(BuiltInLootTables.BASTION_BRIDGE, BASTION),
             Map.entry(BuiltInLootTables.BASTION_HOGLIN_STABLE, BASTION),
             Map.entry(WARDEN_LOOT_TABLE, List.of(new Drop(Reward.VIRTS_LEG, 1.0F))),
-            Map.entry(BuiltInLootTables.PIGLIN_BARTERING, List.of(new Drop(Reward.TP_TOME, 0.05F))),
-            Map.entry(BuiltInLootTables.SHIPWRECK_SUPPLY, SHIPWRECK),
-            Map.entry(BuiltInLootTables.SHIPWRECK_TREASURE, SHIPWRECK)
+            Map.entry(BuiltInLootTables.PIGLIN_BARTERING, List.of(new Drop(Reward.TP_TOME, 0.05F)))
     );
 
     static List<Drop> dropsFor(ResourceKey<LootTable> key) {

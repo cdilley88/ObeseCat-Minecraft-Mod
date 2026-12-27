@@ -47,7 +47,9 @@ public class SkillSwordItem extends Item {
             if (!cast(serverLevel, player, usedHand, stack)) {
                 return InteractionResultHolder.pass(stack);
             }
-            CastItemEnergy.consume(stack, castEnergyCost);
+            if (castEnergyCost > 0) {
+                CastItemEnergy.consume(stack, castEnergyCost);
+            }
         } else {
             return InteractionResultHolder.pass(stack);
         }
@@ -133,10 +135,6 @@ public class SkillSwordItem extends Item {
     }
 
     protected int castEnergyCost() {
-        String skillClass = skillClassKey();
-        if ("item.obesecat.skill_class.holy_sword".equals(skillClass)) return 2_500;
-        if ("item.obesecat.skill_class.mighty_sword".equals(skillClass)) return 3_500;
-        if ("item.obesecat.skill_class.dark_sword".equals(skillClass)) return 5_000;
         return 0;
     }
 

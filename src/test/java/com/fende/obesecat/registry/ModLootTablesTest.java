@@ -37,10 +37,9 @@ class ModLootTablesTest {
     }
 
     @Test
-    void shipwreckMapChestIsExcluded() {
-        var domino = List.of(new Drop(Reward.DOMINO, 0.18F));
-        assertEquals(domino, dropsFor(SHIPWRECK_SUPPLY));
-        assertEquals(domino, dropsFor(SHIPWRECK_TREASURE));
+    void shipwreckChestsHaveNoModDrops() {
+        assertTrue(dropsFor(SHIPWRECK_SUPPLY).isEmpty());
+        assertTrue(dropsFor(SHIPWRECK_TREASURE).isEmpty());
         assertTrue(dropsFor(SHIPWRECK_MAP).isEmpty());
     }
 

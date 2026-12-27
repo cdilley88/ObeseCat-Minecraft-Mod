@@ -44,7 +44,6 @@ public final class ModVillagerTrades {
         }
 
         event.getTrades().get(NOVICE).add(farmerTrade(new ItemStack(ModItems.OBESE_CAT_SPAWN_EGG.get())));
-        event.getTrades().get(NOVICE).add(farmerTrade(new ItemStack(ModItems.PLUTONIUM_CAT_FOOD.get())));
     }
 
     // =========================================================================

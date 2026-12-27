@@ -45,7 +45,7 @@ public final class GuideBookContents {
                 "§1§lCH. 3: TRINITITE§r\n" +
                 "§8-------------------§r\n" +
                 "§0The blast excavates a colossal 100m crater, crystallizing §2Trinitite§0 at the epicenter.\n\n" +
-                "Mine it with a §8Netherite Pickaxe§0.\n\n" +
+                "Mine it with a §bDiamond Pickaxe§0.\n\n" +
                 "Craft the §5Transmutation Cube§0:\n" +
                 "§8• Chest\n" +
                 "§8• Crafting Table\n" +
@@ -100,10 +100,10 @@ public final class GuideBookContents {
                 "§4Summon The Carver:§0\n" +
                 "§81. Find Cursed Cleaver in Bastions.\n" +
                 "§82. Place Anvil atop Sculk Catalyst.\n" +
-                "§83. Strike Anvil with Cleaver + 30 XP Lvls!§0\n\n" +
+                "§83. Right-click Anvil with Cleaver (no XP)!§0\n\n" +
                 "§5Carver Drops & Dark Arts:§0\n" +
-                "§8• Bloodied Hook -> Night Sword (Vampiric)\n" +
-                "§8• Demon Heart -> Dark Sword (Abyssal Void)\n" +
+                "§8• Bloodied Hook -> Dark Sword (Abyssal Void)\n" +
+                "§8• Demon Heart -> Night Sword (Vampiric)\n" +
                 "§6+ Drops Atomic Ber Semiconductor!§r"
         )));
 
@@ -211,7 +211,7 @@ public final class GuideBookContents {
         pages.add(Filterable.passThrough(Component.literal(
                 "§1§lCH. 14: TABBYRIUM GRID§r\n" +
                 "§8-------------------§r\n" +
-                "§0Craft Sapling: 4 Trinitite, 2 Overdrive Powder, Redstone Dust, & Sapling.\n\n" +
+                "§0Craft Sapling: 4 Trinitite, 2 Blaze Powder, Redstone Dust, & Sapling.\n\n" +
                 "§6• Refinery:§0 Refines Shards & Crystals to FE.\n\n" +
                 "§a• Tabbyrium Silo:§0\n" +
                 "  Iron + Copper + Trinitite\n" +

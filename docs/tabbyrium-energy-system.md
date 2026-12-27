@@ -14,7 +14,7 @@ Plutonium Cat Food and Lithium Deuteride Cat Food are **no longer energy fuels o
   - Standard Plutonium Cat Food: **+1 Reactive Meal**
   - Lithium Deuteride Cat Food: **+3 Reactive Meals** (Instant Detonation)
 - **Critical Mass:** Reached at **3 meals**. When critical mass is achieved, an emergency klaxon sounds and a **10-second countdown** begins before a thermonuclear detonation.
-- **Detonation Aftermath:** The blast excavates an enormous crater and vitrifies sand/soil into **Trinitite** glass at ground zero (mineable with a Netherite Pickaxe).
+- **Detonation Aftermath:** The blast excavates an enormous crater and vitrifies sand/soil into **Trinitite** glass at ground zero (mineable with a Diamond Pickaxe or better).
 
 ---
 
@@ -24,9 +24,9 @@ Using Trinitite harvested from the Trinity crater, players craft the **Tabbyrium
 
 ```
 Crafting Recipe:
-  [Trinitite]   [Rotten Flesh]   [Trinitite]
-  [Rotten Flesh] [Oak Sapling]   [Rotten Flesh]
-  [Trinitite]   [Rotten Flesh]   [Trinitite]
+  [Trinitite]    [           ] [Trinitite]
+  [Blaze Powder] [Any Sapling] [Blaze Powder]
+  [Trinitite]    [Redstone]    [Trinitite]
 -> 1 Tabbyrium Blossom Sapling
 ```
 
@@ -51,7 +51,7 @@ Crafting Recipe:
     - **Stage 2:** Prominent angular crystal cluster.
     - **Stage 3:** Towering, faceted mature Tiberium crystals laced with dark feline tabby stripes.
   - Mining mature clusters with a pickaxe drops 2–4 **Tabbyrium Shards**.
-  - 9 Tabbyrium Shards can be crafted into a dense **Tabbyrium Crystal**.
+  - 4 Tabbyrium Shards (2×2) can be crafted into a dense **Tabbyrium Crystal**.
 
 ---
 
@@ -84,5 +84,5 @@ The high-capacity power grid reservoir:
 ## 5. Consumer Tech
 
 - **Tabbyrium Silo:** Place an FE item in the integrated charging slot to charge it at up to 10,000 FE/tick. The silo replaces the standalone Cat Charger.
-- **Portable Cat Charger (`obesecat:portable_cat_charger`):** 500,000 FE inventory battery that charges held weapons and items at up to 1,000 FE/tick.
-- **Skill & Summon Items:** Holy Sword, Mighty Sword, Dark Sword skills, and Magicite summons consume Forge Energy directly from player FE items.
+- **Portable Cat Charger (`obesecat:portable_cat_charger`):** 500,000 FE inventory battery that charges held items at up to 1,000 FE/tick.
+- **Magicite Summons:** Consume 10,000 FE per cast (100,000 FE internal buffer). Mythic Sword Arts are cooldown-gated and do not currently require FE.

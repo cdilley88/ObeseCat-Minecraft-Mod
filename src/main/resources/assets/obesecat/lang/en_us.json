@@ -98,7 +98,7 @@
   "item.obesecat.dark_sword.effect": "Steals NULL",
   "item.obesecat.cursed_cleaver": "Cursed Cleaver",
   "item.obesecat.cursed_cleaver.caption": "A rusted butcher tool thirsting for sculk and life energy...",
-  "item.obesecat.cursed_cleaver.ritual": "Ritual: Strike an Anvil resting atop a Sculk Catalyst with 30 Levels.",
+  "item.obesecat.cursed_cleaver.ritual": "Ritual: Right-click an Anvil resting atop a Sculk Catalyst.",
   "item.obesecat.flayed_demon_heart": "Flayed Demon Heart",
   "item.obesecat.flayed_demon_heart.caption": "A pulsating catalyst of visceral life force.",
   "item.obesecat.bloodied_iron_hook": "Bloodied Iron Hook",

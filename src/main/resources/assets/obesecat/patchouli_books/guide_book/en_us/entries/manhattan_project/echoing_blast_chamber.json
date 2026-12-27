@@ -2,28 +2,27 @@
   "name": "Echoing Blast Chamber",
   "category": "obesecat:manhattan_project",
   "icon": "obesecat:echoing_blast_chamber",
-  "sortnum": 5,
+  "sortnum": 6,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "obesecat:echoing_blast_chamber",
+      "type": "patchouli:crafting",
+      "recipe": "obesecat:echoing_blast_chamber",
       "title": "Acoustic Singularity",
-      "link_recipe": true,
-      "text": "By binding $(2)Trinitite$(0) atomic glass with $(3)Echo Shards$(0) and a Blast Furnace, you construct the $(2)Echoing Blast Chamber$(0).$(br2)This chamber harnesses acoustic resonance so intense that soundwaves act as physical hydraulic vices, forcing opposing elemental matter into harmonic collapse."
+      "text": "Gated behind the $(3)Deep Dark$(0): combine $(3)4 Echo Shards$(0), $(2)2 Trinitite$(0), $(8)2 Tinted Glass$(0), and a Blast Furnace.$(br2)This chamber uses Warden-grade resonance to synthesize endgame reagents."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:overdrive_rod",
       "title": "Harmonic Overdrive",
       "link_recipe": false,
-      "text": "Insert a $(6)Blaze Rod$(0) (superheated Nether fire) and a $(b)Breeze Rod$(0) (turbulent Trial wind) into the chamber.$(br2)Over 10 seconds of deafening acoustic pressure, the rods fuse in a contained sonic detonation into an $(5)Overdrive Rod$(0)—a double-helix core of pure kinetic and thermal power."
+      "text": "Insert a $(6)Blaze Rod$(0) and a $(b)Breeze Rod$(0) into the chamber.$(br2)After 10 seconds of contained acoustic compression, they fuse into an $(5)Overdrive Rod$(0)."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:overdrive_powder",
-      "title": "Catalytic Reagent",
+      "title": "Overdrive Powder",
       "link_recipe": true,
-      "text": "Pulverizing an Overdrive Rod yields $(5)Overdrive Powder$(0).$(br2)This volatile particulate reagent is indispensable across the Manhattan Project: it binds exotic $(d)Magicite Summons$(0) in the Transmutation Cube and activates the $(2)Tabbyrium Blossom Sapling$(0)."
+      "text": "Craft an Overdrive Rod into $(5)2 Overdrive Powder$(0).$(br2)Overdrive Powder is the key endgame catalyst used with a $(e)Nether Star$(0) in the $(5)Transmutation Cube$(0) to forge FE-powered $(d)Magicite Summons$(0)."
     }
   ]
 }

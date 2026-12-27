@@ -1,0 +1,25 @@
+{
+  "name": "The Carver",
+  "category": "obesecat:bosses_and_trials",
+  "icon": "obesecat:cursed_cleaver",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "obesecat:cursed_cleaver",
+      "title": "Finding the Cleaver",
+      "link_recipe": false,
+      "text": "Loot the $(4)Cursed Cleaver$(0) from $(6)Nether Bastion$(0) chests:$(br)$(bullet) Bastion Treasure: $(a)35%$(0)$(br)$(bullet) Other / Bridge / Hoglin Stable: $(e)16%$(0)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Summoning Ritual",
+      "text": "1. Place an $(8)Anvil$(0) directly on top of a $(3)Sculk Catalyst$(0).$(br)2. Right-click the Anvil with the $(4)Cursed Cleaver$(0).$(br2)The anvil shatters in a sculk blast, consuming the cleaver and summoning $(4)The Carver$(0). $(2)No XP levels are required!$(0)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Battle & Spoils",
+      "text": "Beware $(4)The Carver$(0)'s barbed $(4)Meat Hook$(0) that pulls prey into cleaving melee range.$(br2)Drops upon defeat:$(br)$(bullet) Guaranteed: $(8)Bloodied Iron Hook$(0) (Dark Sword)$(br)$(bullet) Guaranteed: $(c)Flayed Demon Heart$(0) (Night Sword)$(br)$(bullet) $(c)35% Atomic Semiconductor (BER)$(0)$(br)$(bullet) $(8)25% Cursed Cleaver$(0) (rematch)"
+    }
+  ]
+}

@@ -2,17 +2,21 @@
   "name": "Fat Man & Critical Mass",
   "category": "obesecat:manhattan_project",
   "icon": "obesecat:obese_cat_spawn_egg",
-  "sortnum": 1,
+  "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:text",
+      "type": "patchouli:spotlight",
+      "item": "obesecat:obese_cat_spawn_egg",
       "title": "Critical Feeding",
-      "text": "$(2)Fat Man$(0) requires exactly $(4)3 cans$(0) of Plutonium Cat Food to reach critical mass.$(br2)$(c)DANGER ZONE:$(0)$(br)Lure him far away from your base or beloved structures before administering the final meal! The blast will completely excavate an enormous crater."
+      "link_recipe": false,
+      "text": "Buy $(2)Fat Man's spawn egg$(0) from any novice $(a)Farmer$(0) for 1 Emerald.$(br2)$(2)Fat Man$(0) reaches critical mass at $(4)3 reactive meals$(0):$(br)$(bullet) $(2)Plutonium Cat Food$(0): +1 meal$(br)$(bullet) $(b)Lithium Deuteride Cat Food$(0): +3 meals (instant detonation)$(br2)$(c)DANGER:$(0) Lure him far away from your base before the final meal!"
     },
     {
-      "type": "patchouli:text",
-      "title": "Detonation Sequence",
-      "text": "Upon consuming the third can, an emergency klaxon sounds and a $(c)10-second fuse$(0) begins.$(br2)Drink a $(9)Potion of Swiftness$(0) and sprint $(4)60+ blocks$(0) away immediately. Surviving in the immediate blast zone without divine protection is virtually impossible."
+      "type": "patchouli:spotlight",
+      "item": "obesecat:lithium_deuteride_cat_food",
+      "title": "Detonation & Lithium Meal",
+      "link_recipe": false,
+      "text": "On the third meal, an emergency klaxon sounds and a $(c)10-second countdown$(0) begins. Sprint $(4)60+ blocks$(0) away immediately!$(br2)$(b)Lithium Deuteride Cat Food$(0) can be looted from $(5)End City Treasure$(0) chests (28% chance) to trigger critical mass in a single can."
     }
   ]
 }

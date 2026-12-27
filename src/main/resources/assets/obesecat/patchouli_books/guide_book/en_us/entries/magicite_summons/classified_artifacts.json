@@ -9,26 +9,21 @@
       "item": "obesecat:oppenheimers_hat",
       "title": "Oppenheimer's Hat",
       "link_recipe": false,
-      "text": "The signature wide-brimmed porkpie hat worn by Dr. J. Robert Oppenheimer during the Trinity test.$(br2)Can be acquired from a Manhattan Physicist in exchange for 8 Trinitite gathered from atomic blast craters."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Post-Game Research",
-      "text": "When fused with companion entities in the Transmutation Cube, the hat catalyzes strange temporal echoes of the Manhattan Project team, producing curious results such as J. Paco Barkkenheimer."
+      "text": "The wide-brimmed porkpie hat traded by a $(6)Manhattan Physicist$(0) for $(2)8 Trinitite$(0).$(br2)Fuse with $(6)Paco$(0) in the Transmutation Cube to awaken $(c)J. Paco Barkkenheimer$(0)."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:toilet",
       "title": "Dungeon Toilet",
       "link_recipe": false,
-      "text": "Occasionally discovered deep in subterranean monster dungeons. Serves literally zero survival or tactical purpose, but can now be oriented facing in all 4 directions.$(br2)Right-clicking triggers a pungent malodorous sound effect and sends the porcelain fixture sinking through the floor!"
+      "text": "Rare joke loot found in subterranean monster dungeon chests (22%). Faces all 4 directions.$(br2)Right-clicking triggers a pungent sound effect and sends the toilet sinking through the floor!"
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:chocolate_pudding",
       "title": "Chocolate Pudding",
-      "link_recipe": false,
-      "text": "Found as rare joke loot in subterranean dungeon chests alongside the toilet.$(br2)A completely ridiculous confection that can be placed down to eat in 7 slices, or eaten directly from the hand with comical squishing sound effects!"
+      "link_recipe": true,
+      "text": "Found in dungeon chests (25%) or crafted with Cocoa Beans, Milk, Sugar, Egg, and Wheat.$(br2)Place down to eat in 7 slices, or enjoy it straight from your hand."
     }
   ]
 }

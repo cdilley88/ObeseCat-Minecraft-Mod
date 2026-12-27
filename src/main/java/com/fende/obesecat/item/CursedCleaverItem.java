@@ -58,23 +58,9 @@ public class CursedCleaverItem extends SwordItem {
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
 
-        if (player.experienceLevel < 30 && !player.getAbilities().instabuild) {
-            if (!level.isClientSide()) {
-                player.displayClientMessage(
-                        Component.translatable("message.obesecat.carver_ritual_xp_needed"),
-                        true
-                );
-                player.playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1.0F, 0.5F);
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide());
-        }
-
         if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
-            // Drain XP and consume cleaver
+            // Consume cleaver in survival
             if (!player.getAbilities().instabuild) {
-                player.experienceLevel = 0;
-                player.experienceProgress = 0.0F;
-                player.totalExperience = 0;
                 context.getItemInHand().shrink(1);
             }
 

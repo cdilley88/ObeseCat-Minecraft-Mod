@@ -7,42 +7,42 @@
     {
       "type": "patchouli:text",
       "title": "The Holy Sword",
-      "text": "Dormant $(6)Holy Swords$(0) are found inside ancient loot chests in $(3)Ancient Cities$(0).$(br2)By bringing a Holy Sword to the $(5)Transmutation Cube$(0) along with relics from the Bovine Dimension, its latent sacred blade arts can be awakened into specialized weapons.$(br2)Each Holy Sword skill features active $(6)Right-Click$(0) techniques with specialized combat utility."
+      "text": "Dormant $(6)Holy Swords$(0) are looted from $(3)Ancient City$(0) chests (12% chance).$(br2)Sword arts are $(a)free to cast$(0) (no FE required, cooldown-gated). Transmute with $(6)Cow King$(0) relics in the $(5)Transmutation Cube$(0):$(br)$(bullet) $(b)Holy Knight Token$(0) -> Stasis Sword$(br)$(bullet) $(f)White Knight Symbol$(0) -> Split Punch$(br)$(bullet) $(8)Dark Knight Bracer$(0) -> Crush Punch$(br)$(bullet) $(e)Ark Knight Jewel$(0) -> Lightning Stab$(br)$(bullet) $(6)Sword Saint Insignia$(0) -> Holy Explosion"
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:stasis_sword",
       "title": "Stasis Sword",
       "link_recipe": false,
-      "text": "Manipulates local chrono-particles.$(br2)Right-clicking manifests a shimmering stasis bubble around the target area, freezing all hostile entities and incoming projectiles dead in their tracks for several seconds."
+      "text": "Cube: $(6)Holy Sword$(0) + $(b)Holy Knight Token$(0).$(br2)Manifests a shimmering stasis bubble that freezes targets and projectiles in place before closing in ice."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:split_punch",
       "title": "Split Punch",
       "link_recipe": false,
-      "text": "Unleashes a supersonic kinetic shockwave forward in a straight line.$(br2)Enemies caught in the shockwave are launched airborne, while brittle obstacle blocks are cleanly shattered by the kinetic impulse."
+      "text": "Cube: $(6)Holy Sword$(0) + $(f)White Knight Symbol$(0).$(br2)Unleashes a kinetic shockwave forward in a straight line, launching enemies airborne and shattering brittle obstacles."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:crush_punch",
       "title": "Crush Punch",
       "link_recipe": false,
-      "text": "Strikes the earth with colossal downward gravitational force.$(br2)Creates a localized radial earthquake that stuns all nearby mobs and deals heavy blunt damage scaled against high armor values."
+      "text": "Cube: $(6)Holy Sword$(0) + $(8)Dark Knight Bracer$(0).$(br2)Strikes the earth with crushing gravitational force, jolting and damaging nearby enemies."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:lightning_stab",
       "title": "Lightning Stab",
       "link_recipe": false,
-      "text": "Channels atmospheric ionic potential directly into your target.$(br2)On impact, summons pinpoint celestial thunderbolts that shock the target, pierce armor, and arc secondary sparks to adjacent foes."
+      "text": "Cube: $(6)Holy Sword$(0) + $(e)Ark Knight Jewel$(0).$(br2)Channels pinpoint celestial thunderbolts onto your target, piercing armor and arcing to nearby foes."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:holy_explosion",
       "title": "Holy Explosion",
       "link_recipe": false,
-      "text": "Ignites a magnificent dome of radiant sacred light centered on the wielder.$(br2)Deals amplified cleansing damage against undead monsters (Zombies, Skeletons, Withers) while pushing enemies back in an explosive holy wave."
+      "text": "Cube: $(6)Holy Sword$(0) + $(6)Sword Saint Insignia$(0).$(br2)Ignites a radiant dome of sacred light around the target, dealing heavy damage and knocking enemies back."
     }
   ]
 }

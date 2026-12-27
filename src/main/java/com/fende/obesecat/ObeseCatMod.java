@@ -184,23 +184,6 @@ public class ObeseCatMod {
         );
         event.registerItem(
                 Capabilities.EnergyStorage.ITEM,
-                (stack, context) -> CastItemEnergy.createStorage(stack, 25_000),
-                ModItems.STASIS_SWORD.get(), ModItems.SPLIT_PUNCH.get(), ModItems.CRUSH_PUNCH.get(),
-                ModItems.LIGHTNING_STAB.get(), ModItems.HOLY_EXPLOSION.get()
-        );
-        event.registerItem(
-                Capabilities.EnergyStorage.ITEM,
-                (stack, context) -> CastItemEnergy.createStorage(stack, 35_000),
-                ModItems.SHELLBUST_STAB.get(), ModItems.BLASTAR_PUNCH.get(),
-                ModItems.HELLCRY_PUNCH.get(), ModItems.ICEWOLF_BITE.get()
-        );
-        event.registerItem(
-                Capabilities.EnergyStorage.ITEM,
-                (stack, context) -> CastItemEnergy.createStorage(stack, 50_000),
-                ModItems.DARK_SWORD.get(), ModItems.NIGHT_SWORD.get()
-        );
-        event.registerItem(
-                Capabilities.EnergyStorage.ITEM,
                 (stack, context) -> CastItemEnergy.createStorage(stack, SummonItem.ENERGY_CAPACITY),
                 ModItems.PARADOX.get(), ModItems.VERITAS.get(), ModItems.PRAXIS.get(), ModItems.AEQUITAS.get()
         );

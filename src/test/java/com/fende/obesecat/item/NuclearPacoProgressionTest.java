@@ -86,11 +86,6 @@ class NuclearPacoProgressionTest {
 
     @Test
     void verifiesGuideBooksContainNuclearPacoProgression() throws Exception {
-        String dataPaco = Files.readString(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/companion_entities/paco_line.json"));
-        assertTrue(dataPaco.contains("Explosive Paco"));
-        assertTrue(dataPaco.contains("Atomic Paco"));
-        assertTrue(dataPaco.contains("MIRV Paco"));
-
         String assetPaco = Files.readString(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/companion_entities/paco_line.json"));
         assertTrue(assetPaco.contains("Explosive Paco"));
         assertTrue(assetPaco.contains("Atomic Paco"));

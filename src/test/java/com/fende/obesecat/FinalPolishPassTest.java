@@ -87,35 +87,19 @@ class FinalPolishPassTest {
         assertTrue(Files.exists(Path.of("src/main/resources/data/obesecat/advancement/dungeon_toilet.json")));
         assertTrue(Files.exists(Path.of("src/main/resources/data/obesecat/advancement/deploy_starter_home.json")));
 
-        assertTrue(Files.exists(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/companion_entities/starter_homes.json")));
         assertTrue(Files.exists(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/companion_entities/starter_homes.json")));
     }
 
     @Test
     void verifiesSurfaceBunkersAndCorrectRecipesInGuide() throws Exception {
-        String dataBunkers = Files.readString(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/manhattan_project/bunkers.json"));
-        assertTrue(dataBunkers.contains("Overworld surface"));
-        assertFalse(dataBunkers.contains("Deep underground"));
-
         String assetBunkers = Files.readString(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/manhattan_project/bunkers.json"));
         assertTrue(assetBunkers.contains("Overworld surface"));
         assertFalse(assetBunkers.contains("Deep underground"));
 
-        String dataTabbyrium = Files.readString(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/manhattan_project/tabbyrium.json"));
-        assertTrue(dataTabbyrium.contains("4 Trinitite"));
-        assertTrue(dataTabbyrium.contains("2 Overdrive Powder"));
-        assertTrue(dataTabbyrium.contains("Redstone Dust"));
-
         String assetTabbyrium = Files.readString(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/manhattan_project/tabbyrium.json"));
         assertTrue(assetTabbyrium.contains("4 Trinitite"));
-        assertTrue(assetTabbyrium.contains("2 Overdrive Powder"));
+        assertTrue(assetTabbyrium.contains("2 Blaze Powder"));
         assertTrue(assetTabbyrium.contains("Redstone Dust"));
-
-        String dataHomes = Files.readString(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/companion_entities/starter_homes.json"));
-        assertTrue(dataHomes.contains("Block of Iron"));
-        assertTrue(dataHomes.contains("Block of Gold"));
-        assertTrue(dataHomes.contains("Block of Diamond"));
-        assertTrue(dataHomes.contains("Block of Emerald"));
 
         String assetHomes = Files.readString(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/companion_entities/starter_homes.json"));
         assertTrue(assetHomes.contains("Block of Iron"));
@@ -125,41 +109,45 @@ class FinalPolishPassTest {
     }
 
     @Test
-    void verifiesMythicBladeArtsDedicatedSectionsAndSummoning() throws Exception {
-        Path dataMythic = Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/mythic_blades");
+    void verifiesMythicBladeArtsAndBossGuides() throws Exception {
+        Path assetBosses = Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/bosses_and_trials");
         Path assetMythic = Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/mythic_blades");
 
-        assertTrue(Files.exists(dataMythic.resolve("holy_sword.json")));
+        assertTrue(Files.exists(assetBosses.resolve("cow_king.json")));
+        assertTrue(Files.exists(assetBosses.resolve("skeleton_king.json")));
+        assertTrue(Files.exists(assetBosses.resolve("the_carver.json")));
         assertTrue(Files.exists(assetMythic.resolve("holy_sword.json")));
-        assertTrue(Files.exists(dataMythic.resolve("mighty_sword.json")));
         assertTrue(Files.exists(assetMythic.resolve("mighty_sword.json")));
-        assertTrue(Files.exists(dataMythic.resolve("dark_sword.json")));
         assertTrue(Files.exists(assetMythic.resolve("dark_sword.json")));
 
-        String mightyContent = Files.readString(dataMythic.resolve("mighty_sword.json"));
-        assertTrue(mightyContent.contains("Skeleton King"));
-        assertTrue(mightyContent.contains("4 Bone Blocks"));
-        assertTrue(mightyContent.contains("Skeleton Crown"));
+        String cowContent = Files.readString(assetBosses.resolve("cow_king.json"));
+        assertTrue(cowContent.contains("Dimensional Semiconductor (ITH)"));
+
+        String skeletonContent = Files.readString(assetBosses.resolve("skeleton_king.json"));
+        assertTrue(skeletonContent.contains("Skeleton King"));
+        assertTrue(skeletonContent.contains("4 Bone Blocks"));
+        assertTrue(skeletonContent.contains("Skeleton Crown"));
+
+        String carverContent = Files.readString(assetBosses.resolve("the_carver.json"));
+        assertTrue(carverContent.contains("The Carver"));
+        assertTrue(carverContent.contains("Sculk Catalyst"));
+        assertTrue(carverContent.contains("Cursed Cleaver"));
+        assertFalse(carverContent.contains("30 XP Levels"));
+
+        String mightyContent = Files.readString(assetMythic.resolve("mighty_sword.json"));
         assertTrue(mightyContent.contains("Shellbust Stab"));
 
-        String darkContent = Files.readString(dataMythic.resolve("dark_sword.json"));
-        assertTrue(darkContent.contains("The Carver"));
-        assertTrue(darkContent.contains("Sculk Catalyst"));
-        assertTrue(darkContent.contains("Cursed Cleaver"));
-        assertTrue(darkContent.contains("30 XP Levels"));
+        String darkContent = Files.readString(assetMythic.resolve("dark_sword.json"));
+        assertTrue(darkContent.contains("Bloodied Iron Hook"));
+        assertTrue(darkContent.contains("Flayed Demon Heart"));
         assertTrue(darkContent.contains("Night Sword"));
     }
 
     @Test
     void verifiesMagiciteSummonsRenamingAndBoomSticksRemoved() throws Exception {
-        assertTrue(Files.exists(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/categories/magicite_summons.json")));
         assertTrue(Files.exists(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/categories/magicite_summons.json")));
-        assertFalse(Files.exists(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/categories/forbidden_arsenal.json")));
         assertFalse(Files.exists(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/categories/forbidden_arsenal.json")));
-
-        assertFalse(Files.exists(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/magicite_summons/boom_sticks.json")));
         assertFalse(Files.exists(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/magicite_summons/boom_sticks.json")));
-        assertFalse(Files.exists(Path.of("src/main/resources/data/obesecat/patchouli_books/guide_book/en_us/entries/forbidden_arsenal")));
         assertFalse(Files.exists(Path.of("src/main/resources/assets/obesecat/patchouli_books/guide_book/en_us/entries/forbidden_arsenal")));
     }
 }

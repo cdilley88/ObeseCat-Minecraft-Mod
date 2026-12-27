@@ -1,7 +1,6 @@
 package com.fende.obesecat.gametest;
 
 import com.fende.obesecat.ObeseCatMod;
-import com.fende.obesecat.energy.CastItemEnergy;
 import com.fende.obesecat.item.SkillSwordItem;
 import com.fende.obesecat.registry.ModItems;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -116,11 +115,10 @@ public final class StasisSwordGameTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void chargedStasisSwordCastsOnTarget(GameTestHelper helper) {
+    public static void stasisSwordCastsWithoutEnergy(GameTestHelper helper) {
         BlockPos origin = clearTestArea(helper);
         helper.getLevel().setBlockAndUpdate(origin, Blocks.STONE.defaultBlockState());
         ItemStack sword = new ItemStack(ModItems.STASIS_SWORD.get());
-        CastItemEnergy.createStorage(sword, 25_000).receiveEnergy(2_500, false);
         var player = GameTestPlayers.creative(helper);
         player.setItemInHand(InteractionHand.MAIN_HAND, sword);
         player.moveTo(origin.getX() + 0.5D, origin.getY() + 1.0D, origin.getZ() - 3.5D, 0.0F, 0.0F);
@@ -129,7 +127,7 @@ public final class StasisSwordGameTests {
         InteractionResultHolder<ItemStack> result = sword.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(
                 result.getResult() == InteractionResult.CONSUME,
-                "A valid Stasis Sword cast should keep the old server-side consume semantics after the shared-shell refactor"
+                "A valid Stasis Sword cast should keep the old server-side consume semantics without requiring FE"
         );
         helper.assertTrue(
                 result.getObject() == sword,
@@ -140,7 +138,6 @@ public final class StasisSwordGameTests {
                 "A successful stasis cast should still apply cooldown"
         );
 
-        helper.assertValueEqual(CastItemEnergy.getEnergy(sword, 25_000), 0, "A cast consumes one charge");
         helper.succeed();
     }
 

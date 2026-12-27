@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -26,13 +25,9 @@ public class PatchouliBookTest {
     }
 
     @Test
-    void guideCopiesStayInSync() throws IOException {
-        Set<Path> paths = jsonPaths(ASSETS_ROOT);
-        assertEquals(paths, jsonPaths(DATA_ROOT), "Guide files differ between assets and data");
-        for (Path path : paths) {
-            assertEquals(JsonParser.parseString(Files.readString(ASSETS_ROOT.resolve(path))),
-                    JsonParser.parseString(Files.readString(DATA_ROOT.resolve(path))), path.toString());
-        }
+    void noStaleDuplicateEnUsInData() {
+        assertFalse(Files.exists(DATA_ROOT.resolve("en_us")),
+                "Localized Patchouli entries should live only under assets/.../en_us");
     }
 
     @Test
@@ -42,7 +37,8 @@ public class PatchouliBookTest {
         JsonObject obj = JsonParser.parseString(Files.readString(bookJson)).getAsJsonObject();
         assertTrue(obj.has("name"));
         assertTrue(obj.has("landing_text"));
-
+        assertTrue(obj.has("use_resource_pack") && obj.get("use_resource_pack").getAsBoolean(),
+                "book.json must set use_resource_pack=true");
     }
 
     @Test
@@ -52,7 +48,7 @@ public class PatchouliBookTest {
 
         List<String> expectedCategories = List.of(
                 "manhattan_project.json",
-                "bovine_dimension.json",
+                "bosses_and_trials.json",
                 "mythic_blades.json",
                 "companion_entities.json",
                 "magicite_summons.json"

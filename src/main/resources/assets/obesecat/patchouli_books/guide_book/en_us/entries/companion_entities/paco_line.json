@@ -2,54 +2,61 @@
   "name": "Paco: Tactical K9",
   "category": "obesecat:companion_entities",
   "icon": "obesecat:sniper_paco",
-  "sortnum": 1,
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:paco",
       "title": "Adopting Paco",
       "link_recipe": false,
-      "text": "Paco is a loyal canine companion adopting from village kennels for $(a)1 Emerald$(0).$(br2)Paco can be field-retrofitted with standard workbench upgrades into progressively lethal tactical configurations."
+      "text": "Paco is a loyal canine companion available from any novice villager for $(a)1 Emerald$(0).$(br2)Upgrade him through crafting and Transmutation Cube evolutions into tactical and nuclear configurations."
     },
     {
       "type": "patchouli:text",
       "title": "Tactical Field Upgrades",
-      "text": "Upgrade tiers via crafting:$(br)$(bullet) $(6)Concussive Paco:$(0) Paco + Piston (kinetic blast bark)$(br)$(bullet) $(b)Attack Paco:$(0) Concussive + Diamond (armor-shredding bite)$(br)$(bullet) $(d)Assault Paco:$(0) Attack + Nether Star (rapid-fire barrage)$(br)$(bullet) $(a)Sniper Paco:$(0) Assault + Spyglass (extreme range targeting)"
+      "text": "Upgrade tiers via crafting:$(br)$(bullet) $(6)Concussive Paco:$(0) Paco + Piston (kinetic blast bark)$(br)$(bullet) $(b)Attack Paco:$(0) Concussive + Diamond (bite)$(br)$(bullet) $(d)Assault Paco:$(0) Attack + Nether Star (3-bark burst)$(br)$(bullet) $(a)Sniper Paco:$(0) Assault + Spyglass (150m precision scope)"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "obesecat:sniper_paco",
+      "title": "Sniper Paco",
+      "link_recipe": false,
+      "text": "Craft or Transmute: $(d)Assault Paco$(0) + $(b)Spyglass$(0) (can be decrafted back into Assault Paco on a crafting grid).$(br2)Hold right-click to zoom through the scope and left-click to fire long-range bark shots."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:explosive_paco",
       "title": "Explosive Paco",
       "link_recipe": false,
-      "text": "Transmute in the Cube:$(br)$(bullet) Assault Paco$(br)$(bullet) TNT$(br2)Bridges the gap between field munitions and nuclear detonations. Unleashes a high-yield TNT explosion right at the targeted block or horizon."
+      "text": "Transmute in the Cube:$(br)$(bullet) Assault Paco + TNT$(br2)Unleashes a high-yield TNT explosion at the targeted block or horizon."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:atomic_paco",
       "title": "Atomic Paco",
       "link_recipe": false,
-      "text": "Transmute in the Cube:$(br)$(bullet) Explosive Paco$(br)$(bullet) Trinitite$(br2)Calls down a tactical sub-kiloton nuclear strike complete with prompt ionization flash, shockwave roar, and a wide vitrified crater."
+      "text": "Transmute in the Cube:$(br)$(bullet) Explosive Paco + Trinitite$(br2)Calls down a tactical sub-kiloton nuclear strike with ionization flash, shockwave roar, and crater."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:mirv_paco",
       "title": "MIRV Paco",
       "link_recipe": false,
-      "text": "Transmute in the Cube:$(br)$(bullet) Atomic Paco$(br)$(bullet) Firework Rocket$(br2)Launches a multi-warhead carpet bombardment of $(4)7 tactical nuclear warheads$(0) scattered across the target zone."
+      "text": "Transmute in the Cube:$(br)$(bullet) Atomic Paco + Firework Rocket$(br2)Launches a multi-warhead carpet bombardment of $(4)7 tactical nuclear warheads$(0)."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:hellhound_paco",
       "title": "Hellhound Paco",
       "link_recipe": false,
-      "text": "Transmute in the Cube:$(br)$(bullet) Paco$(br)$(bullet) Blaze Powder$(br)$(bullet) Dragon's Breath$(br2)Unleashes a demonic nether hound emitting searing incendiary flame bursts that ignite whole mobs."
+      "text": "Transmute in the Cube:$(br)$(bullet) Paco + Blaze Powder + Dragon's Breath$(br2)Unleashes a demonic nether hound emitting incendiary flame bursts that ignite enemies."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:j_robert_pacoheimer",
       "title": "J. Paco Barkkenheimer",
       "link_recipe": false,
-      "text": "Transmute in the Cube:$(br)$(bullet) Paco$(br)$(bullet) Oppenheimer's Hat$(br2)$(o)\"Now I am become Bark, the destroyer of mailmen.\"$(reset)$(br2)High-yield classified post-game canine ordinance. Unlocking this final form awards the $(6)Paco Painting$(0)!"
+      "text": "Transmute in the Cube:$(br)$(bullet) Paco + Oppenheimer's Hat$(br2)$(o)\"Now I am become Bark, the destroyer of mailmen.\"$(reset)$(br2)High-yield classified post-game ordinance. Unlocking this form awards the $(6)Paco Painting$(0)!"
     }
   ]
 }

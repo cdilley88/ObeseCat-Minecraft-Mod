@@ -1,0 +1,20 @@
+{
+  "name": "Boss Semiconductors",
+  "category": "obesecat:bosses_and_trials",
+  "icon": "obesecat:quantum_semiconductor",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "obesecat:quantum_semiconductor",
+      "title": "Runeword Microchips",
+      "link_recipe": false,
+      "text": "Three exotic semiconductors drop from the boss triad:$(br2)$(bullet) $(b)Quantum (JAH)$(0): Skeleton King (35%)$(br)$(bullet) $(5)Dimensional (ITH)$(0): Cow King (equal pool weight)$(br)$(bullet) $(c)Atomic (BER)$(0): The Carver (35%)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Endgame Uses",
+      "text": "$(bullet) Craft or transmute each chip with $(6)Dorito + Tinted Glass + Amethyst Shard$(0) for the 3 tactical visors — then fuse all three with a Netherite Ingot for the $(6)Omni-Visor Dorito$(0).$(br2)$(bullet) Transmute $(b)JAH + ITH + BER + Ember$(0) in the Cube to awaken $(6)Enigma Ember$(0) (2-tick blink teleportation!)."
+    }
+  ]
+}
