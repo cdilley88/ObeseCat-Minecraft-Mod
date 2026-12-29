@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 
 public class JRobertPacoheimerItem extends PacoItem {
-    private static final double EXPLOSION_RANGE = 512.0D;
+    private static final double EXPLOSION_RANGE = 256.0D;
     private static final int BARK_TO_EXPLOSION_DELAY_TICKS = 20; // 1 second dramatic suspense
     private static final int COOLDOWN_TICKS = 100; // 5 seconds
 

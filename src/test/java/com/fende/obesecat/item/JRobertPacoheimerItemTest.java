@@ -26,7 +26,7 @@ class JRobertPacoheimerItemTest {
         Field rangeField = JRobertPacoheimerItem.class.getDeclaredField("EXPLOSION_RANGE");
         rangeField.setAccessible(true);
         double range = (double) rangeField.get(null);
-        assertEquals(512.0D, range, "Barkkenheimer range should be extended to 512m");
+        assertEquals(256.0D, range, "Barkkenheimer range should be 256m");
     }
 
     @Test
