@@ -49,6 +49,13 @@ public final class ObeseCatMoonRenderer {
         return isFirstPerson && isUsingSniperPaco && normalSky;
     }
 
+    static int mapMoonPhaseToSpriteIndex(int moonPhase) {
+        // Vanilla LevelRenderer renders moon_phases.png with horizontally flipped UVs,
+        // while this billboard stays upright/un-mirrored. Negating mod 8 swaps waxing/waning
+        // (1<->7, 2<->6, 3<->5) while keeping Full (0) and New (4) unchanged.
+        return Math.floorMod(-moonPhase, 8);
+    }
+
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) {
             return;
@@ -189,7 +196,7 @@ public final class ObeseCatMoonRenderer {
         Vector3f br = billboardCorner(center, right, up, MOON_HALF_SIZE, -MOON_HALF_SIZE);
         Vector3f tr = billboardCorner(center, right, up, MOON_HALF_SIZE, MOON_HALF_SIZE);
 
-        int phase = Math.floorMod(moonPhase, 8);
+        int phase = mapMoonPhaseToSpriteIndex(moonPhase);
         int col = phase % 4;
         int row = phase / 4;
         float u0 = col / 4.0F;

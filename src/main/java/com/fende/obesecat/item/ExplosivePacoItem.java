@@ -4,17 +4,23 @@ import com.fende.obesecat.world.LevelEffects;
 import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 public class ExplosivePacoItem extends PacoItem {
     private static final double EXPLOSION_RANGE = 128.0D;
     private static final float EXPLOSION_POWER = 4.0F; // Standard TNT explosion power
+    private static final double TNT_SURFACE_OFFSET = 0.0625D; // Matches vanilla PrimedTnt explosion origin offset
     private static final int BARK_TO_EXPLOSION_DELAY_TICKS = 15; // Short delay after the bark (0.75s)
     private static final int COOLDOWN_TICKS = 30; // 1.5 seconds
 
@@ -30,21 +36,55 @@ public class ExplosivePacoItem extends PacoItem {
             return;
         }
 
-        BlockPos targetPos = resolveTargetPosition(player, EXPLOSION_RANGE);
-        if (targetPos == null) {
+        Vec3 detonationPos = resolveExplosionPos(serverLevel, player);
+        if (detonationPos == null) {
             return;
         }
 
-        scheduleDelayedExplosion(serverLevel, player, targetPos, BARK_TO_EXPLOSION_DELAY_TICKS);
+        scheduleDelayedExplosion(serverLevel, player, detonationPos, BARK_TO_EXPLOSION_DELAY_TICKS);
+    }
+
+    static Vec3 computeBlockFaceDetonationPos(BlockPos hitPos, Direction hitFace) {
+        return Vec3.atCenterOf(hitPos).add(Vec3.atLowerCornerOf(hitFace.getNormal()).scale(0.5D + TNT_SURFACE_OFFSET));
+    }
+
+    static Vec3 computeOpenBlockDetonationPos(BlockPos pos) {
+        return Vec3.atBottomCenterOf(pos).add(0.0D, TNT_SURFACE_OFFSET, 0.0D);
+    }
+
+    private Vec3 resolveExplosionPos(ServerLevel serverLevel, Player player) {
+        HitResult hitResult = player.pick(EXPLOSION_RANGE, 1.0F, false);
+        if (hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHit) {
+            BlockPos hitPos = blockHit.getBlockPos();
+            if (serverLevel.getBlockState(hitPos).getCollisionShape(serverLevel, hitPos).isEmpty()) {
+                return computeOpenBlockDetonationPos(hitPos);
+            }
+            return computeBlockFaceDetonationPos(hitPos, blockHit.getDirection());
+        }
+
+        LivingEntity target = findTarget(player);
+        if (target != null) {
+            return target.position().add(0.0D, TNT_SURFACE_OFFSET, 0.0D);
+        }
+
+        BlockPos targetPos = resolveTargetPosition(player, EXPLOSION_RANGE);
+        if (targetPos == null) {
+            return null;
+        }
+        return computeOpenBlockDetonationPos(targetPos);
     }
 
     public static void scheduleDelayedExplosion(ServerLevel level, Player player, BlockPos pos, int delayTicks) {
+        scheduleDelayedExplosion(level, player, computeOpenBlockDetonationPos(pos), delayTicks);
+    }
+
+    public static void scheduleDelayedExplosion(ServerLevel level, Player player, Vec3 pos, int delayTicks) {
         if (delayTicks <= 0) {
             level.explode(
                     player,
-                    pos.getX() + 0.5D,
-                    pos.getY() + 0.5D,
-                    pos.getZ() + 0.5D,
+                    pos.x,
+                    pos.y,
+                    pos.z,
                     EXPLOSION_POWER,
                     Level.ExplosionInteraction.TNT
             );
@@ -52,10 +92,10 @@ public class ExplosivePacoItem extends PacoItem {
         }
 
         // Prompt cues at target location: sound of TNT primed fuse hiss and smoke puff
-        level.playSound(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.2F);
-        level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 8, 0.25D, 0.25D, 0.25D, 0.02D);
+        level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.2F);
+        level.sendParticles(ParticleTypes.SMOKE, pos.x, pos.y, pos.z, 8, 0.25D, 0.25D, 0.25D, 0.02D);
 
-        PENDING_EXPLOSIONS.add(new PendingExplosion(level, player, pos.immutable(), delayTicks));
+        PENDING_EXPLOSIONS.add(new PendingExplosion(level, player, pos, delayTicks));
     }
 
     public static void onLevelTick(LevelTickEvent.Post event) {
@@ -74,9 +114,9 @@ public class ExplosivePacoItem extends PacoItem {
             if (pending.delayTicks <= 0) {
                 pending.level.explode(
                         pending.player,
-                        pending.pos.getX() + 0.5D,
-                        pending.pos.getY() + 0.5D,
-                        pending.pos.getZ() + 0.5D,
+                        pending.pos.x,
+                        pending.pos.y,
+                        pending.pos.z,
                         EXPLOSION_POWER,
                         Level.ExplosionInteraction.TNT
                 );
@@ -103,10 +143,10 @@ public class ExplosivePacoItem extends PacoItem {
     private static final class PendingExplosion {
         private final ServerLevel level;
         private final Player player;
-        private final BlockPos pos;
+        private final Vec3 pos;
         private int delayTicks;
 
-        private PendingExplosion(ServerLevel level, Player player, BlockPos pos, int delayTicks) {
+        private PendingExplosion(ServerLevel level, Player player, Vec3 pos, int delayTicks) {
             this.level = level;
             this.player = player;
             this.pos = pos;

@@ -7,9 +7,42 @@ import com.fende.obesecat.world.TacticalNuclearExplosion;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 class NuclearPacoProgressionTest {
+
+    @Test
+    void verifiesExplosivePacoDetonatesOutsideHitBlockFace() {
+        BlockPos hitPos = new BlockPos(10, 64, 20);
+        for (Direction face : Direction.values()) {
+            Vec3 detonationPos = ExplosivePacoItem.computeBlockFaceDetonationPos(hitPos, face);
+            assertEquals(hitPos.relative(face), BlockPos.containing(detonationPos),
+                    "Detonation for face " + face + " must sit outside the hit block");
+        }
+
+        Vec3 upPos = ExplosivePacoItem.computeBlockFaceDetonationPos(new BlockPos(10, 63, 20), Direction.UP);
+        assertEquals(10.5D, upPos.x, 1.0e-6D);
+        assertEquals(64.0625D, upPos.y, 1.0e-6D);
+        assertEquals(20.5D, upPos.z, 1.0e-6D);
+
+        Vec3 eastPos = ExplosivePacoItem.computeBlockFaceDetonationPos(new BlockPos(10, 64, 20), Direction.EAST);
+        assertEquals(11.0625D, eastPos.x, 1.0e-6D);
+        assertEquals(64.5D, eastPos.y, 1.0e-6D);
+        assertEquals(20.5D, eastPos.z, 1.0e-6D);
+
+        Vec3 downPos = ExplosivePacoItem.computeBlockFaceDetonationPos(new BlockPos(10, 70, 20), Direction.DOWN);
+        assertEquals(10.5D, downPos.x, 1.0e-6D);
+        assertEquals(69.9375D, downPos.y, 1.0e-6D);
+        assertEquals(20.5D, downPos.z, 1.0e-6D);
+
+        Vec3 openPos = ExplosivePacoItem.computeOpenBlockDetonationPos(new BlockPos(10, 64, 20));
+        assertEquals(10.5D, openPos.x, 1.0e-6D);
+        assertEquals(64.0625D, openPos.y, 1.0e-6D);
+        assertEquals(20.5D, openPos.z, 1.0e-6D);
+    }
 
     @Test
     void verifiesExplosivePacoPropertiesAndRecipe() throws Exception {
