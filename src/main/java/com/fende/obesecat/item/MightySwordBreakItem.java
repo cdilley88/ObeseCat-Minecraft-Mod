@@ -54,6 +54,10 @@ public class MightySwordBreakItem extends SkillSwordItem {
     }
 
     private static BlockHitResult findBlockTarget(Player player) {
+        BlockHitResult locked = lockedBlockTarget(player, MightySwordBreakManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         HitResult hitResult = player.pick(MightySwordBreakManager.RANGE, 1.0F, false);
         return hitResult instanceof BlockHitResult blockHit && hitResult.getType() == HitResult.Type.BLOCK
                 ? blockHit

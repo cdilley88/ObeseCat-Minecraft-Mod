@@ -43,7 +43,9 @@ public final class ScannerMobTagRenderer {
         int armor = entity.getArmorValue();
         String name = entity.getDisplayName().getString();
         boolean isHostile = entity instanceof Enemy;
-        boolean isTargeted = (entity == ScannerOverlay.getCrosshairTarget());
+        boolean isLocked = ScannerOverlay.isEntityLocked(entity);
+        boolean isAcquiring = ScannerOverlay.isEntityAcquiring(entity);
+        boolean isTargeted = isLocked || isAcquiring || (entity == ScannerOverlay.getCrosshairTarget());
 
         PoseStack poseStack = event.getPoseStack();
         MultiBufferSource buffer = event.getMultiBufferSource();
@@ -78,18 +80,22 @@ public final class ScannerMobTagRenderer {
         float x1 = -w1 / 2.0F;
         float x2 = -w2 / 2.0F;
 
-        // Dark translucent cyan background (or red tint for hostiles)
+        // Dark translucent cyan background (green for locked, red for acquiring/hostiles)
         int bgColor;
-        if (isTargeted) {
+        if (isLocked) {
+            bgColor = 0xCC00441A;
+        } else if (isAcquiring) {
+            bgColor = 0xCC4A0000;
+        } else if (isTargeted) {
             bgColor = isHostile ? 0xCC450000 : 0xCC003844;
         } else {
             bgColor = isHostile ? 0x99250505 : 0x99001A24;
         }
         int packedLight = 0xF000F0; // Full bright phosphor glow so it's readable anywhere
 
-        // If actively targeted by crosshair, draw "TARGET LOCKED" header
-        if (isTargeted) {
-            String lockTag = isHostile ? "§c▶ TARGET LOCKED ◀" : "§b▶ TARGET LOCKED ◀";
+        // Show lock status header above entity
+        if (isLocked || isAcquiring) {
+            String lockTag = isLocked ? "§a▶ LOCKED ◀" : "§c▶ ACQUIRING... ◀";
             int w0 = font.width(lockTag);
             float x0 = -w0 / 2.0F;
             font.drawInBatch(lockTag, x0, -22.0F, 0xFFFFFFFF, false, matrix4f, buffer, Font.DisplayMode.SEE_THROUGH, bgColor, packedLight);

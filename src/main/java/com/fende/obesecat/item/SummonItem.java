@@ -1,13 +1,16 @@
 package com.fende.obesecat.item;
 
 import com.fende.obesecat.energy.CastItemEnergy;
+import com.fende.obesecat.world.ScannerDoritoManager;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -71,6 +74,10 @@ public abstract class SummonItem extends Item {
 
     @Nullable
     private BlockHitResult findTarget(Player player) {
+        LivingEntity locked = ScannerDoritoManager.getLockedTarget(player, range());
+        if (locked != null) {
+            return new BlockHitResult(locked.position(), Direction.UP, locked.blockPosition().below(), false);
+        }
         HitResult hit = player.pick(range(), 1.0F, false);
         return hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK ? blockHit : null;
     }

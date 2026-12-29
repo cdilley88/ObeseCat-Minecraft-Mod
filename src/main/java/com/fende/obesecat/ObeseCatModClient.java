@@ -22,6 +22,7 @@ import com.fende.obesecat.client.NuclearFlashOverlay;
 import com.fende.obesecat.client.IonStormOverlay;
 import com.fende.obesecat.client.NightVisionOverlay;
 import com.fende.obesecat.client.ScannerOverlay;
+import com.fende.obesecat.world.ScannerDoritoManager;
 import com.fende.obesecat.client.ScannerMobTagRenderer;
 import com.fende.obesecat.client.TelemetryOverlay;
 import com.fende.obesecat.client.ObeseCatMoonRenderer;
@@ -66,6 +67,7 @@ public class ObeseCatModClient {
         NeoForge.EVENT_BUS.addListener(TacticalFireballRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.addListener(ObeseCatMoonRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.register(ScannerMobTagRenderer.class);
+        ScannerDoritoManager.setClientLockedTargetSupplier(ScannerOverlay::getLockedTarget);
     }
 
     private void clientSetup(FMLClientSetupEvent event) {

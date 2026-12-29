@@ -44,6 +44,10 @@ public class NightSwordItem extends SkillSwordItem {
     }
 
     private static LivingEntity findEntityTarget(Player player) {
+        LivingEntity locked = lockedEntityTarget(player, NightSwordManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         Vec3 start = player.getEyePosition();
         Vec3 end = start.add(player.getViewVector(1.0F).scale(NightSwordManager.RANGE));
         HitResult blockHit = player.pick(NightSwordManager.RANGE, 1.0F, false);
@@ -60,6 +64,10 @@ public class NightSwordItem extends SkillSwordItem {
     }
 
     private static BlockHitResult findBlockTarget(Player player) {
+        BlockHitResult locked = lockedBlockTarget(player, NightSwordManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         HitResult hit = player.pick(NightSwordManager.RANGE, 1.0F, false);
         return hit.getType() == HitResult.Type.BLOCK && hit instanceof BlockHitResult blockHit
                 ? blockHit : null;

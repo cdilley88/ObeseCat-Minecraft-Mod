@@ -43,6 +43,10 @@ public class DarkSwordItem extends SkillSwordItem {
     }
 
     private static LivingEntity findEntityTarget(Player player) {
+        LivingEntity locked = lockedEntityTarget(player, DarkSwordManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         Vec3 start = player.getEyePosition();
         Vec3 end = start.add(player.getViewVector(1.0F).scale(DarkSwordManager.RANGE));
         HitResult blockHit = player.pick(DarkSwordManager.RANGE, 1.0F, false);
@@ -59,6 +63,10 @@ public class DarkSwordItem extends SkillSwordItem {
     }
 
     private static BlockHitResult findBlockTarget(Player player) {
+        BlockHitResult locked = lockedBlockTarget(player, DarkSwordManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         HitResult hit = player.pick(DarkSwordManager.RANGE, 1.0F, false);
         return hit.getType() == HitResult.Type.BLOCK && hit instanceof BlockHitResult blockHit
                 ? blockHit : null;

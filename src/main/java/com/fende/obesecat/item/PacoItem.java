@@ -1,6 +1,7 @@
 package com.fende.obesecat.item;
 
 import com.fende.obesecat.registry.ModSounds;
+import com.fende.obesecat.world.ScannerDoritoManager;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -136,6 +137,10 @@ public class PacoItem extends Item {
 
     protected LivingEntity findTarget(Player player) {
         double range = getRange();
+        LivingEntity locked = ScannerDoritoManager.getLockedTarget(player, range);
+        if (locked != null) {
+            return locked;
+        }
         Vec3 start = player.getEyePosition();
         Vec3 viewVec = player.getViewVector(1.0F).normalize();
         Vec3 end = start.add(viewVec.scale(range));
@@ -205,6 +210,10 @@ public class PacoItem extends Item {
     }
 
     protected BlockPos resolveTargetPosition(Player player, double range) {
+        LivingEntity locked = ScannerDoritoManager.getLockedTarget(player, range);
+        if (locked != null) {
+            return locked.blockPosition();
+        }
         HitResult hitResult = player.pick(range, 1.0F, false);
         if (hitResult.getType() == HitResult.Type.BLOCK && hitResult instanceof BlockHitResult blockHit) {
             return blockHit.getBlockPos();

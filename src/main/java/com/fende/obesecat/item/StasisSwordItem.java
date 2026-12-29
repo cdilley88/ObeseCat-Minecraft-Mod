@@ -50,6 +50,10 @@ public class StasisSwordItem extends SkillSwordItem {
     }
 
     private static BlockHitResult findBlockTarget(Player player) {
+        BlockHitResult locked = lockedBlockTarget(player, StasisSwordManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         HitResult hitResult = player.pick(StasisSwordManager.RANGE, 1.0F, false);
         if (hitResult.getType() != HitResult.Type.BLOCK || !(hitResult instanceof BlockHitResult blockHit)) {
             return null;

@@ -15,6 +15,7 @@ import com.fende.obesecat.network.NightVisionOverlayPayload;
 import com.fende.obesecat.network.TelemetryOverlayPayload;
 import com.fende.obesecat.network.SammyCrossActivationPayload;
 import com.fende.obesecat.network.SniperPacoFirePayload;
+import com.fende.obesecat.network.ScannerLockPayload;
 import com.fende.obesecat.network.NuclearFlashPayload;
 import com.fende.obesecat.world.SniperPacoManager;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,6 +36,7 @@ public final class ModNetworking {
                 .playToClient(NightVisionOverlayPayload.TYPE, NightVisionOverlayPayload.STREAM_CODEC, ModNetworking::handleNightVisionOverlay)
                 .playToClient(TelemetryOverlayPayload.TYPE, TelemetryOverlayPayload.STREAM_CODEC, ModNetworking::handleTelemetryOverlay)
                 .playToClient(com.fende.obesecat.network.ScannerOverlayPayload.TYPE, com.fende.obesecat.network.ScannerOverlayPayload.STREAM_CODEC, ModNetworking::handleScannerOverlay)
+                .playToClient(ScannerLockPayload.TYPE, ScannerLockPayload.STREAM_CODEC, ModNetworking::handleScannerLock)
                 .playToClient(FissionFirestormPayload.TYPE, FissionFirestormPayload.STREAM_CODEC, ModNetworking::handleFissionFirestorm)
                 .playToClient(IonStormPayload.TYPE, IonStormPayload.STREAM_CODEC, ModNetworking::handleIonStorm)
                 .playToClient(SammyCrossActivationPayload.TYPE, SammyCrossActivationPayload.STREAM_CODEC, ModNetworking::handleSammyCrossActivation)
@@ -96,6 +98,19 @@ public final class ModNetworking {
         context.enqueueWork(() -> {
             if (FMLEnvironment.dist.isClient()) {
                 com.fende.obesecat.client.ScannerOverlay.setActive(payload.active());
+            }
+        });
+    }
+
+    private static void handleScannerLock(ScannerLockPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (FMLEnvironment.dist.isClient()) {
+                com.fende.obesecat.client.ScannerOverlay.updateLockState(
+                        payload.entityId(),
+                        payload.lockTicks(),
+                        payload.requiredTicks(),
+                        payload.locked()
+                );
             }
         });
     }

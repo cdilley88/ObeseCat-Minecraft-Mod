@@ -50,6 +50,10 @@ public class CrushPunchSwordItem extends SkillSwordItem {
     }
 
     private static BlockHitResult findBlockTarget(Player player) {
+        BlockHitResult locked = lockedBlockTarget(player, CrushPunchManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         HitResult hitResult = player.pick(CrushPunchManager.RANGE, 1.0F, false);
         if (hitResult.getType() != HitResult.Type.BLOCK || !(hitResult instanceof BlockHitResult blockHit)) {
             return null;

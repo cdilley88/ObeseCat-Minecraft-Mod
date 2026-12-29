@@ -51,6 +51,10 @@ public class ShellbustStabSwordItem extends SkillSwordItem {
     }
 
     private static BlockHitResult findBlockTarget(Player player) {
+        BlockHitResult locked = lockedBlockTarget(player, ShellbustStabManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         HitResult hitResult = player.pick(ShellbustStabManager.RANGE, 1.0F, false);
         if (hitResult.getType() != HitResult.Type.BLOCK || !(hitResult instanceof BlockHitResult blockHit)) {
             return null;

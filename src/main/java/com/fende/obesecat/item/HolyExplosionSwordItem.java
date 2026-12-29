@@ -50,6 +50,10 @@ public class HolyExplosionSwordItem extends SkillSwordItem {
     }
 
     private static BlockHitResult findBlockTarget(Player player) {
+        BlockHitResult locked = lockedBlockTarget(player, HolyExplosionManager.RANGE);
+        if (locked != null) {
+            return locked;
+        }
         HitResult hitResult = player.pick(HolyExplosionManager.RANGE, 1.0F, false);
         if (hitResult.getType() != HitResult.Type.BLOCK || !(hitResult instanceof BlockHitResult blockHit)) {
             return null;

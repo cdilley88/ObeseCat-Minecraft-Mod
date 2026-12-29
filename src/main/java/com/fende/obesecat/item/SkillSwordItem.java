@@ -3,9 +3,11 @@ package com.fende.obesecat.item;
 import com.fende.obesecat.energy.CastItemEnergy;
 import com.fende.obesecat.registry.ModSounds;
 import com.fende.obesecat.world.LocalSoundHelper;
+import com.fende.obesecat.world.ScannerDoritoManager;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -19,6 +21,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 
@@ -167,6 +170,20 @@ public class SkillSwordItem extends Item {
 
     protected boolean cast(ServerLevel level, Player player, InteractionHand usedHand, ItemStack stack) {
         return false;
+    }
+
+    @Nullable
+    protected static LivingEntity lockedEntityTarget(Player player, double range) {
+        return ScannerDoritoManager.getLockedTarget(player, range);
+    }
+
+    @Nullable
+    protected static BlockHitResult lockedBlockTarget(Player player, double range) {
+        LivingEntity locked = ScannerDoritoManager.getLockedTarget(player, range);
+        if (locked == null) {
+            return null;
+        }
+        return new BlockHitResult(locked.position(), Direction.UP, locked.blockPosition().below(), false);
     }
 }
 

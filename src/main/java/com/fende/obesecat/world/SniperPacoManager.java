@@ -63,6 +63,10 @@ public final class SniperPacoManager {
     }
 
     private static LivingEntity findTarget(Player player) {
+        LivingEntity locked = ScannerDoritoManager.getLockedTarget(player, SNIPER_RANGE);
+        if (locked != null && ScannerDoritoManager.hasClearLineOfSight(player, locked)) {
+            return locked;
+        }
         Vec3 start = player.getEyePosition();
         Vec3 end = start.add(player.getViewVector(1.0F).scale(SNIPER_RANGE));
         HitResult blockHit = player.pick(SNIPER_RANGE, 1.0F, false);
