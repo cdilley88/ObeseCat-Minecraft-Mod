@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "obesecat:block/visceral_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "obesecat:block/visceral_log"
+    },
+    "axis=z": {
+      "model": "obesecat:block/visceral_log_horizontal",
+      "x": 90
+    }
+  }
+}

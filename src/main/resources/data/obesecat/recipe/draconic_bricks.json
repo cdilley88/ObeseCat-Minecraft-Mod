@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "obesecat:draconic_scales"
+    }
+  },
+  "result": {
+    "id": "obesecat:draconic_bricks",
+    "count": 4
+  }
+}

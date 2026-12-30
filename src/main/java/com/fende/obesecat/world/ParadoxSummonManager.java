@@ -1,5 +1,6 @@
 package com.fende.obesecat.world;
 
+import com.fende.obesecat.network.ParadoxSpectaclePayload;
 import com.fende.obesecat.registry.ModItems;
 import com.fende.obesecat.registry.ModSounds;
 import com.mojang.math.Transformation;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -41,8 +43,18 @@ public final class ParadoxSummonManager {
     private ParadoxSummonManager() {}
 
     public static void schedule(ServerLevel level, Player caster, BlockPos target) {
-        CASTS.add(new Cast(level, caster.getUUID(), target.immutable(), CAST_TICKS));
+        BlockPos immutable = target.immutable();
+        CASTS.add(new Cast(level, caster.getUUID(), immutable, CAST_TICKS));
         LocalSoundHelper.playLocalized(level, caster.position(), ModSounds.SUMMON_CAST.get(), 32.0D, 1.0F, 0.9F);
+        PacketDistributor.sendToPlayersNear(
+                level,
+                null,
+                immutable.getX() + 0.5D,
+                immutable.getY() + 0.5D,
+                immutable.getZ() + 0.5D,
+                96.0D,
+                new ParadoxSpectaclePayload(immutable, CAST_TICKS, ATTACK_TICKS)
+        );
     }
 
     public static void onLevelTick(LevelTickEvent.Post event) {
@@ -62,7 +74,19 @@ public final class ParadoxSummonManager {
             if (attack.level != level) continue;
             int age = ATTACK_TICKS - attack.ticks;
             animateRealityBreak(level, attack, age);
-            if (age % 20 == 0) damagePulse(level, attack.center);
+            if (age % 20 == 0) {
+                damagePulse(level, attack.center);
+                level.sendParticles(ParticleTypes.FLASH, attack.center.x, attack.center.y + 4.8D,
+                        attack.center.z, 2, 1.6D, 1.2D, 1.6D, 0.0D);
+                level.sendParticles(ParticleTypes.END_ROD, attack.center.x, attack.center.y + 1.4D,
+                        attack.center.z, 28, ATTACK_RADIUS * 0.65D, 2.2D, ATTACK_RADIUS * 0.65D, 0.14D);
+            }
+            if (age == ParadoxSpectacleMath.CLIMAX_OFFSET) {
+                level.sendParticles(ParticleTypes.FLASH, attack.center.x, attack.center.y + 5.5D,
+                        attack.center.z, 6, 3.0D, 2.2D, 3.0D, 0.0D);
+                level.sendParticles(ParticleTypes.END_ROD, attack.center.x, attack.center.y + 4.0D,
+                        attack.center.z, 55, 6.5D, 4.0D, 6.5D, 0.22D);
+            }
             if (--attack.ticks <= 0) {
                 ATTACKS.remove(attack);
                 attack.displays.forEach(Display.ItemDisplay::discard);

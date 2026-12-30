@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "B",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "obesecat:visceral_bricks"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "id": "obesecat:visceral_bone_pillar",
+    "count": 2
+  }
+}

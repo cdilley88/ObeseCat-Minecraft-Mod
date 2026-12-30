@@ -789,6 +789,249 @@ public final class ModItems {
             OverdrivePowderItem::new,
             new Item.Properties().rarity(Rarity.EPIC)
     );
+
+    // Visceral Trait Block Items
+    public static final DeferredItem<BlockItem> VISCERAL_TISSUE = ITEMS.register(
+            "visceral_tissue",
+            () -> new BlockItem(ModBlocks.VISCERAL_TISSUE.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_VEIN = ITEMS.register(
+            "visceral_vein",
+            () -> new BlockItem(ModBlocks.VISCERAL_VEIN.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_CATALYST = ITEMS.register(
+            "visceral_catalyst",
+            () -> new BlockItem(ModBlocks.VISCERAL_CATALYST.get(), new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_BRICKS = ITEMS.register(
+            "visceral_bricks",
+            () -> new BlockItem(ModBlocks.VISCERAL_BRICKS.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_BRICK_STAIRS = ITEMS.register(
+            "visceral_brick_stairs",
+            () -> new BlockItem(ModBlocks.VISCERAL_BRICK_STAIRS.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_BRICK_SLAB = ITEMS.register(
+            "visceral_brick_slab",
+            () -> new BlockItem(ModBlocks.VISCERAL_BRICK_SLAB.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_BRICK_WALL = ITEMS.register(
+            "visceral_brick_wall",
+            () -> new BlockItem(ModBlocks.VISCERAL_BRICK_WALL.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_BONE_PILLAR = ITEMS.register(
+            "visceral_bone_pillar",
+            () -> new BlockItem(ModBlocks.VISCERAL_BONE_PILLAR.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_GLAND = ITEMS.register(
+            "visceral_gland",
+            () -> new BlockItem(ModBlocks.VISCERAL_GLAND.get(), new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    // Visceral Dragon's Blood Tree & Wood Set Items
+    public static final DeferredItem<BlockItem> VISCERAL_SAPLING = ITEMS.register(
+            "visceral_sapling",
+            () -> new BlockItem(ModBlocks.VISCERAL_SAPLING.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_LEAVES = ITEMS.register(
+            "visceral_leaves",
+            () -> new BlockItem(ModBlocks.VISCERAL_LEAVES.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_LOG = ITEMS.register(
+            "visceral_log",
+            () -> new BlockItem(ModBlocks.VISCERAL_LOG.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_WOOD = ITEMS.register(
+            "visceral_wood",
+            () -> new BlockItem(ModBlocks.VISCERAL_WOOD.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> STRIPPED_VISCERAL_LOG = ITEMS.register(
+            "stripped_visceral_log",
+            () -> new BlockItem(ModBlocks.STRIPPED_VISCERAL_LOG.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> STRIPPED_VISCERAL_WOOD = ITEMS.register(
+            "stripped_visceral_wood",
+            () -> new BlockItem(ModBlocks.STRIPPED_VISCERAL_WOOD.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_PLANKS = ITEMS.register(
+            "visceral_planks",
+            () -> new BlockItem(ModBlocks.VISCERAL_PLANKS.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_STAIRS = ITEMS.register(
+            "visceral_stairs",
+            () -> new BlockItem(ModBlocks.VISCERAL_STAIRS.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_SLAB = ITEMS.register(
+            "visceral_slab",
+            () -> new BlockItem(ModBlocks.VISCERAL_SLAB.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_FENCE = ITEMS.register(
+            "visceral_fence",
+            () -> new BlockItem(ModBlocks.VISCERAL_FENCE.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_FENCE_GATE = ITEMS.register(
+            "visceral_fence_gate",
+            () -> new BlockItem(ModBlocks.VISCERAL_FENCE_GATE.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_DOOR = ITEMS.register(
+            "visceral_door",
+            () -> new BlockItem(ModBlocks.VISCERAL_DOOR.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_TRAPDOOR = ITEMS.register(
+            "visceral_trapdoor",
+            () -> new BlockItem(ModBlocks.VISCERAL_TRAPDOOR.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_BUTTON = ITEMS.register(
+            "visceral_button",
+            () -> new BlockItem(ModBlocks.VISCERAL_BUTTON.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> VISCERAL_PRESSURE_PLATE = ITEMS.register(
+            "visceral_pressure_plate",
+            () -> new BlockItem(ModBlocks.VISCERAL_PRESSURE_PLATE.get(), new Item.Properties())
+    );
+
+    // Draconic Trait Block Items (Gothic Metal, Dragon Scales & Ironwood Baobab)
+    public static final DeferredItem<BlockItem> DRACONIC_SCALES = ITEMS.register(
+            "draconic_scales",
+            () -> new BlockItem(ModBlocks.DRACONIC_SCALES.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_VEIN = ITEMS.register(
+            "draconic_vein",
+            () -> new BlockItem(ModBlocks.DRACONIC_VEIN.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_CATALYST = ITEMS.register(
+            "draconic_catalyst",
+            () -> new BlockItem(ModBlocks.DRACONIC_CATALYST.get(), new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_BRICKS = ITEMS.register(
+            "draconic_bricks",
+            () -> new BlockItem(ModBlocks.DRACONIC_BRICKS.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_BRICK_STAIRS = ITEMS.register(
+            "draconic_brick_stairs",
+            () -> new BlockItem(ModBlocks.DRACONIC_BRICK_STAIRS.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_BRICK_SLAB = ITEMS.register(
+            "draconic_brick_slab",
+            () -> new BlockItem(ModBlocks.DRACONIC_BRICK_SLAB.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_BRICK_WALL = ITEMS.register(
+            "draconic_brick_wall",
+            () -> new BlockItem(ModBlocks.DRACONIC_BRICK_WALL.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_PILLAR = ITEMS.register(
+            "draconic_pillar",
+            () -> new BlockItem(ModBlocks.DRACONIC_PILLAR.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_LANTERN = ITEMS.register(
+            "draconic_lantern",
+            () -> new BlockItem(ModBlocks.DRACONIC_LANTERN.get(), new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_SAPLING = ITEMS.register(
+            "draconic_sapling",
+            () -> new BlockItem(ModBlocks.DRACONIC_SAPLING.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_LEAVES = ITEMS.register(
+            "draconic_leaves",
+            () -> new BlockItem(ModBlocks.DRACONIC_LEAVES.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_LOG = ITEMS.register(
+            "draconic_log",
+            () -> new BlockItem(ModBlocks.DRACONIC_LOG.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_WOOD = ITEMS.register(
+            "draconic_wood",
+            () -> new BlockItem(ModBlocks.DRACONIC_WOOD.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> STRIPPED_DRACONIC_LOG = ITEMS.register(
+            "stripped_draconic_log",
+            () -> new BlockItem(ModBlocks.STRIPPED_DRACONIC_LOG.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> STRIPPED_DRACONIC_WOOD = ITEMS.register(
+            "stripped_draconic_wood",
+            () -> new BlockItem(ModBlocks.STRIPPED_DRACONIC_WOOD.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_PLANKS = ITEMS.register(
+            "draconic_planks",
+            () -> new BlockItem(ModBlocks.DRACONIC_PLANKS.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_STAIRS = ITEMS.register(
+            "draconic_stairs",
+            () -> new BlockItem(ModBlocks.DRACONIC_STAIRS.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_SLAB = ITEMS.register(
+            "draconic_slab",
+            () -> new BlockItem(ModBlocks.DRACONIC_SLAB.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_FENCE = ITEMS.register(
+            "draconic_fence",
+            () -> new BlockItem(ModBlocks.DRACONIC_FENCE.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_FENCE_GATE = ITEMS.register(
+            "draconic_fence_gate",
+            () -> new BlockItem(ModBlocks.DRACONIC_FENCE_GATE.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_DOOR = ITEMS.register(
+            "draconic_door",
+            () -> new BlockItem(ModBlocks.DRACONIC_DOOR.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_TRAPDOOR = ITEMS.register(
+            "draconic_trapdoor",
+            () -> new BlockItem(ModBlocks.DRACONIC_TRAPDOOR.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_BUTTON = ITEMS.register(
+            "draconic_button",
+            () -> new BlockItem(ModBlocks.DRACONIC_BUTTON.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> DRACONIC_PRESSURE_PLATE = ITEMS.register(
+            "draconic_pressure_plate",
+            () -> new BlockItem(ModBlocks.DRACONIC_PRESSURE_PLATE.get(), new Item.Properties())
+    );
     private ModItems() {
     }
 

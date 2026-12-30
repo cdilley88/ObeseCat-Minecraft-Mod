@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "obesecat:visceral_bricks"
+  },
+  "result": {
+    "id": "obesecat:visceral_brick_stairs",
+    "count": 1
+  }
+}

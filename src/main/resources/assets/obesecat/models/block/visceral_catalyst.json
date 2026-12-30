@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "obesecat:block/visceral_tissue",
+    "side": "obesecat:block/visceral_catalyst_side",
+    "top": "obesecat:block/visceral_catalyst_top"
+  }
+}

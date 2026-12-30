@@ -1,21 +1,21 @@
 package com.fende.obesecat.item;
 
 import com.fende.obesecat.entity.TheCarver;
+import com.fende.obesecat.registry.ModBlocks;
 import com.fende.obesecat.registry.ModEntities;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
@@ -24,8 +24,12 @@ import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.event.EventHooks;
+import org.joml.Vector3f;
 
 public class CursedCleaverItem extends SwordItem {
+    private static final DustParticleOptions CRIMSON_DUST =
+            new DustParticleOptions(new Vector3f(0.75F, 0.05F, 0.08F), 1.5F);
+
     public CursedCleaverItem(Properties properties) {
         super(Tiers.DIAMOND, properties);
     }
@@ -47,7 +51,7 @@ public class CursedCleaverItem extends SwordItem {
 
         BlockPos belowPos = pos.below();
         BlockState belowState = level.getBlockState(belowPos);
-        if (!belowState.is(Blocks.SCULK_CATALYST)) {
+        if (!belowState.is(Blocks.SCULK_CATALYST) && !belowState.is(ModBlocks.VISCERAL_CATALYST.get())) {
             if (!level.isClientSide()) {
                 player.displayClientMessage(
                         Component.translatable("message.obesecat.carver_ritual_catalyst_needed"),
@@ -59,32 +63,34 @@ public class CursedCleaverItem extends SwordItem {
         }
 
         if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
-            // Consume cleaver in survival
-            if (!player.getAbilities().instabuild) {
-                context.getItemInHand().shrink(1);
-            }
-
-            // Destroy the anvil
+            // Consume only the Anvil; the Cursed Cleaver and Sculk Catalyst remain intact.
             level.destroyBlock(pos, false);
 
-            // Violent explosion
+            // Non-destructive shockwave blast (no terrain or catalyst damage)
             serverLevel.explode(
                     null,
                     pos.getX() + 0.5D,
                     pos.getY() + 0.5D,
                     pos.getZ() + 0.5D,
-                    3.5F,
-                    Level.ExplosionInteraction.MOB
+                    3.0F,
+                    Level.ExplosionInteraction.NONE
             );
 
-            // Sculk spreading bloom
-            spreadSculkAround(serverLevel, belowPos);
-
-            // Particles
+            // Summoning burst particles
             serverLevel.sendParticles(
                     ParticleTypes.SCULK_SOUL,
                     pos.getX() + 0.5D, pos.getY() + 0.8D, pos.getZ() + 0.5D,
                     70, 1.6D, 1.0D, 1.6D, 0.08D
+            );
+            serverLevel.sendParticles(
+                    CRIMSON_DUST,
+                    pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
+                    60, 1.4D, 1.1D, 1.4D, 0.12D
+            );
+            serverLevel.sendParticles(
+                    ParticleTypes.FLAME,
+                    pos.getX() + 0.5D, pos.getY() + 0.6D, pos.getZ() + 0.5D,
+                    35, 1.0D, 0.8D, 1.0D, 0.08D
             );
             serverLevel.sendParticles(
                     ParticleTypes.EXPLOSION_EMITTER,
@@ -107,26 +113,6 @@ public class CursedCleaverItem extends SwordItem {
         }
 
         return InteractionResult.sidedSuccess(level.isClientSide());
-    }
-
-    private static void spreadSculkAround(ServerLevel level, BlockPos catalystPos) {
-        int radius = 3;
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                if (dx * dx + dz * dz > radius * radius) continue;
-                for (int dy = -1; dy <= 2; dy++) {
-                    BlockPos target = catalystPos.offset(dx, dy, dz);
-                    BlockState current = level.getBlockState(target);
-                    if (current.is(Blocks.SCULK_CATALYST) || current.is(Blocks.AIR)) continue;
-                    
-                    if (current.isSolidRender(level, target) && level.getBlockState(target.above()).isAir()) {
-                        if (level.random.nextFloat() < 0.65F) {
-                            level.setBlock(target, Blocks.SCULK.defaultBlockState(), 3);
-                        }
-                    }
-                }
-            }
-        }
     }
 
     @Override

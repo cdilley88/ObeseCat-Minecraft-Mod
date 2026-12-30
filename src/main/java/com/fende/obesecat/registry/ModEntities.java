@@ -34,8 +34,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<TheCarver>> THE_CARVER = ENTITY_TYPES.register(
             "the_carver",
             () -> EntityType.Builder.of(TheCarver::new, MobCategory.MONSTER)
-                    .sized(1.4F, 2.85F)
-                    .eyeHeight(2.35F)
+                    .sized(1.3F, 2.95F)
+                    .eyeHeight(2.55F)
                     .clientTrackingRange(16)
                     .build(ObeseCatMod.MOD_ID + ":the_carver")
     );

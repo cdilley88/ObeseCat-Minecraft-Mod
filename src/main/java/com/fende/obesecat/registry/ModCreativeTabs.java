@@ -7,6 +7,68 @@ public final class ModCreativeTabs {
     private ModCreativeTabs() {}
 
     public static void addItems(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(ModItems.VISCERAL_TISSUE.get());
+            event.accept(ModItems.VISCERAL_VEIN.get());
+            event.accept(ModItems.VISCERAL_CATALYST.get());
+            event.accept(ModItems.VISCERAL_BRICKS.get());
+            event.accept(ModItems.VISCERAL_BRICK_STAIRS.get());
+            event.accept(ModItems.VISCERAL_BRICK_SLAB.get());
+            event.accept(ModItems.VISCERAL_BRICK_WALL.get());
+            event.accept(ModItems.VISCERAL_BONE_PILLAR.get());
+            event.accept(ModItems.VISCERAL_GLAND.get());
+            event.accept(ModItems.VISCERAL_SAPLING.get());
+            event.accept(ModItems.VISCERAL_LEAVES.get());
+            event.accept(ModItems.VISCERAL_LOG.get());
+            event.accept(ModItems.VISCERAL_WOOD.get());
+            event.accept(ModItems.STRIPPED_VISCERAL_LOG.get());
+            event.accept(ModItems.STRIPPED_VISCERAL_WOOD.get());
+            event.accept(ModItems.VISCERAL_PLANKS.get());
+            event.accept(ModItems.VISCERAL_STAIRS.get());
+            event.accept(ModItems.VISCERAL_SLAB.get());
+            event.accept(ModItems.VISCERAL_FENCE.get());
+            event.accept(ModItems.VISCERAL_FENCE_GATE.get());
+            event.accept(ModItems.VISCERAL_DOOR.get());
+            event.accept(ModItems.VISCERAL_TRAPDOOR.get());
+            event.accept(ModItems.VISCERAL_BUTTON.get());
+            event.accept(ModItems.VISCERAL_PRESSURE_PLATE.get());
+            event.accept(ModItems.DRACONIC_SCALES.get());
+            event.accept(ModItems.DRACONIC_VEIN.get());
+            event.accept(ModItems.DRACONIC_CATALYST.get());
+            event.accept(ModItems.DRACONIC_BRICKS.get());
+            event.accept(ModItems.DRACONIC_BRICK_STAIRS.get());
+            event.accept(ModItems.DRACONIC_BRICK_SLAB.get());
+            event.accept(ModItems.DRACONIC_BRICK_WALL.get());
+            event.accept(ModItems.DRACONIC_PILLAR.get());
+            event.accept(ModItems.DRACONIC_LANTERN.get());
+            event.accept(ModItems.DRACONIC_SAPLING.get());
+            event.accept(ModItems.DRACONIC_LEAVES.get());
+            event.accept(ModItems.DRACONIC_LOG.get());
+            event.accept(ModItems.DRACONIC_WOOD.get());
+            event.accept(ModItems.STRIPPED_DRACONIC_LOG.get());
+            event.accept(ModItems.STRIPPED_DRACONIC_WOOD.get());
+            event.accept(ModItems.DRACONIC_PLANKS.get());
+            event.accept(ModItems.DRACONIC_STAIRS.get());
+            event.accept(ModItems.DRACONIC_SLAB.get());
+            event.accept(ModItems.DRACONIC_FENCE.get());
+            event.accept(ModItems.DRACONIC_FENCE_GATE.get());
+            event.accept(ModItems.DRACONIC_DOOR.get());
+            event.accept(ModItems.DRACONIC_TRAPDOOR.get());
+            event.accept(ModItems.DRACONIC_BUTTON.get());
+            event.accept(ModItems.DRACONIC_PRESSURE_PLATE.get());
+        }
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ModItems.VISCERAL_TISSUE.get());
+            event.accept(ModItems.VISCERAL_VEIN.get());
+            event.accept(ModItems.VISCERAL_SAPLING.get());
+            event.accept(ModItems.VISCERAL_LEAVES.get());
+            event.accept(ModItems.VISCERAL_LOG.get());
+            event.accept(ModItems.DRACONIC_SCALES.get());
+            event.accept(ModItems.DRACONIC_VEIN.get());
+            event.accept(ModItems.DRACONIC_SAPLING.get());
+            event.accept(ModItems.DRACONIC_LEAVES.get());
+            event.accept(ModItems.DRACONIC_LOG.get());
+        }
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.OBESE_CAT_SPAWN_EGG.get());
             event.accept(ModItems.COW_KING_SPAWN_EGG.get());
@@ -116,6 +178,8 @@ public final class ModCreativeTabs {
             event.accept(ModItems.TABBYRIUM_REFINERY.get());
             event.accept(ModItems.TABBYRIUM_SILO.get());
             event.accept(ModItems.CREATIVE_TABBYRIUM_SILO.get());
+            event.accept(ModItems.VISCERAL_CATALYST.get());
+            event.accept(ModItems.DRACONIC_CATALYST.get());
             event.accept(ModItems.PORTABLE_CAT_CHARGER.get());
             event.accept(ModItems.CREATIVE_PORTABLE_CAT_CHARGER.get());
             event.accept(ModItems.NUCLEAR_LIBRARY.get());

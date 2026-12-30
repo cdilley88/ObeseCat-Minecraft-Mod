@@ -2,6 +2,32 @@
   "replace": false,
   "values": [
     "obesecat:tabbyrium_stalk",
-    "obesecat:tabbyrium_planks"
+    "obesecat:tabbyrium_planks",
+    "obesecat:visceral_log",
+    "obesecat:visceral_wood",
+    "obesecat:stripped_visceral_log",
+    "obesecat:stripped_visceral_wood",
+    "obesecat:visceral_planks",
+    "obesecat:visceral_stairs",
+    "obesecat:visceral_slab",
+    "obesecat:visceral_fence",
+    "obesecat:visceral_fence_gate",
+    "obesecat:visceral_door",
+    "obesecat:visceral_trapdoor",
+    "obesecat:visceral_button",
+    "obesecat:visceral_pressure_plate",
+    "obesecat:draconic_log",
+    "obesecat:draconic_wood",
+    "obesecat:stripped_draconic_log",
+    "obesecat:stripped_draconic_wood",
+    "obesecat:draconic_planks",
+    "obesecat:draconic_stairs",
+    "obesecat:draconic_slab",
+    "obesecat:draconic_fence",
+    "obesecat:draconic_fence_gate",
+    "obesecat:draconic_door",
+    "obesecat:draconic_trapdoor",
+    "obesecat:draconic_button",
+    "obesecat:draconic_pressure_plate"
   ]
 }

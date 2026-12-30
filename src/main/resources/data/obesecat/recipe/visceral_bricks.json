@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TT",
+    "TT"
+  ],
+  "key": {
+    "T": {
+      "item": "obesecat:visceral_tissue"
+    }
+  },
+  "result": {
+    "id": "obesecat:visceral_bricks",
+    "count": 4
+  }
+}

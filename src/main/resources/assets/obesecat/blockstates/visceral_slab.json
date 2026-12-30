@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "obesecat:block/visceral_slab"
+    },
+    "type=double": {
+      "model": "obesecat:block/visceral_planks"
+    },
+    "type=top": {
+      "model": "obesecat:block/visceral_slab_top"
+    }
+  }
+}

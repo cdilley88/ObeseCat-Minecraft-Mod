@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "obesecat:block/draconic_planks",
+    "top": "obesecat:block/draconic_planks",
+    "side": "obesecat:block/draconic_planks"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BTB",
+    "THT",
+    "BTB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "T": {
+      "item": "obesecat:visceral_tissue"
+    },
+    "H": {
+      "item": "obesecat:flayed_demon_heart"
+    }
+  },
+  "result": {
+    "id": "obesecat:visceral_catalyst",
+    "count": 1
+  }
+}

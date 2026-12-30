@@ -1,5 +1,6 @@
 package com.fende.obesecat.world;
 
+import com.fende.obesecat.network.PraxisSpectaclePayload;
 import com.fende.obesecat.registry.ModItems;
 import com.fende.obesecat.registry.ModSounds;
 import com.mojang.math.Transformation;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -38,7 +40,7 @@ public final class PraxisSummonManager {
     public static final double ATTACK_RADIUS = 12.0D;
     public static final float DAMAGE_PER_PULSE = 40.0F;
 
-    private static final int ICE_CHUNKS = 14;
+    private static final int ICE_CHUNKS = 20;
     private static final DustParticleOptions ICE_BLUE = dust(0x9CEBFF, 1.2F);
     private static final DustParticleOptions DEEP_BLUE = dust(0x4A9DFF, 1.0F);
     private static final BlockParticleOption ICE_SHARD =
@@ -49,8 +51,18 @@ public final class PraxisSummonManager {
     private PraxisSummonManager() {}
 
     public static void schedule(ServerLevel level, Player caster, BlockPos target) {
-        CASTS.add(new Cast(level, caster.getUUID(), target.immutable(), CAST_TICKS));
+        BlockPos immutable = target.immutable();
+        CASTS.add(new Cast(level, caster.getUUID(), immutable, CAST_TICKS));
         LocalSoundHelper.playLocalized(level, caster.position(), ModSounds.SUMMON_CAST.get(), 32.0D, 1.0F, 0.96F);
+        PacketDistributor.sendToPlayersNear(
+                level,
+                null,
+                immutable.getX() + 0.5D,
+                immutable.getY() + 0.5D,
+                immutable.getZ() + 0.5D,
+                96.0D,
+                new PraxisSpectaclePayload(immutable, CAST_TICKS, ATTACK_TICKS)
+        );
     }
 
     public static void onLevelTick(LevelTickEvent.Post event) {
@@ -72,6 +84,9 @@ public final class PraxisSummonManager {
             emitBlizzard(level, attack, age);
             animateFrozenDescent(attack, age);
             animateIcefall(level, attack, age);
+            if (age == PraxisSpectacleMath.SHATTER_TICK) {
+                emitDiamondDustShatter(level, attack.center);
+            }
             if (age % 20 == 0) damagePulse(level, attack.center);
             if (--attack.ticks <= 0) {
                 ATTACKS.remove(attack);
@@ -209,6 +224,15 @@ public final class PraxisSummonManager {
         chunk.startAge = startAge;
         chunk.spin = random.nextDouble() * Math.PI * 2.0D;
         chunk.display.setPos(chunk.x, center.y + chunk.startHeight, chunk.z);
+    }
+
+    private static void emitDiamondDustShatter(ServerLevel level, Vec3 center) {
+        LocalSoundHelper.playLocalized(level, center, SoundEvents.AMETHYST_CLUSTER_BREAK, 56.0D, 1.2F, 0.75F);
+        LocalSoundHelper.playLocalized(level, center, SoundEvents.GLASS_BREAK, 56.0D, 1.15F, 0.65F);
+        level.sendParticles(ParticleTypes.FLASH, center.x, center.y + 4.8D, center.z, 5, 2.0D, 1.6D, 2.0D, 0.0D);
+        level.sendParticles(ICE_SHARD, center.x, center.y + 3.2D, center.z, 120, 7.2D, 3.8D, 7.2D, 0.35D);
+        level.sendParticles(ParticleTypes.SNOWFLAKE, center.x, center.y + 3.5D, center.z, 160, 7.5D, 4.2D, 7.5D, 0.25D);
+        level.sendParticles(ParticleTypes.END_ROD, center.x, center.y + 4.0D, center.z, 70, 6.0D, 3.5D, 6.0D, 0.18D);
     }
 
     private static void damagePulse(ServerLevel level, Vec3 center) {

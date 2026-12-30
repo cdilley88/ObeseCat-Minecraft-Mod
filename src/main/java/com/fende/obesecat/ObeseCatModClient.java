@@ -1,5 +1,7 @@
 package com.fende.obesecat;
 
+import com.fende.obesecat.client.AequitasAntimatterOverlay;
+import com.fende.obesecat.client.AequitasWorldRenderer;
 import com.fende.obesecat.client.FissionFirestormOverlay;
 import com.fende.obesecat.client.CowKingRenderer;
 import com.fende.obesecat.client.TheCarverRenderer;
@@ -21,7 +23,13 @@ import com.fende.obesecat.client.TacticalFireballRenderer;
 import com.fende.obesecat.client.NuclearFlashOverlay;
 import com.fende.obesecat.client.IonStormOverlay;
 import com.fende.obesecat.client.NightVisionOverlay;
+import com.fende.obesecat.client.ParadoxGlitchOverlay;
+import com.fende.obesecat.client.ParadoxWorldRenderer;
+import com.fende.obesecat.client.PraxisBlizzardOverlay;
+import com.fende.obesecat.client.PraxisWorldRenderer;
 import com.fende.obesecat.client.ScannerOverlay;
+import com.fende.obesecat.client.VeritasHolyOverlay;
+import com.fende.obesecat.client.VeritasWorldRenderer;
 import com.fende.obesecat.world.ScannerDoritoManager;
 import com.fende.obesecat.client.ScannerMobTagRenderer;
 import com.fende.obesecat.client.TelemetryOverlay;
@@ -65,6 +73,26 @@ public class ObeseCatModClient {
         NeoForge.EVENT_BUS.addListener(GeminiFireballRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.addListener(BigGeminiFireballRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.addListener(TacticalFireballRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(ParadoxWorldRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(ParadoxWorldRenderer::onLevelUnload);
+        NeoForge.EVENT_BUS.addListener(ParadoxGlitchOverlay::onClientTick);
+        NeoForge.EVENT_BUS.addListener(ParadoxGlitchOverlay::onComputeCameraAngles);
+        NeoForge.EVENT_BUS.addListener(ParadoxGlitchOverlay::onLevelUnload);
+        NeoForge.EVENT_BUS.addListener(AequitasWorldRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(AequitasWorldRenderer::onLevelUnload);
+        NeoForge.EVENT_BUS.addListener(AequitasAntimatterOverlay::onClientTick);
+        NeoForge.EVENT_BUS.addListener(AequitasAntimatterOverlay::onComputeCameraAngles);
+        NeoForge.EVENT_BUS.addListener(AequitasAntimatterOverlay::onLevelUnload);
+        NeoForge.EVENT_BUS.addListener(PraxisWorldRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(PraxisWorldRenderer::onLevelUnload);
+        NeoForge.EVENT_BUS.addListener(PraxisBlizzardOverlay::onClientTick);
+        NeoForge.EVENT_BUS.addListener(PraxisBlizzardOverlay::onComputeCameraAngles);
+        NeoForge.EVENT_BUS.addListener(PraxisBlizzardOverlay::onLevelUnload);
+        NeoForge.EVENT_BUS.addListener(VeritasWorldRenderer::onRenderLevelStage);
+        NeoForge.EVENT_BUS.addListener(VeritasWorldRenderer::onLevelUnload);
+        NeoForge.EVENT_BUS.addListener(VeritasHolyOverlay::onClientTick);
+        NeoForge.EVENT_BUS.addListener(VeritasHolyOverlay::onComputeCameraAngles);
+        NeoForge.EVENT_BUS.addListener(VeritasHolyOverlay::onLevelUnload);
         NeoForge.EVENT_BUS.addListener(ObeseCatMoonRenderer::onRenderLevelStage);
         NeoForge.EVENT_BUS.register(ScannerMobTagRenderer.class);
         ScannerDoritoManager.setClientLockedTargetSupplier(ScannerOverlay::getLockedTarget);
@@ -112,6 +140,10 @@ public class ObeseCatModClient {
         event.registerAboveAll(GeminiExplosionOverlay.ID, GeminiExplosionOverlay::render);
         event.registerAboveAll(BigGeminiExplosionOverlay.ID, BigGeminiExplosionOverlay::render);
         event.registerAboveAll(TacticalExplosionOverlay.ID, TacticalExplosionOverlay::render);
+        event.registerAboveAll(ParadoxGlitchOverlay.ID, ParadoxGlitchOverlay::render);
+        event.registerAboveAll(AequitasAntimatterOverlay.ID, AequitasAntimatterOverlay::render);
+        event.registerAboveAll(PraxisBlizzardOverlay.ID, PraxisBlizzardOverlay::render);
+        event.registerAboveAll(VeritasHolyOverlay.ID, VeritasHolyOverlay::render);
     }
 
     private void registerMenuScreens(RegisterMenuScreensEvent event) {

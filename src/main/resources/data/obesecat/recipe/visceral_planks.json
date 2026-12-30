@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "obesecat:visceral_logs"
+    }
+  ],
+  "result": {
+    "id": "obesecat:visceral_planks",
+    "count": 4
+  }
+}

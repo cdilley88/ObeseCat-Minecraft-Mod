@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "obesecat:visceral_tissue",
+    "obesecat:visceral_vein",
+    "obesecat:visceral_catalyst",
+    "obesecat:visceral_gland",
+    "obesecat:visceral_leaves",
+    "obesecat:draconic_leaves",
+    "obesecat:draconic_vein"
+  ]
+}

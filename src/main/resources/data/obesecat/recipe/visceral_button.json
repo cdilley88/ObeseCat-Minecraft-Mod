@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "obesecat:visceral_planks"
+    }
+  ],
+  "result": {
+    "id": "obesecat:visceral_button",
+    "count": 1
+  }
+}

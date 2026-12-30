@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "obesecat:block/visceral_log_top",
+    "side": "obesecat:block/visceral_log"
+  }
+}

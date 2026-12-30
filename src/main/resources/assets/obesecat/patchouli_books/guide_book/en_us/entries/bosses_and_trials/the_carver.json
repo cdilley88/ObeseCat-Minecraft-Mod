@@ -14,12 +14,17 @@
     {
       "type": "patchouli:text",
       "title": "Summoning Ritual",
-      "text": "1. Place an $(8)Anvil$(0) directly on top of a $(3)Sculk Catalyst$(0).$(br)2. Right-click the Anvil with the $(4)Cursed Cleaver$(0).$(br2)The anvil shatters in a sculk blast, consuming the cleaver and summoning $(4)The Carver$(0). $(2)No XP levels are required!$(0)"
+      "text": "1. Place an $(8)Anvil$(0) directly on top of a $(3)Sculk Catalyst$(0) or $(4)Visceral Catalyst$(0).$(br)2. Right-click the Anvil with the $(4)Cursed Cleaver$(0).$(br2)The anvil shatters in a non-destructive blast, summoning $(4)The Carver$(0). Both the $(4)Cursed Cleaver$(0) and the catalyst remain intact. $(2)No XP levels are required!$(0)"
     },
     {
       "type": "patchouli:text",
       "title": "Battle & Spoils",
-      "text": "Beware $(4)The Carver$(0)'s barbed $(4)Meat Hook$(0) that pulls prey into cleaving melee range.$(br2)Drops upon defeat:$(br)$(bullet) Guaranteed: $(8)Bloodied Iron Hook$(0) (Dark Sword)$(br)$(bullet) Guaranteed: $(c)Flayed Demon Heart$(0) (Night Sword)$(br)$(bullet) $(c)35% Atomic Semiconductor (BER)$(0)$(br)$(bullet) $(8)25% Cursed Cleaver$(0) (rematch)"
+      "text": "$(4)The Carver$(0) is a $(4)Visceral$(0) boss who pursues relentlessly at a steady pace and hits devastatingly hard. Defeating him unleashes a living $(4)Visceral Bloom$(0) of tissue and veins across natural terrain (purging nearby sculk).$(br2)$(bullet) Guaranteed: $(8)Bloodied Iron Hook$(0) & $(c)Flayed Demon Heart$(0)$(br)$(bullet) $(c)35% Atomic Semiconductor (BER)$(0)$(br)$(bullet) $(8)25% Cursed Cleaver$(0)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Visceral Architecture",
+      "text": "Craft a $(4)Visceral Catalyst$(0) from $(4)Visceral Tissue$(0), Bones, and a $(c)Flayed Demon Heart$(0) to spread living Crimson tissue from mob deaths.$(br2)Compress tissue into $(4)Visceral Flesh Bricks$(0), $(4)Stairs$(0), $(4)Slabs$(0), $(4)Walls$(0), $(6)Rib Pillars$(0), and glowing $(e)Visceral Glands$(0). Any sapling whose ground turns Visceral mutates into a $(4)Visceral Sapling$(0) — plant 1 for a small umbrella tree or 2x2 for a giant Dragon's Blood canopy!"
     }
   ]
 }

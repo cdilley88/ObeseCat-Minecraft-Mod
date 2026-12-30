@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "obesecat:visceral_log",
+    "obesecat:visceral_wood",
+    "obesecat:stripped_visceral_log",
+    "obesecat:stripped_visceral_wood",
+    "obesecat:draconic_log",
+    "obesecat:draconic_wood",
+    "obesecat:stripped_draconic_log",
+    "obesecat:stripped_draconic_wood"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "obesecat:block/visceral_bone_pillar_top",
+    "side": "obesecat:block/visceral_bone_pillar"
+  }
+}

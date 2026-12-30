@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "I",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "obesecat:draconic_bricks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "obesecat:draconic_pillar",
+    "count": 2
+  }
+}

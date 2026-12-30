@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "obesecat:block/draconic_brick_slab"
+    },
+    "type=double": {
+      "model": "obesecat:block/draconic_bricks"
+    },
+    "type=top": {
+      "model": "obesecat:block/draconic_brick_slab_top"
+    }
+  }
+}

@@ -14,12 +14,17 @@
     {
       "type": "patchouli:text",
       "title": "Summoning Ritual",
-      "text": "Right-click any Bone Block of the 4-block T-altar with the $(6)Skeleton Crown$(0).$(br2)The altar detonates in soul fire, consuming the crown and awakening $(4)The Skeleton King$(0) (500 HP)."
+      "text": "Right-click any Bone Block of the 4-block T-altar with the $(6)Skeleton Crown$(0).$(br2)The altar shatters in a non-destructive soul-and-dragon burst, consuming the crown and awakening $(4)The Skeleton King$(0) (500 HP)."
     },
     {
       "type": "patchouli:text",
       "title": "Battle & Spoils",
-      "text": "The Skeleton King wields a Mighty Sword and summons armored skeleton minions.$(br2)Drops upon defeat:$(br)$(bullet) $(6)1 guaranteed$(0) (+ 40% chance for a 2nd distinct) $(d)Royal Perfume$(0): Cherche, Salty Rage, Chantage, or Setiemson$(br)$(bullet) $(b)35% Quantum Semiconductor (JAH)$(0)$(br)$(bullet) $(8)25% Skeleton Crown$(0) (rematch)"
+      "text": "The Skeleton King is a $(5)Draconic$(0) boss wielding a Mighty Sword and armored minions. Defeating him unleashes a $(5)Draconic Bloom$(0) of forged scales and gothic filigree across natural terrain.$(br2)$(bullet) $(6)1 guaranteed$(0) (+ 40% for a 2nd distinct) $(d)Royal Perfume$(0)$(br)$(bullet) $(b)35% Quantum Semiconductor (JAH)$(0)$(br)$(bullet) $(8)25% Skeleton Crown$(0)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gothic Metal & Baobabs",
+      "text": "Craft a $(5)Draconic Catalyst$(0) from $(8)Draconic Scales$(0), Iron Ingots, and an Ender Pearl to spread Draconic Scales from mob deaths.$(br2)Any sapling whose ground turns Draconic mutates into a $(5)Draconic Sapling$(0) — plant 1 for a stout ironwood Baobab or 2x2 for a colossal gothic fortress tree. Craft $(8)Draconic Scale Bricks$(0), $(8)Pillars$(0), $(5)Lanterns$(0), and full $(8)Ironwood$(0) architecture!"
     }
   ]
 }

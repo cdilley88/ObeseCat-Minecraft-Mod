@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "obesecat:block/draconic_log",
+    "side": "obesecat:block/draconic_log"
+  }
+}

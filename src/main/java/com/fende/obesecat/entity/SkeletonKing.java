@@ -1,6 +1,7 @@
 package com.fende.obesecat.entity;
 
 import com.fende.obesecat.registry.ModItems;
+import com.fende.obesecat.world.DraconicSpreadManager;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
@@ -210,7 +211,8 @@ public class SkeletonKing extends Monster implements RangedAttackMob {
             this.spawnAtLocation(new ItemStack(ModItems.QUANTUM_SEMICONDUCTOR.get()));
         }
 
-        // Dramatic death explosion
+        // Dramatic death explosion + Draconic gothic scale/steel bloom across surrounding terrain
+        DraconicSpreadManager.triggerBossBloom(level, this.blockPosition());
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 1.5D, this.getZ(), 3, 0.5D, 0.5D, 0.5D, 0.0D);
         level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, this.getX(), this.getY() + 1.2D, this.getZ(), 80, 1.2D, 1.2D, 1.2D, 0.15D);
         level.playSound(null, this.blockPosition(), SoundEvents.WITHER_DEATH, SoundSource.HOSTILE, 2.5F, 0.8F);

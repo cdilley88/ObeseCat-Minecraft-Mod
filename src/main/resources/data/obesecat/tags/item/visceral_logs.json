@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "obesecat:visceral_log",
+    "obesecat:visceral_wood",
+    "obesecat:stripped_visceral_log",
+    "obesecat:stripped_visceral_wood"
+  ]
+}

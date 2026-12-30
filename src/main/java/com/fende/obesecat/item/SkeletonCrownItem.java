@@ -72,14 +72,19 @@ public class SkeletonCrownItem extends Item {
 
             BlockPos center = match.center;
 
-            // Explosion and soul fire bursts
+            // Non-destructive shockwave blast (only the 4 altar Bone Blocks are consumed)
             serverLevel.explode(
                     null,
                     center.getX() + 0.5D, center.getY() + 1.0D, center.getZ() + 0.5D,
-                    3.5F,
-                    Level.ExplosionInteraction.MOB
+                    3.0F,
+                    Level.ExplosionInteraction.NONE
             );
 
+            serverLevel.sendParticles(
+                    ParticleTypes.DRAGON_BREATH,
+                    center.getX() + 0.5D, center.getY() + 1.0D, center.getZ() + 0.5D,
+                    80, 1.5D, 1.6D, 1.5D, 0.08D
+            );
             serverLevel.sendParticles(
                     ParticleTypes.SOUL_FIRE_FLAME,
                     center.getX() + 0.5D, center.getY() + 1.0D, center.getZ() + 0.5D,
