@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "obesecat:cybernetic_log"
+    }
+  },
+  "result": {
+    "id": "obesecat:cybernetic_wood",
+    "count": 3
+  }
+}

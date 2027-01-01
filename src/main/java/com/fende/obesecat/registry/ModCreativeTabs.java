@@ -56,6 +56,30 @@ public final class ModCreativeTabs {
             event.accept(ModItems.DRACONIC_TRAPDOOR.get());
             event.accept(ModItems.DRACONIC_BUTTON.get());
             event.accept(ModItems.DRACONIC_PRESSURE_PLATE.get());
+            event.accept(ModItems.CYBERNETIC_PCB.get());
+            event.accept(ModItems.CYBERNETIC_WIRING.get());
+            event.accept(ModItems.CYBERNETIC_CATALYST.get());
+            event.accept(ModItems.CYBERNETIC_BRICKS.get());
+            event.accept(ModItems.CYBERNETIC_BRICK_STAIRS.get());
+            event.accept(ModItems.CYBERNETIC_BRICK_SLAB.get());
+            event.accept(ModItems.CYBERNETIC_BRICK_WALL.get());
+            event.accept(ModItems.CYBERNETIC_PILLAR.get());
+            event.accept(ModItems.CYBERNETIC_LANTERN.get());
+            event.accept(ModItems.CYBERNETIC_SAPLING.get());
+            event.accept(ModItems.CYBERNETIC_LEAVES.get());
+            event.accept(ModItems.CYBERNETIC_LOG.get());
+            event.accept(ModItems.CYBERNETIC_WOOD.get());
+            event.accept(ModItems.STRIPPED_CYBERNETIC_LOG.get());
+            event.accept(ModItems.STRIPPED_CYBERNETIC_WOOD.get());
+            event.accept(ModItems.CYBERNETIC_PLANKS.get());
+            event.accept(ModItems.CYBERNETIC_STAIRS.get());
+            event.accept(ModItems.CYBERNETIC_SLAB.get());
+            event.accept(ModItems.CYBERNETIC_FENCE.get());
+            event.accept(ModItems.CYBERNETIC_FENCE_GATE.get());
+            event.accept(ModItems.CYBERNETIC_DOOR.get());
+            event.accept(ModItems.CYBERNETIC_TRAPDOOR.get());
+            event.accept(ModItems.CYBERNETIC_BUTTON.get());
+            event.accept(ModItems.CYBERNETIC_PRESSURE_PLATE.get());
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModItems.VISCERAL_TISSUE.get());
@@ -68,6 +92,11 @@ public final class ModCreativeTabs {
             event.accept(ModItems.DRACONIC_SAPLING.get());
             event.accept(ModItems.DRACONIC_LEAVES.get());
             event.accept(ModItems.DRACONIC_LOG.get());
+            event.accept(ModItems.CYBERNETIC_PCB.get());
+            event.accept(ModItems.CYBERNETIC_WIRING.get());
+            event.accept(ModItems.CYBERNETIC_SAPLING.get());
+            event.accept(ModItems.CYBERNETIC_LEAVES.get());
+            event.accept(ModItems.CYBERNETIC_LOG.get());
         }
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.OBESE_CAT_SPAWN_EGG.get());
@@ -180,6 +209,7 @@ public final class ModCreativeTabs {
             event.accept(ModItems.CREATIVE_TABBYRIUM_SILO.get());
             event.accept(ModItems.VISCERAL_CATALYST.get());
             event.accept(ModItems.DRACONIC_CATALYST.get());
+            event.accept(ModItems.CYBERNETIC_CATALYST.get());
             event.accept(ModItems.PORTABLE_CAT_CHARGER.get());
             event.accept(ModItems.CREATIVE_PORTABLE_CAT_CHARGER.get());
             event.accept(ModItems.NUCLEAR_LIBRARY.get());

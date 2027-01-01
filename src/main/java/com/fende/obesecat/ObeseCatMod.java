@@ -48,6 +48,7 @@ import com.fende.obesecat.world.PacoBarkBurst;
 import com.fende.obesecat.world.ParadoxSummonManager;
 import com.fende.obesecat.world.PortableCatChargerManager;
 import com.fende.obesecat.world.PraxisSummonManager;
+import com.fende.obesecat.world.CyberneticSpreadManager;
 import com.fende.obesecat.world.DraconicSpreadManager;
 import com.fende.obesecat.world.VeritasSummonManager;
 import com.fende.obesecat.world.VisceralSpreadManager;
@@ -125,6 +126,8 @@ public class ObeseCatMod {
         NeoForge.EVENT_BUS.addListener(VisceralSpreadManager::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(DraconicSpreadManager::onLevelTick);
         NeoForge.EVENT_BUS.addListener(DraconicSpreadManager::onLivingDeath);
+        NeoForge.EVENT_BUS.addListener(CyberneticSpreadManager::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(CyberneticSpreadManager::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(SniperPacoManager::onAttackEntity);
         NeoForge.EVENT_BUS.addListener(SplitPunchManager::onLevelTick);
         NeoForge.EVENT_BUS.addListener(CrushPunchManager::onLevelTick);

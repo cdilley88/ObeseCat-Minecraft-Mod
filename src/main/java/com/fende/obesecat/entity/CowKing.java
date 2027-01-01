@@ -1,5 +1,6 @@
 package com.fende.obesecat.entity;
 
+import com.fende.obesecat.world.CyberneticSpreadManager;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -208,6 +209,7 @@ public class CowKing extends Monster {
             }
             serverLevel.sendParticles(ParticleTypes.FLASH, this.getX(), this.getY() + 3.0D, this.getZ(), 5, 1.0D, 1.0D, 1.0D, 0.0D);
             serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 3.0D, this.getZ(), 80, 2.5D, 2.5D, 2.5D, 0.25D);
+            CyberneticSpreadManager.triggerBossBloom(serverLevel, this.blockPosition());
         }
     }
 

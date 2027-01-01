@@ -4,6 +4,12 @@ import com.fende.obesecat.ObeseCatMod;
 import com.fende.obesecat.block.AtomicFireBlock;
 import com.fende.obesecat.block.ChocolatePuddingBlock;
 import com.fende.obesecat.block.CreativeTabbyriumSiloBlock;
+import com.fende.obesecat.block.CyberneticCatalystBlock;
+import com.fende.obesecat.block.CyberneticLeavesBlock;
+import com.fende.obesecat.block.CyberneticLogBlock;
+import com.fende.obesecat.block.CyberneticPcbBlock;
+import com.fende.obesecat.block.CyberneticSaplingBlock;
+import com.fende.obesecat.block.CyberneticWiringBlock;
 import com.fende.obesecat.block.DraconicCatalystBlock;
 import com.fende.obesecat.block.DraconicLeavesBlock;
 import com.fende.obesecat.block.DraconicLogBlock;
@@ -504,6 +510,184 @@ public final class ModBlocks {
                     .noCollission()
                     .strength(0.8F)
                     .sound(SoundType.METAL)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+
+    // Cybernetic Trait (Futuristic Laboratory PCBs, Composite Tiles & Nanite Conduit Masonry)
+    public static final DeferredBlock<CyberneticPcbBlock> CYBERNETIC_PCB = BLOCKS.register(
+            "cybernetic_pcb",
+            () -> new CyberneticPcbBlock()
+    );
+
+    public static final DeferredBlock<CyberneticWiringBlock> CYBERNETIC_WIRING = BLOCKS.register(
+            "cybernetic_wiring",
+            () -> new CyberneticWiringBlock()
+    );
+
+    public static final DeferredBlock<CyberneticCatalystBlock> CYBERNETIC_CATALYST = BLOCKS.register(
+            "cybernetic_catalyst",
+            () -> new CyberneticCatalystBlock()
+    );
+
+    public static final DeferredBlock<Block> CYBERNETIC_BRICKS = BLOCKS.register(
+            "cybernetic_bricks",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(3.5F, 12.0F)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+    );
+
+    public static final DeferredBlock<StairBlock> CYBERNETIC_BRICK_STAIRS = BLOCKS.register(
+            "cybernetic_brick_stairs",
+            () -> new StairBlock(CYBERNETIC_BRICKS.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(CYBERNETIC_BRICKS.get()))
+    );
+
+    public static final DeferredBlock<SlabBlock> CYBERNETIC_BRICK_SLAB = BLOCKS.register(
+            "cybernetic_brick_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CYBERNETIC_BRICKS.get()))
+    );
+
+    public static final DeferredBlock<WallBlock> CYBERNETIC_BRICK_WALL = BLOCKS.register(
+            "cybernetic_brick_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CYBERNETIC_BRICKS.get()))
+    );
+
+    public static final DeferredBlock<RotatedPillarBlock> CYBERNETIC_PILLAR = BLOCKS.register(
+            "cybernetic_pillar",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(3.5F, 12.0F)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+    );
+
+    public static final DeferredBlock<Block> CYBERNETIC_LANTERN = BLOCKS.register(
+            "cybernetic_lantern",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(3.0F, 9.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 15))
+    );
+
+    // Cybernetic White Composite Plastic-Wood Tree & Building Set
+    public static final DeferredBlock<CyberneticSaplingBlock> CYBERNETIC_SAPLING = BLOCKS.register(
+            "cybernetic_sapling",
+            () -> new CyberneticSaplingBlock()
+    );
+
+    public static final DeferredBlock<CyberneticLeavesBlock> CYBERNETIC_LEAVES = BLOCKS.register(
+            "cybernetic_leaves",
+            () -> new CyberneticLeavesBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(0.25F)
+                    .randomTicks()
+                    .sound(SoundType.AZALEA_LEAVES)
+                    .noOcclusion()
+                    .isSuffocating((s, l, p) -> false)
+                    .isViewBlocking((s, l, p) -> false)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CYBERNETIC_LOG = BLOCKS.register(
+            "stripped_cybernetic_log",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(2.5F, 6.0F)
+                    .sound(SoundType.BAMBOO_WOOD))
+    );
+
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CYBERNETIC_WOOD = BLOCKS.register(
+            "stripped_cybernetic_wood",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(2.5F, 6.0F)
+                    .sound(SoundType.BAMBOO_WOOD))
+    );
+
+    public static final DeferredBlock<CyberneticLogBlock> CYBERNETIC_LOG = BLOCKS.register(
+            "cybernetic_log",
+            () -> new CyberneticLogBlock(() -> STRIPPED_CYBERNETIC_LOG.get(), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(2.5F, 6.0F)
+                    .sound(SoundType.BAMBOO_WOOD))
+    );
+
+    public static final DeferredBlock<CyberneticLogBlock> CYBERNETIC_WOOD = BLOCKS.register(
+            "cybernetic_wood",
+            () -> new CyberneticLogBlock(() -> STRIPPED_CYBERNETIC_WOOD.get(), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(2.5F, 6.0F)
+                    .sound(SoundType.BAMBOO_WOOD))
+    );
+
+    public static final DeferredBlock<Block> CYBERNETIC_PLANKS = BLOCKS.register(
+            "cybernetic_planks",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(2.5F, 6.0F)
+                    .sound(SoundType.BAMBOO_WOOD))
+    );
+
+    public static final DeferredBlock<StairBlock> CYBERNETIC_STAIRS = BLOCKS.register(
+            "cybernetic_stairs",
+            () -> new StairBlock(CYBERNETIC_PLANKS.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(CYBERNETIC_PLANKS.get()))
+    );
+
+    public static final DeferredBlock<SlabBlock> CYBERNETIC_SLAB = BLOCKS.register(
+            "cybernetic_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CYBERNETIC_PLANKS.get()))
+    );
+
+    public static final DeferredBlock<FenceBlock> CYBERNETIC_FENCE = BLOCKS.register(
+            "cybernetic_fence",
+            () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(CYBERNETIC_PLANKS.get()))
+    );
+
+    public static final DeferredBlock<FenceGateBlock> CYBERNETIC_FENCE_GATE = BLOCKS.register(
+            "cybernetic_fence_gate",
+            () -> new FenceGateBlock(WoodType.BAMBOO, BlockBehaviour.Properties.ofFullCopy(CYBERNETIC_PLANKS.get()))
+    );
+
+    public static final DeferredBlock<DoorBlock> CYBERNETIC_DOOR = BLOCKS.register(
+            "cybernetic_door",
+            () -> new DoorBlock(BlockSetType.BAMBOO, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(3.5F, 8.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY))
+    );
+
+    public static final DeferredBlock<TrapDoorBlock> CYBERNETIC_TRAPDOOR = BLOCKS.register(
+            "cybernetic_trapdoor",
+            () -> new TrapDoorBlock(BlockSetType.BAMBOO, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .strength(3.5F, 8.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final DeferredBlock<ButtonBlock> CYBERNETIC_BUTTON = BLOCKS.register(
+            "cybernetic_button",
+            () -> new ButtonBlock(BlockSetType.BAMBOO, 30, BlockBehaviour.Properties.of()
+                    .noCollission()
+                    .strength(0.6F)
+                    .sound(SoundType.BAMBOO_WOOD)
+                    .pushReaction(PushReaction.DESTROY))
+    );
+
+    public static final DeferredBlock<PressurePlateBlock> CYBERNETIC_PRESSURE_PLATE = BLOCKS.register(
+            "cybernetic_pressure_plate",
+            () -> new PressurePlateBlock(BlockSetType.BAMBOO, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .forceSolidOn()
+                    .noCollission()
+                    .strength(0.6F)
+                    .sound(SoundType.BAMBOO_WOOD)
                     .pushReaction(PushReaction.DESTROY))
     );
 

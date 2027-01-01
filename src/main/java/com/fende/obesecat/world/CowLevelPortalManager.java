@@ -5,6 +5,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -29,11 +30,24 @@ public final class CowLevelPortalManager {
     public static void teleportToSecretCowLevel(ServerPlayer player) {
         ServerLevel targetLevel = player.server.getLevel(SECRET_COW_LEVEL);
         if (targetLevel == null) {
+            player.displayClientMessage(Component.literal("Secret Cow Level dimension is unavailable."), true);
             return;
         }
 
         BlockPos targetPos = findTopSafeStandingPosition(targetLevel, 0, 0);
         if (targetPos == null) {
+            for (int r = 1; r <= 8 && targetPos == null; r++) {
+                int[][] offsets = {{r, 0}, {-r, 0}, {0, r}, {0, -r}, {r, r}, {r, -r}, {-r, r}, {-r, -r}};
+                for (int[] off : offsets) {
+                    targetPos = findTopSafeStandingPosition(targetLevel, off[0], off[1]);
+                    if (targetPos != null) {
+                        break;
+                    }
+                }
+            }
+        }
+        if (targetPos == null) {
+            player.displayClientMessage(Component.literal("Could not find a safe landing spot in the Secret Cow Level."), true);
             return;
         }
         teleport(player, targetLevel, targetPos);
@@ -80,6 +94,7 @@ public final class CowLevelPortalManager {
     @Nullable
     private static BlockPos findSharedSpawnStandingPosition(ServerLevel level) {
         BlockPos sharedSpawn = level.getSharedSpawnPos();
+        level.getChunk(sharedSpawn.getX() >> 4, sharedSpawn.getZ() >> 4);
         if (canStandAt(level, sharedSpawn)) {
             return sharedSpawn;
         }
@@ -89,13 +104,20 @@ public final class CowLevelPortalManager {
 
     @Nullable
     private static BlockPos findTopSafeStandingPosition(ServerLevel level, int x, int z) {
+        // Force-load/generate chunk before reading heightmap; unloaded chunks return min_y (-64)
+        level.getChunk(x >> 4, z >> 4);
         int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        BlockPos candidate = new BlockPos(x, surfaceY + 1, z);
+
+        BlockPos candidate = new BlockPos(x, surfaceY, z);
         if (canStandAt(level, candidate)) {
             return candidate;
         }
+        BlockPos aboveCandidate = new BlockPos(x, surfaceY + 1, z);
+        if (canStandAt(level, aboveCandidate)) {
+            return aboveCandidate;
+        }
 
-        for (int offset = 1; offset <= 8; offset++) {
+        for (int offset = 1; offset <= 16; offset++) {
             BlockPos above = candidate.above(offset);
             if (canStandAt(level, above)) {
                 return above;
@@ -104,6 +126,16 @@ public final class CowLevelPortalManager {
             BlockPos below = candidate.below(offset);
             if (canStandAt(level, below)) {
                 return below;
+            }
+        }
+
+        // Full vertical fallback scan (handles forts, roofs, or unexpected heightmap offsets)
+        int topY = Math.min(level.getMaxBuildHeight() - 2, Math.max(surfaceY + 16, 128));
+        int minY = level.getMinBuildHeight() + 1;
+        for (int y = topY; y >= minY; y--) {
+            BlockPos scan = new BlockPos(x, y, z);
+            if (canStandAt(level, scan)) {
+                return scan;
             }
         }
 

@@ -28,6 +28,19 @@
     "obesecat:draconic_door",
     "obesecat:draconic_trapdoor",
     "obesecat:draconic_button",
-    "obesecat:draconic_pressure_plate"
+    "obesecat:draconic_pressure_plate",
+    "obesecat:cybernetic_log",
+    "obesecat:cybernetic_wood",
+    "obesecat:stripped_cybernetic_log",
+    "obesecat:stripped_cybernetic_wood",
+    "obesecat:cybernetic_planks",
+    "obesecat:cybernetic_stairs",
+    "obesecat:cybernetic_slab",
+    "obesecat:cybernetic_fence",
+    "obesecat:cybernetic_fence_gate",
+    "obesecat:cybernetic_door",
+    "obesecat:cybernetic_trapdoor",
+    "obesecat:cybernetic_button",
+    "obesecat:cybernetic_pressure_plate"
   ]
 }

@@ -52,7 +52,8 @@ public final class DraconicSpreadManager {
         if (state.isAir()
                 || state.is(Blocks.SCULK_CATALYST)
                 || state.is(ModBlocks.VISCERAL_CATALYST.get())
-                || state.is(ModBlocks.DRACONIC_CATALYST.get())) {
+                || state.is(ModBlocks.DRACONIC_CATALYST.get())
+                || state.is(ModBlocks.CYBERNETIC_CATALYST.get())) {
             return false;
         }
         return state.is(BlockTags.SCULK_REPLACEABLE)

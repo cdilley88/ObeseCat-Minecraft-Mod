@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "obesecat:block/cybernetic_slab"
+    },
+    "type=double": {
+      "model": "obesecat:block/cybernetic_planks"
+    },
+    "type=top": {
+      "model": "obesecat:block/cybernetic_slab_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "obesecat:block/cybernetic_pcb",
+    "side": "obesecat:block/cybernetic_catalyst_side",
+    "top": "obesecat:block/cybernetic_catalyst_top"
+  }
+}

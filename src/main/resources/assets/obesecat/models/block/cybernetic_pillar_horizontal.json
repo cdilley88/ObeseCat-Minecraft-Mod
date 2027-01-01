@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "obesecat:block/cybernetic_pillar_top",
+    "side": "obesecat:block/cybernetic_pillar"
+  }
+}

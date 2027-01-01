@@ -8,6 +8,10 @@
     "obesecat:draconic_log",
     "obesecat:draconic_wood",
     "obesecat:stripped_draconic_log",
-    "obesecat:stripped_draconic_wood"
+    "obesecat:stripped_draconic_wood",
+    "obesecat:cybernetic_log",
+    "obesecat:cybernetic_wood",
+    "obesecat:stripped_cybernetic_log",
+    "obesecat:stripped_cybernetic_wood"
   ]
 }

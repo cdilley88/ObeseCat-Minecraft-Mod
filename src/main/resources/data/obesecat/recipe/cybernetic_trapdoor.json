@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wooden_trapdoor",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "obesecat:cybernetic_planks"
+    }
+  },
+  "result": {
+    "id": "obesecat:cybernetic_trapdoor",
+    "count": 2
+  }
+}

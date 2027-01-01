@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "obesecat:block/cybernetic_pressure_plate"
+    },
+    "powered=true": {
+      "model": "obesecat:block/cybernetic_pressure_plate_down"
+    }
+  }
+}

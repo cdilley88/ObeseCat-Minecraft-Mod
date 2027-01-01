@@ -1032,6 +1032,127 @@ public final class ModItems {
             "draconic_pressure_plate",
             () -> new BlockItem(ModBlocks.DRACONIC_PRESSURE_PLATE.get(), new Item.Properties())
     );
+
+    // Cybernetic Trait Block Items (Lab PCBs, Composite Tiles & White Composite Plastic-Wood Tree)
+    public static final DeferredItem<BlockItem> CYBERNETIC_PCB = ITEMS.register(
+            "cybernetic_pcb",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_PCB.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_WIRING = ITEMS.register(
+            "cybernetic_wiring",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_WIRING.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_CATALYST = ITEMS.register(
+            "cybernetic_catalyst",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_CATALYST.get(), new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_BRICKS = ITEMS.register(
+            "cybernetic_bricks",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_BRICKS.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_BRICK_STAIRS = ITEMS.register(
+            "cybernetic_brick_stairs",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_BRICK_STAIRS.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_BRICK_SLAB = ITEMS.register(
+            "cybernetic_brick_slab",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_BRICK_SLAB.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_BRICK_WALL = ITEMS.register(
+            "cybernetic_brick_wall",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_BRICK_WALL.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_PILLAR = ITEMS.register(
+            "cybernetic_pillar",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_PILLAR.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_LANTERN = ITEMS.register(
+            "cybernetic_lantern",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_LANTERN.get(), new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_SAPLING = ITEMS.register(
+            "cybernetic_sapling",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_SAPLING.get(), new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_LEAVES = ITEMS.register(
+            "cybernetic_leaves",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_LEAVES.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_LOG = ITEMS.register(
+            "cybernetic_log",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_LOG.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_WOOD = ITEMS.register(
+            "cybernetic_wood",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_WOOD.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> STRIPPED_CYBERNETIC_LOG = ITEMS.register(
+            "stripped_cybernetic_log",
+            () -> new BlockItem(ModBlocks.STRIPPED_CYBERNETIC_LOG.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> STRIPPED_CYBERNETIC_WOOD = ITEMS.register(
+            "stripped_cybernetic_wood",
+            () -> new BlockItem(ModBlocks.STRIPPED_CYBERNETIC_WOOD.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_PLANKS = ITEMS.register(
+            "cybernetic_planks",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_PLANKS.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_STAIRS = ITEMS.register(
+            "cybernetic_stairs",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_STAIRS.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_SLAB = ITEMS.register(
+            "cybernetic_slab",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_SLAB.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_FENCE = ITEMS.register(
+            "cybernetic_fence",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_FENCE.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_FENCE_GATE = ITEMS.register(
+            "cybernetic_fence_gate",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_FENCE_GATE.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_DOOR = ITEMS.register(
+            "cybernetic_door",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_DOOR.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_TRAPDOOR = ITEMS.register(
+            "cybernetic_trapdoor",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_TRAPDOOR.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_BUTTON = ITEMS.register(
+            "cybernetic_button",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_BUTTON.get(), new Item.Properties())
+    );
+
+    public static final DeferredItem<BlockItem> CYBERNETIC_PRESSURE_PLATE = ITEMS.register(
+            "cybernetic_pressure_plate",
+            () -> new BlockItem(ModBlocks.CYBERNETIC_PRESSURE_PLATE.get(), new Item.Properties())
+    );
     private ModItems() {
     }
 

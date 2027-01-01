@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "obesecat:block/cybernetic_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "obesecat:block/cybernetic_wood"
+    },
+    "axis=z": {
+      "model": "obesecat:block/cybernetic_wood_horizontal",
+      "x": 90
+    }
+  }
+}

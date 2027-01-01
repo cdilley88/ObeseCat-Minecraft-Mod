@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "GIG",
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "item": "obesecat:cybernetic_pcb"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "obesecat:cybernetic_lantern",
+    "count": 2
+  }
+}

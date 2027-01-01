@@ -34,6 +34,15 @@
     "obesecat:draconic_wood",
     "obesecat:stripped_draconic_log",
     "obesecat:stripped_draconic_wood",
-    "obesecat:draconic_planks"
+    "obesecat:draconic_planks",
+    "obesecat:cybernetic_pcb",
+    "obesecat:cybernetic_wiring",
+    "obesecat:cybernetic_catalyst",
+    "obesecat:cybernetic_bricks",
+    "obesecat:cybernetic_brick_stairs",
+    "obesecat:cybernetic_brick_slab",
+    "obesecat:cybernetic_brick_wall",
+    "obesecat:cybernetic_pillar",
+    "obesecat:cybernetic_lantern"
   ]
 }
