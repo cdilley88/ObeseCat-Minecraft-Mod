@@ -150,6 +150,8 @@ public class ObeseCatMod {
         NeoForge.EVENT_BUS.addListener(MrKittysPawsManager::onLivingFall);
         NeoForge.EVENT_BUS.addListener(MrKittysPawsManager::onLevelTick);
         NeoForge.EVENT_BUS.addListener(MrKittysPawsManager::onVanillaGameEvent);
+        NeoForge.EVENT_BUS.addListener(MrKittysPawsManager::onPlayerLoggedOut);
+        NeoForge.EVENT_BUS.addListener(MrKittysPawsManager::onLevelUnload);
         NeoForge.EVENT_BUS.addListener(ManhattanBunkerResidentSpawner::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(ManhattanPhysicistSpawner::onEntityJoinLevel);
         NeoForge.EVENT_BUS.addListener(ManhattanBunkerDebug::registerCommands);

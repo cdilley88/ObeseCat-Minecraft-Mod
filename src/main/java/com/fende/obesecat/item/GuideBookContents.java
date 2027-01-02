@@ -168,10 +168,10 @@ public final class GuideBookContents {
                 "§5Defensive Gadgets (Cube):§0\n" +
                 "§6• Dorito's Paws:§0\n" +
                 "  Dorito + Rabbit Foot + Feather\n" +
-                "  §8Curios Feet. Converts lethal fall impact to hunger!§0\n\n" +
+                "  §8Curios Feet. Boosted jump + double jump (4 blocks), fall impact to hunger!§0\n\n" +
                 "§3• Sculk Dorito's Paws:§0\n" +
                 "  Paws + Sculk Catalyst\n" +
-                "  §8Total vibration silence to Wardens while fed!§0\n\n" +
+                "  §8Keeps jump/fall powers + total vibration silence while fed!§0\n\n" +
                 "§6• Tiny Planet:§0\n" +
                 "  Dorito + Arrow + Fire Charge + Lodestone + Gold Block\n" +
                 "  §85s orbital shields: deflects projectiles into hunger!§r"

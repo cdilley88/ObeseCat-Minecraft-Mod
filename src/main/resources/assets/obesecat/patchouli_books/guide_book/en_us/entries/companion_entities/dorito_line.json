@@ -16,14 +16,14 @@
       "item": "obesecat:doritos_paws",
       "title": "Dorito's Paws",
       "link_recipe": false,
-      "text": "Transmute in the Cube:$(br)$(bullet) Dorito + Rabbit Foot + Feather$(br2)Equip in Curios Feet slot. Converts lethal fall impact directly into hunger at half rate, guaranteeing survival from any height so long as you are fed!"
+      "text": "Transmute in the Cube:$(br)$(bullet) Dorito + Rabbit Foot + Feather$(br2)Equip in Curios Feet slot (or right-click to toggle). Boosts jump height and grants a mid-air double jump (clears 4-block walls!), and converts lethal fall impact directly into hunger at half rate while fed."
     },
     {
       "type": "patchouli:spotlight",
       "item": "obesecat:sculk_doritos_paws",
       "title": "Sculk Dorito's Paws",
       "link_recipe": false,
-      "text": "Transmute in the Cube:$(br)$(bullet) Dorito's Paws + Sculk Catalyst$(br2)Upgrades the paws with deep sculk dampening. Completely silences all footsteps and movement vibrations from Wardens and Sculk Shriekers while nourished."
+      "text": "Transmute in the Cube:$(br)$(bullet) Dorito's Paws + Sculk Catalyst$(br2)Upgrades the paws with deep sculk dampening. Keeps boosted jump height, double jump, and fall damage protection while completely silencing all footsteps and movement vibrations from Wardens and Sculk Shriekers while nourished."
     },
     {
       "type": "patchouli:spotlight",

@@ -28,7 +28,9 @@ import com.fende.obesecat.network.VeritasSpectaclePayload;
 import com.fende.obesecat.network.SammyCrossActivationPayload;
 import com.fende.obesecat.network.SniperPacoFirePayload;
 import com.fende.obesecat.network.ScannerLockPayload;
+import com.fende.obesecat.network.DoritosPawsDoubleJumpPayload;
 import com.fende.obesecat.network.NuclearFlashPayload;
+import com.fende.obesecat.world.MrKittysPawsManager;
 import com.fende.obesecat.world.SniperPacoManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -56,7 +58,8 @@ public final class ModNetworking {
                 .playToClient(PraxisSpectaclePayload.TYPE, PraxisSpectaclePayload.STREAM_CODEC, ModNetworking::handlePraxisSpectacle)
                 .playToClient(VeritasSpectaclePayload.TYPE, VeritasSpectaclePayload.STREAM_CODEC, ModNetworking::handleVeritasSpectacle)
                 .playToClient(SammyCrossActivationPayload.TYPE, SammyCrossActivationPayload.STREAM_CODEC, ModNetworking::handleSammyCrossActivation)
-                .playToServer(SniperPacoFirePayload.TYPE, SniperPacoFirePayload.STREAM_CODEC, ModNetworking::handleSniperPacoFire);
+                .playToServer(SniperPacoFirePayload.TYPE, SniperPacoFirePayload.STREAM_CODEC, ModNetworking::handleSniperPacoFire)
+                .playToServer(DoritosPawsDoubleJumpPayload.TYPE, DoritosPawsDoubleJumpPayload.STREAM_CODEC, ModNetworking::handleDoritosPawsDoubleJump);
     }
 
     private static void handleGeminiNuclear(GeminiNuclearPayload payload, IPayloadContext context) {
@@ -191,6 +194,14 @@ public final class ModNetworking {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer serverPlayer) {
                 SniperPacoManager.queueShot(serverPlayer);
+            }
+        });
+    }
+
+    private static void handleDoritosPawsDoubleJump(DoritosPawsDoubleJumpPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer) {
+                MrKittysPawsManager.handleDoubleJump(serverPlayer);
             }
         });
     }}

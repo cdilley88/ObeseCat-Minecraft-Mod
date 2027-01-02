@@ -36,6 +36,7 @@ import com.fende.obesecat.client.TelemetryOverlay;
 import com.fende.obesecat.client.ObeseCatMoonRenderer;
 import com.fende.obesecat.client.ObeseCatRenderer;
 import com.fende.obesecat.client.ObeseCatTimerOverlay;
+import com.fende.obesecat.client.DoritosPawsInputHandler;
 import com.fende.obesecat.client.SniperPacoInputHandler;
 import com.fende.obesecat.client.TransmutationCubeScreen;
 import com.fende.obesecat.client.EchoingBlastChamberScreen;
@@ -66,6 +67,8 @@ public class ObeseCatModClient {
         modEventBus.addListener(this::registerGuiLayers);
         modEventBus.addListener(this::registerMenuScreens);
         NeoForge.EVENT_BUS.addListener(SniperPacoInputHandler::onMouseButton);
+        NeoForge.EVENT_BUS.addListener(DoritosPawsInputHandler::onClientTick);
+        NeoForge.EVENT_BUS.addListener(DoritosPawsInputHandler::onLevelUnload);
         NeoForge.EVENT_BUS.addListener(IonStormOverlay::suppressSkyFlash);
         NeoForge.EVENT_BUS.addListener(GeminiExplosionOverlay::onClientTick);
         NeoForge.EVENT_BUS.addListener(BigGeminiExplosionOverlay::onClientTick);
